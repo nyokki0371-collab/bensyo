@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <title>東洋医学弁証論治トレーニング</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- 固定ヘッダー -->
+  <header class="app-header">
+    <div class="header-container">
+      <div class="header-title-bar">
+        <h1 class="app-title">
+          <span>🌿 東洋医学弁証論治</span>
+          <span class="app-title-badge">15問演習</span>
+        </h1>
+        <div class="progress-text">
+          回答: <span id="answered-count" class="highlight">0</span> / 15問
+        </div>
+      </div>
+
+      <!-- 進捗バー -->
+      <div class="progress-bar-container">
+        <div id="progress-bar-fill" class="progress-bar-fill"></div>
+      </div>
+
+      <!-- 1〜15問クイックナビゲーション -->
+      <div class="quick-nav-container">
+        <ul id="quick-nav-list" class="nav-pill-list">
+          <!-- JSで15個生成 -->
+        </ul>
+      </div>
+    </div>
+  </header>
+
+  <!-- メインコンテンツ -->
+  <main class="main-container">
+
+    <!-- 採点後サマリーカード（初期非表示） -->
+    <section id="result-summary" class="result-summary-card">
+      <div class="result-score-grid">
+        <div class="score-box">
+          <div class="score-label">正解数</div>
+          <div class="score-val"><span id="summary-correct-count">0</span> / 15</div>
+        </div>
+        <div class="score-box">
+          <div class="score-label">正答率</div>
+          <div class="score-val"><span id="summary-accuracy">0</span>%</div>
+        </div>
+      </div>
+
+      <!-- 絞り込みフィルター -->
+      <div class="filter-tab-bar">
+        <button id="filter-all" class="filter-btn active" onclick="setReviewFilter('all')">全問表示 (15)</button>
+        <button id="filter-wrong" class="filter-btn" onclick="setReviewFilter('wrong')">要復習・不正解のみ (<span id="wrong-count-badge">0</span>)</button>
+      </div>
+    </section>
+
+    <!-- 15問の問題カード一覧コンテナ -->
+    <div id="questions-container">
+      <!-- JSで15問のカードを描画 -->
+    </div>
+
+  </main>
+
+  <!-- 下部固定操作バー -->
+  <div class="bottom-action-bar">
+    <div class="bottom-container">
+      <button id="btn-grade" class="action-btn btn-primary" onclick="handleGradeClick()">
+        <span id="btn-grade-text">採点する</span>
+      </button>
+      <button id="btn-reset" class="action-btn btn-secondary" onclick="confirmResetAnswers()">
+        リセット
+      </button>
+      <button id="btn-change" class="action-btn btn-secondary" onclick="confirmChangeQuestions()">
+        問題変更
+      </button>
+    </div>
+  </div>
+
+  <!-- 汎用確認ダイアログモーダル -->
+  <div id="confirm-modal" class="modal-overlay">
+    <div class="modal-dialog">
+      <h3 id="modal-title" class="modal-title">確認</h3>
+      <p id="modal-message" class="modal-message">メッセージ</p>
+      <div class="modal-actions">
+        <button id="modal-btn-cancel" class="modal-btn modal-btn-cancel" onclick="closeModal()">キャンセル</button>
+        <button id="modal-btn-confirm" class="modal-btn modal-btn-confirm">実行する</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
