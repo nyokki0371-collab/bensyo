@@ -1,6 +1,18 @@
 // 東洋医学弁証論治トレーニング - data.js
-// 資料PDF（P1〜P7）に完全準拠し、テスト形式で出題
-// 一般表現への書き換え・括弧補足排除・ロジックS導入済み
+// 資料PDF（P1〜P7）および授業で説明された知識に準拠
+const CLASS_KNOWLEDGE = [
+  {
+    "id": "ck_001",
+    "topic": "爪の変形と肝血虚・肝陰虚",
+    "content": "爪の変形は、肝血虚・肝陰虚に関連する症状である（肝は爪を主る／爪は筋の余り）。",
+    "sourceType": "授業で説明された内容",
+    "relatedSyndromes": [
+      "肝血虚",
+      "肝陰虚"
+    ]
+  }
+];
+
 const QUESTION_DATABASE = [
   {
     "id": "c_001",
@@ -17,7 +29,8 @@ const QUESTION_DATABASE = [
       "pdf": "気・血・津液・精の生成と生理",
       "page": 1
     },
-    "differentialPoints": "先天の精を補充するのは脾胃で生成される後天の精。"
+    "differentialPoints": "先天の精を補充するのは脾胃で生成される後天の精。",
+    "knowledgeSource": "pdf"
   },
   {
     "id": "c_002",
@@ -34,7 +47,8 @@ const QUESTION_DATABASE = [
       "pdf": "気・血・津液・精の生成と生理",
       "page": 1
     },
-    "differentialPoints": "先天の精＝両親から受け継ぎ腎に保存。"
+    "differentialPoints": "先天の精＝両親から受け継ぎ腎に保存。",
+    "knowledgeSource": "pdf"
   },
   {
     "id": "c_003",
@@ -51,7 +65,8 @@ const QUESTION_DATABASE = [
       "pdf": "気の作用",
       "page": 1
     },
-    "differentialPoints": "気化作用＝物質の相互転化（汗や尿の生成等）。"
+    "differentialPoints": "気化作用＝物質の相互転化（汗や尿の生成等）。",
+    "knowledgeSource": "pdf"
   },
   {
     "id": "c_004",
@@ -68,7 +83,8 @@ const QUESTION_DATABASE = [
       "pdf": "気・血・津液・精の生成と生理",
       "page": 1
     },
-    "differentialPoints": "宗気＝胸中（膻中）。"
+    "differentialPoints": "宗気＝胸中（膻中）。",
+    "knowledgeSource": "pdf"
   },
   {
     "id": "c_005",
@@ -85,7 +101,8 @@ const QUESTION_DATABASE = [
       "pdf": "気・血・津液・精の病理",
       "page": 1
     },
-    "differentialPoints": "冷え＋自汗＝衛気の消耗。"
+    "differentialPoints": "冷え＋自汗＝衛気の消耗。",
+    "knowledgeSource": "pdf"
   },
   {
     "id": "c_006",
@@ -102,7 +119,8 @@ const QUESTION_DATABASE = [
       "pdf": "気・血・津液・精の病理",
       "page": 3
     },
-    "differentialPoints": "息切れ・懶言＝宗気の消耗。"
+    "differentialPoints": "息切れ・懶言＝宗気の消耗。",
+    "knowledgeSource": "pdf"
   },
   {
     "id": "c_007",
@@ -119,7 +137,8 @@ const QUESTION_DATABASE = [
       "pdf": "血・津液の生成と生理",
       "page": 2
     },
-    "differentialPoints": "血＝神の維持・滋養。"
+    "differentialPoints": "血＝神の維持・滋養。",
+    "knowledgeSource": "pdf"
   },
   {
     "id": "c_008",
@@ -136,7 +155,8 @@ const QUESTION_DATABASE = [
       "pdf": "血・津液の運行・代謝",
       "page": 2
     },
-    "differentialPoints": "肝＝疏泄推動、心＝主血拍出、脾＝統血、肺＝宗気心肺促進。"
+    "differentialPoints": "肝＝疏泄推動、心＝主血拍出、脾＝統血、肺＝宗気心肺促進。",
+    "knowledgeSource": "pdf"
   },
   {
     "id": "c_009",
@@ -153,7 +173,8 @@ const QUESTION_DATABASE = [
       "pdf": "津液の運行・代謝",
       "page": 2
     },
-    "differentialPoints": "肺＝宣発・粛降（津液散布）。"
+    "differentialPoints": "肺＝宣発・粛降（津液散布）。",
+    "knowledgeSource": "pdf"
   },
   {
     "id": "c_010",
@@ -170,7 +191,8 @@ const QUESTION_DATABASE = [
       "pdf": "気・血・津液・精の病証名",
       "page": 2
     },
-    "differentialPoints": "実証＝気滞/気逆、血瘀、痰湿。"
+    "differentialPoints": "実証＝気滞/気逆、血瘀、痰湿。",
+    "knowledgeSource": "pdf"
   },
   {
     "id": "c_011",
@@ -187,7 +209,8 @@ const QUESTION_DATABASE = [
       "pdf": "津液不足の分類",
       "page": 3
     },
-    "differentialPoints": "傷津＝急性軽度（口渇・舌乾燥・乾便）。脱液＝慢性重度（髪乾燥・尿少）。"
+    "differentialPoints": "傷津＝急性軽度（口渇・舌乾燥・乾便）。脱液＝慢性重度（髪乾燥・尿少）。",
+    "knowledgeSource": "pdf"
   },
   {
     "id": "c_012",
@@ -204,7 +227,8 @@ const QUESTION_DATABASE = [
       "pdf": "五臓の病理・代表症状",
       "page": 5
     },
-    "differentialPoints": "陰虚共通＝五心煩熱・盗汗・舌苔少・脈細数。"
+    "differentialPoints": "陰虚共通＝五心煩熱・盗汗・舌苔少・脈細数。",
+    "knowledgeSource": "pdf"
   },
   {
     "id": "c_013",
@@ -221,7 +245,8 @@ const QUESTION_DATABASE = [
       "pdf": "気逆の病理・六腑の生理特性",
       "page": 3
     },
-    "differentialPoints": "噯気＝胃気上逆。胃＝水穀の海。"
+    "differentialPoints": "噯気＝胃気上逆。胃＝水穀の海。",
+    "knowledgeSource": "pdf"
   },
   {
     "id": "c_014",
@@ -238,7 +263,8 @@ const QUESTION_DATABASE = [
       "pdf": "五臓六腑の生理作用・生理特性",
       "page": 6
     },
-    "differentialPoints": "倉廩の官＝脾（運化）・胃（受納腐熟）。"
+    "differentialPoints": "倉廩の官＝脾（運化）・胃（受納腐熟）。",
+    "knowledgeSource": "pdf"
   },
   {
     "id": "c_015",
@@ -255,7 +281,8 @@ const QUESTION_DATABASE = [
       "pdf": "五臓の生理作用・生理特性",
       "page": 6
     },
-    "differentialPoints": "腎＝納気・主水・蔵精。"
+    "differentialPoints": "腎＝納気・主水・蔵精。",
+    "knowledgeSource": "pdf"
   },
   {
     "id": "c_016",
@@ -272,7 +299,8 @@ const QUESTION_DATABASE = [
       "pdf": "五臓の生理作用・生理特性",
       "page": 6
     },
-    "differentialPoints": "肝＝将軍の官・罷極の本・魂の居。"
+    "differentialPoints": "肝＝将軍の官・罷極の本・魂の居。",
+    "knowledgeSource": "pdf"
   },
   {
     "id": "c_017",
@@ -289,7 +317,8 @@ const QUESTION_DATABASE = [
       "pdf": "五臓の生理作用・生理特性",
       "page": 6
     },
-    "differentialPoints": "肺＝相傅の官・水の上源。"
+    "differentialPoints": "肺＝相傅の官・水の上源。",
+    "knowledgeSource": "pdf"
   },
   {
     "id": "c_018",
@@ -306,7 +335,8 @@ const QUESTION_DATABASE = [
       "pdf": "六腑の生理作用・生理特性",
       "page": 7
     },
-    "differentialPoints": "大腸の伝化＝胃の降濁と肺の粛降の補助を受ける。"
+    "differentialPoints": "大腸の伝化＝胃の降濁と肺の粛降の補助を受ける。",
+    "knowledgeSource": "pdf"
   },
   {
     "id": "c_019",
@@ -323,7 +353,8 @@ const QUESTION_DATABASE = [
       "pdf": "六腑の生理作用・生理特性",
       "page": 7
     },
-    "differentialPoints": "胆＝中正の官・決断出づ・精汁貯蔵排泄。"
+    "differentialPoints": "胆＝中正の官・決断出づ・精汁貯蔵排泄。",
+    "knowledgeSource": "pdf"
   },
   {
     "id": "c_020",
@@ -340,7 +371,8 @@ const QUESTION_DATABASE = [
       "pdf": "六腑の生理作用・生理特性",
       "page": 7
     },
-    "differentialPoints": "小腸＝受盛の官・清濁の泌別。"
+    "differentialPoints": "小腸＝受盛の官・清濁の泌別。",
+    "knowledgeSource": "pdf"
   },
   {
     "id": "c_021",
@@ -357,7 +389,8 @@ const QUESTION_DATABASE = [
       "pdf": "六腑の生理作用・生理特性",
       "page": 7
     },
-    "differentialPoints": "三焦＝津液の通路・体温調節・衛気を巡らす。"
+    "differentialPoints": "三焦＝津液の通路・体温調節・衛気を巡らす。",
+    "knowledgeSource": "pdf"
   },
   {
     "id": "c_022",
@@ -374,7 +407,8 @@ const QUESTION_DATABASE = [
       "pdf": "三焦の生理作用",
       "page": 7
     },
-    "differentialPoints": "上焦＝霧、中焦＝漚、下焦＝瀆。"
+    "differentialPoints": "上焦＝霧、中焦＝漚、下焦＝瀆。",
+    "knowledgeSource": "pdf"
   },
   {
     "id": "c_023",
@@ -391,7 +425,8 @@ const QUESTION_DATABASE = [
       "pdf": "五臓の生理作用・生理特性",
       "page": 6
     },
-    "differentialPoints": "心包＝臣使の官・膻中は心主の宮城・心保護。"
+    "differentialPoints": "心包＝臣使の官・膻中は心主の宮城・心保護。",
+    "knowledgeSource": "pdf"
   },
   {
     "id": "c_024",
@@ -408,7 +443,8 @@ const QUESTION_DATABASE = [
       "pdf": "気・血・津液・精の病理",
       "page": 3
     },
-    "differentialPoints": "中気下陥・上昇固摂減退・内臓下垂＝気陥。"
+    "differentialPoints": "中気下陥・上昇固摂減退・内臓下垂＝気陥。",
+    "knowledgeSource": "pdf"
   },
   {
     "id": "c_025",
@@ -425,7 +461,8 @@ const QUESTION_DATABASE = [
       "pdf": "気の病態",
       "page": 3
     },
-    "differentialPoints": "気滞＝脹痛・胸脇苦満・げっぷやおならで軽快。"
+    "differentialPoints": "気滞＝脹痛・胸脇苦満・げっぷやおならで軽快。",
+    "knowledgeSource": "pdf"
   },
   {
     "id": "type_b_exam_000",
@@ -442,7 +479,8 @@ const QUESTION_DATABASE = [
       "pdf": "五臓の病理・代表症状",
       "page": 5
     },
-    "differentialPoints": "胸脇苦満、精神的抑うつ感、乳房部の脹痛、脈弦の所見から肝鬱気滞を鑑別する。"
+    "differentialPoints": "胸脇苦満、精神的抑うつ感、乳房部の脹痛、脈弦の所見から肝鬱気滞を鑑別する。",
+    "knowledgeSource": "pdf"
   },
   {
     "id": "type_b_exam_001",
@@ -459,7 +497,8 @@ const QUESTION_DATABASE = [
       "pdf": "五臓の病理・代表症状",
       "page": 5
     },
-    "differentialPoints": "イライラしやすい、急躁、易怒、胸悶、げっぷやおならで楽になる、脈弦の所見から肝鬱気滞を鑑別する。"
+    "differentialPoints": "イライラしやすい、急躁、易怒、胸悶、げっぷやおならで楽になる、脈弦の所見から肝鬱気滞を鑑別する。",
+    "knowledgeSource": "pdf"
   },
   {
     "id": "type_b_exam_002",
@@ -476,7 +515,8 @@ const QUESTION_DATABASE = [
       "pdf": "五臓の病理・代表症状",
       "page": 5
     },
-    "differentialPoints": "梅核気、咽喉部の詰まり感、胸脇苦満、月経周期の乱れ、脈弦の所見から肝鬱気滞を鑑別する。"
+    "differentialPoints": "梅核気、咽喉部の詰まり感、胸脇苦満、月経周期の乱れ、脈弦の所見から肝鬱気滞を鑑別する。",
+    "knowledgeSource": "pdf"
   },
   {
     "id": "type_b_exam_003",
@@ -493,7 +533,8 @@ const QUESTION_DATABASE = [
       "pdf": "五臓の病理・代表症状",
       "page": 5
     },
-    "differentialPoints": "乳房部の脹痛、精神抑鬱、急躁、胸脇苦満、脈弦の所見から肝鬱気滞を鑑別する。"
+    "differentialPoints": "乳房部の脹痛、精神抑鬱、急躁、胸脇苦満、脈弦の所見から肝鬱気滞を鑑別する。",
+    "knowledgeSource": "pdf"
   },
   {
     "id": "type_b_exam_004",
@@ -510,7 +551,8 @@ const QUESTION_DATABASE = [
       "pdf": "五臓の病理・代表症状",
       "page": 5
     },
-    "differentialPoints": "腹部膨満感、胸悶、イライラ、げっぷやおならで症状が軽快する、脈弦の所見から肝鬱気滞を鑑別する。"
+    "differentialPoints": "腹部膨満感、胸悶、イライラ、げっぷやおならで症状が軽快する、脈弦の所見から肝鬱気滞を鑑別する。",
+    "knowledgeSource": "pdf"
   },
   {
     "id": "type_b_exam_005",
@@ -527,7 +569,8 @@ const QUESTION_DATABASE = [
       "pdf": "五臓の病理・代表症状",
       "page": 5
     },
-    "differentialPoints": "月経異常、胸脇苦満、乳房脹痛、抑うつ感、脈弦の所見から肝鬱気滞を鑑別する。"
+    "differentialPoints": "月経異常、胸脇苦満、乳房脹痛、抑うつ感、脈弦の所見から肝鬱気滞を鑑別する。",
+    "knowledgeSource": "pdf"
   },
   {
     "id": "type_b_exam_006",
@@ -544,7 +587,8 @@ const QUESTION_DATABASE = [
       "pdf": "五臓の病理・代表症状",
       "page": 5
     },
-    "differentialPoints": "激しい頭痛、眩暈、目赤、顔面紅潮、口苦、急躁、脈弦数の所見から肝火上炎を鑑別する。"
+    "differentialPoints": "激しい頭痛、眩暈、目赤、顔面紅潮、口苦、急躁、脈弦数の所見から肝火上炎を鑑別する。",
+    "knowledgeSource": "pdf"
   },
   {
     "id": "type_b_exam_007",
@@ -561,7 +605,8 @@ const QUESTION_DATABASE = [
       "pdf": "五臓の病理・代表症状",
       "page": 5
     },
-    "differentialPoints": "目赤、目の充血、頭痛、激しい怒りっぽさ（急躁・易怒）、耳鳴り、脈弦数の所見から肝火上炎を鑑別する。"
+    "differentialPoints": "目赤、目の充血、頭痛、激しい怒りっぽさ（急躁・易怒）、耳鳴り、脈弦数の所見から肝火上炎を鑑別する。",
+    "knowledgeSource": "pdf"
   },
   {
     "id": "type_b_exam_008",
@@ -578,7 +623,8 @@ const QUESTION_DATABASE = [
       "pdf": "五臓の病理・代表症状",
       "page": 5
     },
-    "differentialPoints": "口苦、口の中に苦味を感じる、頭痛、顔面紅潮、急躁、不眠、脈弦数の所見から肝火上炎を鑑別する。"
+    "differentialPoints": "口苦、口の中に苦味を感じる、頭痛、顔面紅潮、急躁、不眠、脈弦数の所見から肝火上炎を鑑別する。",
+    "knowledgeSource": "pdf"
   },
   {
     "id": "type_b_exam_009",
@@ -595,7 +641,8 @@ const QUESTION_DATABASE = [
       "pdf": "五臓の病理・代表症状",
       "page": 5
     },
-    "differentialPoints": "激しい耳鳴り、頭痛、目赤、顔面紅潮、イライラ、口苦、脈弦数の所見から肝火上炎を鑑別する。"
+    "differentialPoints": "激しい耳鳴り、頭痛、目赤、顔面紅潮、イライラ、口苦、脈弦数の所見から肝火上炎を鑑別する。",
+    "knowledgeSource": "pdf"
   },
   {
     "id": "type_b_exam_010",
@@ -612,7 +659,8 @@ const QUESTION_DATABASE = [
       "pdf": "五臓の病理・代表症状",
       "page": 5
     },
-    "differentialPoints": "顔面紅潮、頭痛、眩暈、目赤、口苦、怒りっぽい、脈弦数の所見から肝火上炎を鑑別する。"
+    "differentialPoints": "顔面紅潮、頭痛、眩暈、目赤、口苦、怒りっぽい、脈弦数の所見から肝火上炎を鑑別する。",
+    "knowledgeSource": "pdf"
   },
   {
     "id": "type_b_exam_011",
@@ -629,7 +677,8 @@ const QUESTION_DATABASE = [
       "pdf": "五臓の病理・代表症状",
       "page": 5
     },
-    "differentialPoints": "眩暈と頭痛、目赤、顔面紅潮、急躁、易怒、耳鳴り、脈弦数の所見から肝火上炎を鑑別する。"
+    "differentialPoints": "眩暈と頭痛、目赤、顔面紅潮、急躁、易怒、耳鳴り、脈弦数の所見から肝火上炎を鑑別する。",
+    "knowledgeSource": "pdf"
   },
   {
     "id": "type_b_exam_012",
@@ -646,7 +695,8 @@ const QUESTION_DATABASE = [
       "pdf": "五臓の病理・代表症状",
       "page": 5
     },
-    "differentialPoints": "目のかすみ（目花）、目乾、爪が脆く変形する、手足のしびれ、経少、脈弦細の所見から肝血虚を鑑別する。"
+    "differentialPoints": "目のかすみ（目花）、目乾、爪が脆く変形する、手足のしびれ、経少、脈弦細の所見から肝血虚を鑑別する。",
+    "knowledgeSource": "pdf"
   },
   {
     "id": "type_b_exam_013",
@@ -663,7 +713,8 @@ const QUESTION_DATABASE = [
       "pdf": "五臓の病理・代表症状",
       "page": 5
     },
-    "differentialPoints": "爪の変形、爪が割れやすく血色不良、目のかすみ、筋の痙攣（転筋）、脈弦細の所見から肝血虚を鑑別する。"
+    "differentialPoints": "爪の変形、爪が割れやすく血色不良、目のかすみ、筋の痙攣（転筋）、脈弦細の所見から肝血虚を鑑別する。",
+    "knowledgeSource": "pdf"
   },
   {
     "id": "type_b_exam_014",
@@ -680,7 +731,8 @@ const QUESTION_DATABASE = [
       "pdf": "五臓の病理・代表症状",
       "page": 5
     },
-    "differentialPoints": "こむら返り（転筋）、筋のひきつれ、目のかすみ、視力減退、爪の変形、眩暈、脈弦細の所見から肝血虚を鑑別する。"
+    "differentialPoints": "こむら返り（転筋）、筋のひきつれ、目のかすみ、視力減退、爪の変形、眩暈、脈弦細の所見から肝血虚を鑑別する。",
+    "knowledgeSource": "pdf"
   },
   {
     "id": "type_b_exam_015",
@@ -697,7 +749,8 @@ const QUESTION_DATABASE = [
       "pdf": "五臓の病理・代表症状",
       "page": 5
     },
-    "differentialPoints": "視力減退、目花、目乾、手足のしびれ、爪が薄く変形する、経色淡白、脈弦細の所見から肝血虚を鑑別する。"
+    "differentialPoints": "視力減退、目花、目乾、手足のしびれ、爪が薄く変形する、経色淡白、脈弦細の所見から肝血虚を鑑別する。",
+    "knowledgeSource": "pdf"
   },
   {
     "id": "type_b_exam_016",
@@ -714,7 +767,8 @@ const QUESTION_DATABASE = [
       "pdf": "五臓の病理・代表症状",
       "page": 5
     },
-    "differentialPoints": "経血量が少なく色が淡い、目のかすみ、爪の変形、転筋、顔面蒼白、脈弦細の所見から肝血虚を鑑別する。"
+    "differentialPoints": "経血量が少なく色が淡い、目のかすみ、爪の変形、転筋、顔面蒼白、脈弦細の所見から肝血虚を鑑別する。",
+    "knowledgeSource": "pdf"
   },
   {
     "id": "type_b_exam_017",
@@ -731,7 +785,8 @@ const QUESTION_DATABASE = [
       "pdf": "五臓の病理・代表症状",
       "page": 5
     },
-    "differentialPoints": "筋のひきつれ、手足の転筋、目乾、爪の異常、視力減退、脈弦細の所見から肝血虚を鑑別する。"
+    "differentialPoints": "筋のひきつれ、手足の転筋、目乾、爪の異常、視力減退、脈弦細の所見から肝血虚を鑑別する。",
+    "knowledgeSource": "pdf"
   },
   {
     "id": "type_b_exam_018",
@@ -748,7 +803,8 @@ const QUESTION_DATABASE = [
       "pdf": "五臓の病理・代表症状",
       "page": 5
     },
-    "differentialPoints": "目の乾燥感と異物感（目渋）、手足の筋のひきつれ（転筋）、五心煩熱、盗汗、脈弦細数の所見から肝陰虚を鑑別する。"
+    "differentialPoints": "目の乾燥感と異物感（目渋）、手足の筋のひきつれ（転筋）、五心煩熱、盗汗、脈弦細数の所見から肝陰虚を鑑別する。",
+    "knowledgeSource": "pdf"
   },
   {
     "id": "type_b_exam_019",
@@ -765,7 +821,8 @@ const QUESTION_DATABASE = [
       "pdf": "五臓の病理・代表症状",
       "page": 5
     },
-    "differentialPoints": "転筋、筋のひきつれ、目渋、午後のほてり、夜間の寝汗（盗汗）、脈弦細数の所見から肝陰虚を鑑別する。"
+    "differentialPoints": "転筋、筋のひきつれ、目渋、午後のほてり、夜間の寝汗（盗汗）、脈弦細数の所見から肝陰虚を鑑別する。",
+    "knowledgeSource": "pdf"
   },
   {
     "id": "type_b_exam_020",
@@ -782,11 +839,12 @@ const QUESTION_DATABASE = [
       "pdf": "五臓の病理・代表症状",
       "page": 5
     },
-    "differentialPoints": "目渋、目の異物感と乾燥、転筋、手足心熱、頬部紅潮、脈弦細数の所見から肝陰虚を鑑別する。"
+    "differentialPoints": "目渋、目の異物感と乾燥、転筋、手足心熱、頬部紅潮、脈弦細数の所見から肝陰虚を鑑別する。",
+    "knowledgeSource": "pdf"
   },
   {
     "id": "type_b_exam_021",
-    "question": "次の文で示す患者の病証で最も適切なのはどれか。\n「41歳の女性。主訴は手足のほてり。手足のほてり、寝汗、目に違和感がある、筋肉がひきつるを伴う。舌質は紅、舌苔少、脈弦細数を認める。」",
+    "question": "次の文で示す患者の病証で最も適切なのはどれか。\n「41歳の女性。主訴は手足のほてり。寝汗、目に違和感がある、筋肉がひきつるを伴う。舌質は紅、舌苔少、脈弦細数を認める。」",
     "choices": [
       "肝血虚",
       "肝陰虚",
@@ -799,7 +857,8 @@ const QUESTION_DATABASE = [
       "pdf": "五臓の病理・代表症状",
       "page": 5
     },
-    "differentialPoints": "手足のほてり、五心煩熱、盗汗、目渋、筋のひきつれ（転筋）、脈弦細数の所見から肝陰虚を鑑別する。"
+    "differentialPoints": "手足のほてり、五心煩熱、盗汗、目渋、筋のひきつれ（転筋）、脈弦細数の所見から肝陰虚を鑑別する。",
+    "knowledgeSource": "pdf"
   },
   {
     "id": "type_b_exam_022",
@@ -816,7 +875,8 @@ const QUESTION_DATABASE = [
       "pdf": "五臓の病理・代表症状",
       "page": 5
     },
-    "differentialPoints": "夜間の寝汗（盗汗）、目渋、転筋、ほてり、頬部紅潮、脈弦細数の所見から肝陰虚を鑑別する。"
+    "differentialPoints": "夜間の寝汗（盗汗）、目渋、転筋、ほてり、頬部紅潮、脈弦細数の所見から肝陰虚を鑑別する。",
+    "knowledgeSource": "pdf"
   },
   {
     "id": "type_b_exam_023",
@@ -833,7 +893,8 @@ const QUESTION_DATABASE = [
       "pdf": "五臓の病理・代表症状",
       "page": 5
     },
-    "differentialPoints": "目の異物感（目渋）、転筋、手足心熱、盗汗、ほてり、脈弦細数の所見から肝陰虚を鑑別する。"
+    "differentialPoints": "目の異物感（目渋）、転筋、手足心熱、盗汗、ほてり、脈弦細数の所見から肝陰虚を鑑別する。",
+    "knowledgeSource": "pdf"
   },
   {
     "id": "type_b_exam_024",
@@ -850,7 +911,8 @@ const QUESTION_DATABASE = [
       "pdf": "五臓の病理・代表症状",
       "page": 5
     },
-    "differentialPoints": "激しい頭痛と眩暈、目の充血、急躁、耳鳴り、足腰のだるさ（腰膝酸軟）、脈弦細数の所見から肝陽上亢を鑑別する。"
+    "differentialPoints": "激しい頭痛と眩暈、目の充血、急躁、耳鳴り、足腰のだるさ（腰膝酸軟）、脈弦細数の所見から肝陽上亢を鑑別する。",
+    "knowledgeSource": "pdf"
   },
   {
     "id": "type_b_exam_025",
@@ -867,7 +929,8 @@ const QUESTION_DATABASE = [
       "pdf": "五臓の病理・代表症状",
       "page": 5
     },
-    "differentialPoints": "眩暈、頭痛、目の充血、イライラ、腰や膝に力が入らない（腰膝酸軟）、耳鳴り、脈弦細数の所見から肝陽上亢を鑑別する。"
+    "differentialPoints": "眩暈、頭痛、目の充血、イライラ、腰や膝に力が入らない（腰膝酸軟）、耳鳴り、脈弦細数の所見から肝陽上亢を鑑別する。",
+    "knowledgeSource": "pdf"
   },
   {
     "id": "type_b_exam_026",
@@ -884,7 +947,8 @@ const QUESTION_DATABASE = [
       "pdf": "五臓の病理・代表症状",
       "page": 5
     },
-    "differentialPoints": "目の充血、頭痛、眩暈、急躁・易怒、耳鳴り、腰膝酸軟、手足心熱、脈弦細数の所見から肝陽上亢を鑑別する。"
+    "differentialPoints": "目の充血、頭痛、眩暈、急躁・易怒、耳鳴り、腰膝酸軟、手足心熱、脈弦細数の所見から肝陽上亢を鑑別する。",
+    "knowledgeSource": "pdf"
   },
   {
     "id": "type_b_exam_027",
@@ -901,7 +965,8 @@ const QUESTION_DATABASE = [
       "pdf": "五臓の病理・代表症状",
       "page": 5
     },
-    "differentialPoints": "耳鳴りと頭痛、激しい眩暈、目の充血、急躁、足腰のだるさ（腰膝酸軟）、盗汗、脈弦細数の所見から肝陽上亢を鑑別する。"
+    "differentialPoints": "耳鳴りと頭痛、激しい眩暈、目の充血、急躁、足腰のだるさ（腰膝酸軟）、盗汗、脈弦細数の所見から肝陽上亢を鑑別する。",
+    "knowledgeSource": "pdf"
   },
   {
     "id": "type_b_exam_028",
@@ -918,7 +983,8 @@ const QUESTION_DATABASE = [
       "pdf": "五臓の病理・代表症状",
       "page": 5
     },
-    "differentialPoints": "急躁・易怒、頭痛、眩暈、目の充血、耳鳴り、腰膝酸軟、脈弦細数の所見から肝陽上亢を鑑別する。"
+    "differentialPoints": "急躁・易怒、頭痛、眩暈、目の充血、耳鳴り、腰膝酸軟、脈弦細数の所見から肝陽上亢を鑑別する。",
+    "knowledgeSource": "pdf"
   },
   {
     "id": "type_b_exam_029",
@@ -935,7 +1001,8 @@ const QUESTION_DATABASE = [
       "pdf": "五臓の病理・代表症状",
       "page": 5
     },
-    "differentialPoints": "頭痛と目の充血、眩暈、耳鳴り、足腰のだるさ（腰膝酸軟）、ほてり、脈弦細数の所見から肝陽上亢を鑑別する。"
+    "differentialPoints": "頭痛と目の充血、眩暈、耳鳴り、足腰のだるさ（腰膝酸軟）、ほてり、脈弦細数の所見から肝陽上亢を鑑別する。",
+    "knowledgeSource": "pdf"
   },
   {
     "id": "type_b_exam_030",
@@ -952,11 +1019,12 @@ const QUESTION_DATABASE = [
       "pdf": "五臓の病理・代表症状",
       "page": 5
     },
-    "differentialPoints": "動悸（心悸）、胸悶、息切れ、全身の倦怠感、自汗、脈細弱の所見から心気虚を鑑別する。"
+    "differentialPoints": "動悸（心悸）、胸悶、息切れ、全身の倦怠感、自汗、脈細弱の所見から心気虚を鑑別する。",
+    "knowledgeSource": "pdf"
   },
   {
     "id": "type_b_exam_031",
-    "question": "次の文で示す患者の病証で最も適切なのはどれか。\n「55歳の女性。主訴は強い動悸。動悸、胸のつかえ感、少し動くと少し動くと汗が出るが出る、疲労倦怠感、顔色が青白いを伴う。舌質は淡、脈細弱を認める。」",
+    "question": "次の文で示す患者の病証で最も適切なのはどれか。\n「55歳の女性。主訴は強い動悸。胸のつかえ感、少し動くと少し動くと汗が出るが出る、疲労倦怠感、顔色が青白いを伴う。舌質は淡、脈細弱を認める。」",
     "choices": [
       "心陰虚",
       "心血虚",
@@ -969,11 +1037,12 @@ const QUESTION_DATABASE = [
       "pdf": "五臓の病理・代表症状",
       "page": 5
     },
-    "differentialPoints": "怔忡、心悸、胸悶、少し動くと自汗が出る、疲労倦怠感、顔面蒼白、脈細弱の所見から心気虚を鑑別する。"
+    "differentialPoints": "怔忡、心悸、胸悶、少し動くと自汗が出る、疲労倦怠感、顔面蒼白、脈細弱の所見から心気虚を鑑別する。",
+    "knowledgeSource": "pdf"
   },
   {
     "id": "type_b_exam_032",
-    "question": "次の文で示す患者の病証で最も適切なのはどれか。\n「48歳の男性。主訴は階段での息切れ。動悸、動悸、胸のつかえ感、倦怠感、少し動くと汗が出るを伴う。舌質は淡、脈細弱を認める。」",
+    "question": "次の文で示す患者の病証で最も適切なのはどれか。\n「48歳の男性。主訴は階段での息切れ。動悸、胸のつかえ感、倦怠感、少し動くと汗が出るを伴う。舌質は淡、脈細弱を認める。」",
     "choices": [
       "心気虚",
       "心血虚",
@@ -986,7 +1055,8 @@ const QUESTION_DATABASE = [
       "pdf": "五臓の病理・代表症状",
       "page": 5
     },
-    "differentialPoints": "階段での息切れ、動悸、心悸、胸のつかえ感（胸悶）、倦怠感、自汗、脈細弱の所見から心気虚を鑑別する。"
+    "differentialPoints": "階段での息切れ、動悸、心悸、胸のつかえ感（胸悶）、倦怠感、自汗、脈細弱の所見から心気虚を鑑別する。",
+    "knowledgeSource": "pdf"
   },
   {
     "id": "type_b_exam_033",
@@ -1003,7 +1073,8 @@ const QUESTION_DATABASE = [
       "pdf": "五臓の病理・代表症状",
       "page": 5
     },
-    "differentialPoints": "胸悶、心悸、怔忡、息切れ、疲れやすく自汗が目立つ、脈細弱の所見から心気虚を鑑別する。"
+    "differentialPoints": "胸悶、心悸、怔忡、息切れ、疲れやすく自汗が目立つ、脈細弱の所見から心気虚を鑑別する。",
+    "knowledgeSource": "pdf"
   },
   {
     "id": "type_b_exam_034",
@@ -1020,7 +1091,8 @@ const QUESTION_DATABASE = [
       "pdf": "五臓の病理・代表症状",
       "page": 5
     },
-    "differentialPoints": "自汗、動悸、息切れ、倦怠感、顔面蒼白、手足の冷えはない、脈細弱の所見から心気虚を鑑別する。"
+    "differentialPoints": "自汗、動悸、息切れ、倦怠感、顔面蒼白、手足の冷えはない、脈細弱の所見から心気虚を鑑別する。",
+    "knowledgeSource": "pdf"
   },
   {
     "id": "type_b_exam_035",
@@ -1037,7 +1109,8 @@ const QUESTION_DATABASE = [
       "pdf": "五臓の病理・代表症状",
       "page": 5
     },
-    "differentialPoints": "疲労倦怠感、動悸（心悸）、胸悶、息切れ、自汗、脈細弱の所見から心気虚を鑑別する。"
+    "differentialPoints": "疲労倦怠感、動悸（心悸）、胸悶、息切れ、自汗、脈細弱の所見から心気虚を鑑別する。",
+    "knowledgeSource": "pdf"
   },
   {
     "id": "type_b_exam_036",
@@ -1054,7 +1127,8 @@ const QUESTION_DATABASE = [
       "pdf": "五臓の病理・代表症状",
       "page": 5
     },
-    "differentialPoints": "前胸部の痛み（胸痛）、心悸、怔忡、胸悶、四肢の冷え、強い寒がり（畏寒）、脈細弱の所見から心陽虚を鑑別する。"
+    "differentialPoints": "前胸部の痛み（胸痛）、心悸、怔忡、胸悶、四肢の冷え、強い寒がり（畏寒）、脈細弱の所見から心陽虚を鑑別する。",
+    "knowledgeSource": "pdf"
   },
   {
     "id": "type_b_exam_037",
@@ -1071,11 +1145,12 @@ const QUESTION_DATABASE = [
       "pdf": "五臓の病理・代表症状",
       "page": 5
     },
-    "differentialPoints": "強い寒がり、心悸、胸痛、手足が冷える、息切れ、自汗、脈細弱の所見から心陽虚を鑑別する。"
+    "differentialPoints": "強い寒がり、心悸、胸痛、手足が冷える、息切れ、自汗、脈細弱の所見から心陽虚を鑑別する。",
+    "knowledgeSource": "pdf"
   },
   {
     "id": "type_b_exam_038",
-    "question": "次の文で示す患者の病証で最も適切なのはどれか。\n「62歳の男性。主訴は動悸と強い冷え。強い動悸、胸痛、四肢の冷え、寒がり、顔色が青白いを伴う。舌質は淡、胖大舌、脈細弱を認める。」",
+    "question": "次の文で示す患者の病証で最も適切なのはどれか。\n「62歳の男性。主訴は動悸と強い冷え。強い胸痛、四肢の冷え、寒がり、顔色が青白いを伴う。舌質は淡、胖大舌、脈細弱を認める。」",
     "choices": [
       "心気虚",
       "心陽虚",
@@ -1088,7 +1163,8 @@ const QUESTION_DATABASE = [
       "pdf": "五臓の病理・代表症状",
       "page": 5
     },
-    "differentialPoints": "動悸と強い冷え、心悸、怔忡、胸痛、四肢の冷え、畏寒、顔面蒼白、脈細弱の所見から心陽虚を鑑別する。"
+    "differentialPoints": "動悸と強い冷え、心悸、怔忡、胸痛、四肢の冷え、畏寒、顔面蒼白、脈細弱の所見から心陽虚を鑑別する。",
+    "knowledgeSource": "pdf"
   },
   {
     "id": "type_b_exam_039",
@@ -1105,7 +1181,8 @@ const QUESTION_DATABASE = [
       "pdf": "五臓の病理・代表症状",
       "page": 5
     },
-    "differentialPoints": "四肢の冷え、胸悶、胸痛、動悸、寒がり、息切れ、脈細弱の所見から心陽虚を鑑別する。"
+    "differentialPoints": "四肢の冷え、胸悶、胸痛、動悸、寒がり、息切れ、脈細弱の所見から心陽虚を鑑別する。",
+    "knowledgeSource": "pdf"
   },
   {
     "id": "type_b_exam_040",
@@ -1122,7 +1199,8 @@ const QUESTION_DATABASE = [
       "pdf": "五臓の病理・代表症状",
       "page": 5
     },
-    "differentialPoints": "胸痛、心悸、胸悶、四肢の冷え、強い寒がり、自汗、脈細弱の所見から心陽虚を鑑別する。"
+    "differentialPoints": "胸痛、心悸、胸悶、四肢の冷え、強い寒がり、自汗、脈細弱の所見から心陽虚を鑑別する。",
+    "knowledgeSource": "pdf"
   },
   {
     "id": "type_b_exam_041",
@@ -1139,7 +1217,8 @@ const QUESTION_DATABASE = [
       "pdf": "五臓の病理・代表症状",
       "page": 5
     },
-    "differentialPoints": "動悸（心悸）、胸痛、胸悶、手足の冷え、寒がり、胖大舌、脈細弱の所見から心陽虚を鑑別する。"
+    "differentialPoints": "動悸（心悸）、胸痛、胸悶、手足の冷え、寒がり、胖大舌、脈細弱の所見から心陽虚を鑑別する。",
+    "knowledgeSource": "pdf"
   },
   {
     "id": "type_b_exam_042",
@@ -1156,7 +1235,8 @@ const QUESTION_DATABASE = [
       "pdf": "五臓の病理・代表症状",
       "page": 5
     },
-    "differentialPoints": "不眠、動悸（心悸）、夢を多く見て起きる（多夢）、物忘れ（健忘）、気力減退、顔面蒼白、脈細弱の所見から心血虚を鑑別する。"
+    "differentialPoints": "不眠、動悸（心悸）、夢を多く見て起きる（多夢）、物忘れ（健忘）、気力減退、顔面蒼白、脈細弱の所見から心血虚を鑑別する。",
+    "knowledgeSource": "pdf"
   },
   {
     "id": "type_b_exam_043",
@@ -1173,7 +1253,8 @@ const QUESTION_DATABASE = [
       "pdf": "五臓の病理・代表症状",
       "page": 5
     },
-    "differentialPoints": "動悸（心悸）、眠りが浅く不眠、多夢、物忘れ（健忘）、口唇淡白、脈細弱の所見から心血虚を鑑別する。"
+    "differentialPoints": "動悸（心悸）、眠りが浅く不眠、多夢、物忘れ（健忘）、口唇淡白、脈細弱の所見から心血虚を鑑別する。",
+    "knowledgeSource": "pdf"
   },
   {
     "id": "type_b_exam_044",
@@ -1190,7 +1271,8 @@ const QUESTION_DATABASE = [
       "pdf": "五臓の病理・代表症状",
       "page": 5
     },
-    "differentialPoints": "物忘れ（健忘）、動悸、不眠、多夢、顔面や口唇の血色不良、眩暈、脈細弱の所見から心血虚を鑑別する。"
+    "differentialPoints": "物忘れ（健忘）、動悸、不眠、多夢、顔面や口唇の血色不良、眩暈、脈細弱の所見から心血虚を鑑別する。",
+    "knowledgeSource": "pdf"
   },
   {
     "id": "type_b_exam_045",
@@ -1207,7 +1289,8 @@ const QUESTION_DATABASE = [
       "pdf": "五臓の病理・代表症状",
       "page": 5
     },
-    "differentialPoints": "多夢、動悸、不眠、健忘、顔面蒼白、爪や筋の変形はない、脈細弱の所見から心血虚を鑑別する。"
+    "differentialPoints": "多夢、動悸、不眠、健忘、顔面蒼白、爪や筋の変形はない、脈細弱の所見から心血虚を鑑別する。",
+    "knowledgeSource": "pdf"
   },
   {
     "id": "type_b_exam_046",
@@ -1224,7 +1307,8 @@ const QUESTION_DATABASE = [
       "pdf": "五臓の病理・代表症状",
       "page": 5
     },
-    "differentialPoints": "動悸と不眠、多夢、健忘、口唇淡白、眩暈、脈細弱の所見から心血虚を鑑別する。"
+    "differentialPoints": "動悸と不眠、多夢、健忘、口唇淡白、眩暈、脈細弱の所見から心血虚を鑑別する。",
+    "knowledgeSource": "pdf"
   },
   {
     "id": "type_b_exam_047",
@@ -1241,11 +1325,12 @@ const QUESTION_DATABASE = [
       "pdf": "五臓の病理・代表症状",
       "page": 5
     },
-    "differentialPoints": "眠れない（不眠）、動悸（心悸）、多夢、物忘れ、顔面蒼白、脈細弱の所見から心血虚を鑑別する。"
+    "differentialPoints": "眠れない（不眠）、動悸（心悸）、多夢、物忘れ、顔面蒼白、脈細弱の所見から心血虚を鑑別する。",
+    "knowledgeSource": "pdf"
   },
   {
     "id": "type_b_exam_048",
-    "question": "次の文で示す患者の病証で最も適切なのはどれか。\n「40歳の女性。主訴は動悸。不眠、多夢、健忘、手足のほてり、手足のほてり、寝汗を伴う。舌質は舌尖紅、脈細数を認める。」",
+    "question": "次の文で示す患者の病証で最も適切なのはどれか。\n「40歳の女性。主訴は動悸。不眠、多夢、健忘、手足のほてり、寝汗を伴う。舌質は舌尖紅、脈細数を認める。」",
     "choices": [
       "心火亢盛",
       "腎陰虚",
@@ -1258,7 +1343,8 @@ const QUESTION_DATABASE = [
       "pdf": "五臓の病理・代表症状",
       "page": 5
     },
-    "differentialPoints": "動悸（心悸）、不眠、多夢、健忘、手足のほてり、五心煩熱、盗汗、脈細数の所見から心陰虚を鑑別する。"
+    "differentialPoints": "動悸（心悸）、不眠、多夢、健忘、手足のほてり、五心煩熱、盗汗、脈細数の所見から心陰虚を鑑別する。",
+    "knowledgeSource": "pdf"
   },
   {
     "id": "type_b_exam_049",
@@ -1275,7 +1361,8 @@ const QUESTION_DATABASE = [
       "pdf": "五臓の病理・代表症状",
       "page": 5
     },
-    "differentialPoints": "夕方のほてり（潮熱）、頬部紅潮、動悸、不眠、多夢、健忘、五心煩熱、脈細数の所見から心陰虚を鑑別する。"
+    "differentialPoints": "夕方のほてり（潮熱）、頬部紅潮、動悸、不眠、多夢、健忘、五心煩熱、脈細数の所見から心陰虚を鑑別する。",
+    "knowledgeSource": "pdf"
   },
   {
     "id": "type_b_exam_050",
@@ -1292,7 +1379,8 @@ const QUESTION_DATABASE = [
       "pdf": "五臓の病理・代表症状",
       "page": 5
     },
-    "differentialPoints": "寝汗（盗汗）、心悸、怔忡、不眠、手足心熱、頬部紅潮、脈細数の所見から心陰虚を鑑別する。"
+    "differentialPoints": "寝汗（盗汗）、心悸、怔忡、不眠、手足心熱、頬部紅潮、脈細数の所見から心陰虚を鑑別する。",
+    "knowledgeSource": "pdf"
   },
   {
     "id": "type_b_exam_051",
@@ -1309,7 +1397,8 @@ const QUESTION_DATABASE = [
       "pdf": "五臓の病理・代表症状",
       "page": 5
     },
-    "differentialPoints": "手足のひらの熱感、五心煩熱、動悸、不眠、多夢、健忘、盗汗、脈細数の所見から心陰虚を鑑別する。"
+    "differentialPoints": "手足のひらの熱感、五心煩熱、動悸、不眠、多夢、健忘、盗汗、脈細数の所見から心陰虚を鑑別する。",
+    "knowledgeSource": "pdf"
   },
   {
     "id": "type_b_exam_052",
@@ -1326,7 +1415,8 @@ const QUESTION_DATABASE = [
       "pdf": "五臓の病理・代表症状",
       "page": 5
     },
-    "differentialPoints": "不眠とほてり、動悸、多夢、五心煩熱、潮熱、頬部紅潮、脈細数の所見から心陰虚を鑑別する。"
+    "differentialPoints": "不眠とほてり、動悸、多夢、五心煩熱、潮熱、頬部紅潮、脈細数の所見から心陰虚を鑑別する。",
+    "knowledgeSource": "pdf"
   },
   {
     "id": "type_b_exam_053",
@@ -1343,7 +1433,8 @@ const QUESTION_DATABASE = [
       "pdf": "五臓の病理・代表症状",
       "page": 5
     },
-    "differentialPoints": "頬部紅潮、動悸（心悸）、不眠、健忘、手足心熱、盗汗、脈細数の所見から心陰虚を鑑別する。"
+    "differentialPoints": "頬部紅潮、動悸（心悸）、不眠、健忘、手足心熱、盗汗、脈細数の所見から心陰虚を鑑別する。",
+    "knowledgeSource": "pdf"
   },
   {
     "id": "type_b_exam_054",
@@ -1360,7 +1451,8 @@ const QUESTION_DATABASE = [
       "pdf": "五臓の病理・代表症状",
       "page": 5
     },
-    "differentialPoints": "激しい焦燥感（心煩）、心悸、全く眠れない、口渇、顔面紅潮、尿が濃く赤い（小便短赤）、口舌に瘡、脈数の所見から心火亢盛を鑑別する。"
+    "differentialPoints": "激しい焦燥感（心煩）、心悸、全く眠れない、口渇、顔面紅潮、尿が濃く赤い（小便短赤）、口舌に瘡、脈数の所見から心火亢盛を鑑別する。",
+    "knowledgeSource": "pdf"
   },
   {
     "id": "type_b_exam_055",
@@ -1377,7 +1469,8 @@ const QUESTION_DATABASE = [
       "pdf": "五臓の病理・代表症状",
       "page": 5
     },
-    "differentialPoints": "口舌の潰瘍（口舌に瘡）、動悸、激しいイライラ（心煩）、不眠、口渇、小便短赤、脈数の所見から心火亢盛を鑑別する。"
+    "differentialPoints": "口舌の潰瘍（口舌に瘡）、動悸、激しいイライラ（心煩）、不眠、口渇、小便短赤、脈数の所見から心火亢盛を鑑別する。",
+    "knowledgeSource": "pdf"
   },
   {
     "id": "type_b_exam_056",
@@ -1394,7 +1487,8 @@ const QUESTION_DATABASE = [
       "pdf": "五臓の病理・代表症状",
       "page": 5
     },
-    "differentialPoints": "強い不眠、動悸（心悸）、心煩、顔面紅潮、冷水を欲する口渇、口舌に瘡、脈数の所見から心火亢盛を鑑別する。"
+    "differentialPoints": "強い不眠、動悸（心悸）、心煩、顔面紅潮、冷水を欲する口渇、口舌に瘡、脈数の所見から心火亢盛を鑑別する。",
+    "knowledgeSource": "pdf"
   },
   {
     "id": "type_b_exam_057",
@@ -1411,7 +1505,8 @@ const QUESTION_DATABASE = [
       "pdf": "五臓の病理・代表症状",
       "page": 5
     },
-    "differentialPoints": "尿が濃く赤みがかかる（小便短赤）、心悸、激しい心煩、不眠、口渇、口舌生瘡、脈数の所見から心火亢盛を鑑別する。"
+    "differentialPoints": "尿が濃く赤みがかかる（小便短赤）、心悸、激しい心煩、不眠、口渇、口舌生瘡、脈数の所見から心火亢盛を鑑別する。",
+    "knowledgeSource": "pdf"
   },
   {
     "id": "type_b_exam_058",
@@ -1428,7 +1523,8 @@ const QUESTION_DATABASE = [
       "pdf": "五臓の病理・代表症状",
       "page": 5
     },
-    "differentialPoints": "動悸と強い口渇、心煩、眠れない、顔面紅潮、小便短赤、舌の潰瘍、脈数の所見から心火亢盛を鑑別する。"
+    "differentialPoints": "動悸と強い口渇、心煩、眠れない、顔面紅潮、小便短赤、舌の潰瘍、脈数の所見から心火亢盛を鑑別する。",
+    "knowledgeSource": "pdf"
   },
   {
     "id": "type_b_exam_059",
@@ -1445,7 +1541,8 @@ const QUESTION_DATABASE = [
       "pdf": "五臓の病理・代表症状",
       "page": 5
     },
-    "differentialPoints": "心煩、動悸、不眠、口渇、顔面紅潮、小便短赤、口舌に瘡、脈数の所見から心火亢盛を鑑別する。"
+    "differentialPoints": "心煩、動悸、不眠、口渇、顔面紅潮、小便短赤、口舌に瘡、脈数の所見から心火亢盛を鑑別する。",
+    "knowledgeSource": "pdf"
   },
   {
     "id": "type_b_exam_060",
@@ -1462,7 +1559,8 @@ const QUESTION_DATABASE = [
       "pdf": "五臓の病理・代表症状",
       "page": 5
     },
-    "differentialPoints": "前胸部の激痛、針で刺すような鋭い痛み（刺痛）、痛む場所は固定、夜間に痛みが増強、心悸、脈濇の所見から心血瘀阻を鑑別する。"
+    "differentialPoints": "前胸部の激痛、針で刺すような鋭い痛み（刺痛）、痛む場所は固定、夜間に痛みが増強、心悸、脈濇の所見から心血瘀阻を鑑別する。",
+    "knowledgeSource": "pdf"
   },
   {
     "id": "type_b_exam_061",
@@ -1479,7 +1577,8 @@ const QUESTION_DATABASE = [
       "pdf": "五臓の病理・代表症状",
       "page": 5
     },
-    "differentialPoints": "胸の刺痛、動悸、固定痛、夜間に痛みが増悪する、不整脈を指摘された、脈濇の所見から心血瘀阻を鑑別する。"
+    "differentialPoints": "胸の刺痛、動悸、固定痛、夜間に痛みが増悪する、不整脈を指摘された、脈濇の所見から心血瘀阻を鑑別する。",
+    "knowledgeSource": "pdf"
   },
   {
     "id": "type_b_exam_062",
@@ -1496,7 +1595,8 @@ const QUESTION_DATABASE = [
       "pdf": "五臓の病理・代表症状",
       "page": 5
     },
-    "differentialPoints": "夜間に悪化する胸痛、心悸、怔忡、前胸部の刺痛、痛む場所は常に一定、脈濇の所見から心血瘀阻を鑑別する。"
+    "differentialPoints": "夜間に悪化する胸痛、心悸、怔忡、前胸部の刺痛、痛む場所は常に一定、脈濇の所見から心血瘀阻を鑑別する。",
+    "knowledgeSource": "pdf"
   },
   {
     "id": "type_b_exam_063",
@@ -1513,7 +1613,8 @@ const QUESTION_DATABASE = [
       "pdf": "五臓の病理・代表症状",
       "page": 5
     },
-    "differentialPoints": "前胸部の固定痛、動悸、前胸部の刺痛、夜間に増強、脈が渋る、脈濇の所見から心血瘀阻を鑑別する。"
+    "differentialPoints": "前胸部の固定痛、動悸、前胸部の刺痛、夜間に増強、脈が渋る、脈濇の所見から心血瘀阻を鑑別する。",
+    "knowledgeSource": "pdf"
   },
   {
     "id": "type_b_exam_064",
@@ -1530,7 +1631,8 @@ const QUESTION_DATABASE = [
       "pdf": "五臓の病理・代表症状",
       "page": 5
     },
-    "differentialPoints": "前胸部の刺痛、心悸、怔忡、固定痛、夜間に症状が増強する、脈濇の所見から心血瘀阻を鑑別する。"
+    "differentialPoints": "前胸部の刺痛、心悸、怔忡、固定痛、夜間に症状が増強する、脈濇の所見から心血瘀阻を鑑別する。",
+    "knowledgeSource": "pdf"
   },
   {
     "id": "type_b_exam_065",
@@ -1547,7 +1649,8 @@ const QUESTION_DATABASE = [
       "pdf": "五臓の病理・代表症状",
       "page": 5
     },
-    "differentialPoints": "動悸と前胸部痛、針で刺すような痛み、場所は固定、夜間に悪化、脈濇の所見から心血瘀阻を鑑別する。"
+    "differentialPoints": "動悸と前胸部痛、針で刺すような痛み、場所は固定、夜間に悪化、脈濇の所見から心血瘀阻を鑑別する。",
+    "knowledgeSource": "pdf"
   },
   {
     "id": "type_b_exam_066",
@@ -1564,7 +1667,8 @@ const QUESTION_DATABASE = [
       "pdf": "五臓の病理・代表症状",
       "page": 5
     },
-    "differentialPoints": "食欲不振、食後の腹脹、大便溏薄、息切れ、自汗、全身の倦怠感、脈弱の所見から脾気虚を鑑別する。"
+    "differentialPoints": "食欲不振、食後の腹脹、大便溏薄、息切れ、自汗、全身の倦怠感、脈弱の所見から脾気虚を鑑別する。",
+    "knowledgeSource": "pdf"
   },
   {
     "id": "type_b_exam_067",
@@ -1581,7 +1685,8 @@ const QUESTION_DATABASE = [
       "pdf": "五臓の病理・代表症状",
       "page": 5
     },
-    "differentialPoints": "食後の腹部膨満感、食欲がなく軟便（大便溏薄）が続く、倦怠感、息切れ、冷えはない、脈弱の所見から脾気虚を鑑別する。"
+    "differentialPoints": "食後の腹部膨満感、食欲がなく軟便（大便溏薄）が続く、倦怠感、息切れ、冷えはない、脈弱の所見から脾気虚を鑑別する。",
+    "knowledgeSource": "pdf"
   },
   {
     "id": "type_b_exam_068",
@@ -1598,7 +1703,8 @@ const QUESTION_DATABASE = [
       "pdf": "五臓の病理・代表症状",
       "page": 5
     },
-    "differentialPoints": "軟便（大便溏薄）、食欲不振、腹脹、倦怠感、自汗、手足の冷えはない、脈弱の所見から脾気虚を鑑別する。"
+    "differentialPoints": "軟便（大便溏薄）、食欲不振、腹脹、倦怠感、自汗、手足の冷えはない、脈弱の所見から脾気虚を鑑別する。",
+    "knowledgeSource": "pdf"
   },
   {
     "id": "type_b_exam_069",
@@ -1615,7 +1721,8 @@ const QUESTION_DATABASE = [
       "pdf": "五臓の病理・代表症状",
       "page": 5
     },
-    "differentialPoints": "全身の疲労倦怠感、食欲不振、食後の腹脹、大便溏薄、息切れ、自汗、脈弱の所見から脾気虚を鑑別する。"
+    "differentialPoints": "全身の疲労倦怠感、食欲不振、食後の腹脹、大便溏薄、息切れ、自汗、脈弱の所見から脾気虚を鑑別する。",
+    "knowledgeSource": "pdf"
   },
   {
     "id": "type_b_exam_070",
@@ -1632,7 +1739,8 @@ const QUESTION_DATABASE = [
       "pdf": "五臓の病理・代表症状",
       "page": 5
     },
-    "differentialPoints": "腹脹、食欲不振、大便溏薄、息切れ、自汗、倦怠感、脈弱の所見から脾気虚を鑑別する。"
+    "differentialPoints": "腹脹、食欲不振、大便溏薄、息切れ、自汗、倦怠感、脈弱の所見から脾気虚を鑑別する。",
+    "knowledgeSource": "pdf"
   },
   {
     "id": "type_b_exam_071",
@@ -1649,7 +1757,8 @@ const QUESTION_DATABASE = [
       "pdf": "五臓の病理・代表症状",
       "page": 5
     },
-    "differentialPoints": "食欲不振と倦怠感、食後の腹脹、大便溏薄、自汗、息切れ、脈弱の所見から脾気虚を鑑別する。"
+    "differentialPoints": "食欲不振と倦怠感、食後の腹脹、大便溏薄、自汗、息切れ、脈弱の所見から脾気虚を鑑別する。",
+    "knowledgeSource": "pdf"
   },
   {
     "id": "type_b_exam_072",
@@ -1666,7 +1775,8 @@ const QUESTION_DATABASE = [
       "pdf": "五臓の病理・代表症状",
       "page": 5
     },
-    "differentialPoints": "水のような下痢（水様便）、食欲不振、腹脹、腹部の冷え、四肢の冷え、強い寒がり（畏寒）、脈弱の所見から脾陽虚を鑑別する。"
+    "differentialPoints": "水のような下痢（水様便）、食欲不振、腹脹、腹部の冷え、四肢の冷え、強い寒がり（畏寒）、脈弱の所見から脾陽虚を鑑別する。",
+    "knowledgeSource": "pdf"
   },
   {
     "id": "type_b_exam_073",
@@ -1683,7 +1793,8 @@ const QUESTION_DATABASE = [
       "pdf": "五臓の病理・代表症状",
       "page": 5
     },
-    "differentialPoints": "腹部の強い冷え、腹脹、食欲不振、水様便、四肢が冷えて寒がる、疲労倦怠感、脈弱の所見から脾陽虚を鑑別する。"
+    "differentialPoints": "腹部の強い冷え、腹脹、食欲不振、水様便、四肢が冷えて寒がる、疲労倦怠感、脈弱の所見から脾陽虚を鑑別する。",
+    "knowledgeSource": "pdf"
   },
   {
     "id": "type_b_exam_074",
@@ -1700,7 +1811,8 @@ const QUESTION_DATABASE = [
       "pdf": "五臓の病理・代表症状",
       "page": 5
     },
-    "differentialPoints": "四肢の冷えと軟便、水様便、腹部が冷えて痛む、寒がり、食欲不振、顔面蒼白、脈弱の所見から脾陽虚を鑑別する。"
+    "differentialPoints": "四肢の冷えと軟便、水様便、腹部が冷えて痛む、寒がり、食欲不振、顔面蒼白、脈弱の所見から脾陽虚を鑑別する。",
+    "knowledgeSource": "pdf"
   },
   {
     "id": "type_b_exam_075",
@@ -1717,7 +1829,8 @@ const QUESTION_DATABASE = [
       "pdf": "五臓の病理・代表症状",
       "page": 5
     },
-    "differentialPoints": "水様便、食欲不振、腹脹、腹部や四肢の冷え、強い寒がり（畏寒）、脈弱の所見から脾陽虚を鑑別する。"
+    "differentialPoints": "水様便、食欲不振、腹脹、腹部や四肢の冷え、強い寒がり（畏寒）、脈弱の所見から脾陽虚を鑑別する。",
+    "knowledgeSource": "pdf"
   },
   {
     "id": "type_b_exam_076",
@@ -1734,7 +1847,8 @@ const QUESTION_DATABASE = [
       "pdf": "五臓の病理・代表症状",
       "page": 5
     },
-    "differentialPoints": "強い寒がり（畏寒）、食欲不振、腹脹、水様便、腹部と四肢の冷え、自汗、脈弱の所見から脾陽虚を鑑別する。"
+    "differentialPoints": "強い寒がり（畏寒）、食欲不振、腹脹、水様便、腹部と四肢の冷え、自汗、脈弱の所見から脾陽虚を鑑別する。",
+    "knowledgeSource": "pdf"
   },
   {
     "id": "type_b_exam_077",
@@ -1751,7 +1865,8 @@ const QUESTION_DATABASE = [
       "pdf": "五臓の病理・代表症状",
       "page": 5
     },
-    "differentialPoints": "腹部の冷え、水様便、腹脹、食欲不振、手足が冷えて寒がる、倦怠感、脈弱の所見から脾陽虚を鑑別する。"
+    "differentialPoints": "腹部の冷え、水様便、腹脹、食欲不振、手足が冷えて寒がる、倦怠感、脈弱の所見から脾陽虚を鑑別する。",
+    "knowledgeSource": "pdf"
   },
   {
     "id": "type_b_exam_078",
@@ -1768,7 +1883,8 @@ const QUESTION_DATABASE = [
       "pdf": "五臓の病理・代表症状",
       "page": 5
     },
-    "differentialPoints": "全身の浮腫、食欲不振、大便溏薄、腹脹、腹部の痞え、口渇するが多くを飲みたがらない、脈滑の所見から脾虚湿盛を鑑別する。"
+    "differentialPoints": "全身の浮腫、食欲不振、大便溏薄、腹脹、腹部の痞え、口渇するが多くを飲みたがらない、脈滑の所見から脾虚湿盛を鑑別する。",
+    "knowledgeSource": "pdf"
   },
   {
     "id": "type_b_exam_079",
@@ -1785,7 +1901,8 @@ const QUESTION_DATABASE = [
       "pdf": "五臓の病理・代表症状",
       "page": 5
     },
-    "differentialPoints": "みぞおちのつかえ感（腹部の痞え）、食欲不振、大便溏薄、腹脹、下肢の浮腫、口渇不欲飲、脈滑の所見から脾虚湿盛を鑑別する。"
+    "differentialPoints": "みぞおちのつかえ感（腹部の痞え）、食欲不振、大便溏薄、腹脹、下肢の浮腫、口渇不欲飲、脈滑の所見から脾虚湿盛を鑑別する。",
+    "knowledgeSource": "pdf"
   },
   {
     "id": "type_b_exam_080",
@@ -1802,7 +1919,8 @@ const QUESTION_DATABASE = [
       "pdf": "五臓の病理・代表症状",
       "page": 5
     },
-    "differentialPoints": "口渇するが多く飲めない、食欲不振、大便溏薄、腹脹、浮腫、腹部の痞え、脈滑の所見から脾虚湿盛を鑑別する。"
+    "differentialPoints": "口渇するが多く飲めない、食欲不振、大便溏薄、腹脹、浮腫、腹部の痞え、脈滑の所見から脾虚湿盛を鑑別する。",
+    "knowledgeSource": "pdf"
   },
   {
     "id": "type_b_exam_081",
@@ -1819,7 +1937,8 @@ const QUESTION_DATABASE = [
       "pdf": "五臓の病理・代表症状",
       "page": 5
     },
-    "differentialPoints": "下肢の浮腫、食欲不振、大便溏薄、腹脹、腹部の痞え、口渇不欲飲、脈滑の所見から脾虚湿盛を鑑別する。"
+    "differentialPoints": "下肢の浮腫、食欲不振、大便溏薄、腹脹、腹部の痞え、口渇不欲飲、脈滑の所見から脾虚湿盛を鑑別する。",
+    "knowledgeSource": "pdf"
   },
   {
     "id": "type_b_exam_084",
@@ -1836,7 +1955,8 @@ const QUESTION_DATABASE = [
       "pdf": "五臓の病理・代表症状",
       "page": 5
     },
-    "differentialPoints": "力のない咳（無力な咳嗽）、水様性の鼻水や薄い痰、息切れ、風邪をひきやすい（易感冒）、懶言、自汗、脈弱の所見から肺気虚を鑑別する。"
+    "differentialPoints": "力のない咳（無力な咳嗽）、水様性の鼻水や薄い痰、息切れ、風邪をひきやすい（易感冒）、懶言、自汗、脈弱の所見から肺気虚を鑑別する。",
+    "knowledgeSource": "pdf"
   },
   {
     "id": "type_b_exam_085",
@@ -1853,7 +1973,8 @@ const QUESTION_DATABASE = [
       "pdf": "五臓の病理・代表症状",
       "page": 5
     },
-    "differentialPoints": "風邪をひきやすい（易感冒）、無力な咳嗽、水様性の鼻水、少し話すと疲れる（懶言）、息切れ、自汗、脈弱の所見から肺気虚を鑑別する。"
+    "differentialPoints": "風邪をひきやすい（易感冒）、無力な咳嗽、水様性の鼻水、少し話すと疲れる（懶言）、息切れ、自汗、脈弱の所見から肺気虚を鑑別する。",
+    "knowledgeSource": "pdf"
   },
   {
     "id": "type_b_exam_086",
@@ -1870,7 +1991,8 @@ const QUESTION_DATABASE = [
       "pdf": "五臓の病理・代表症状",
       "page": 5
     },
-    "differentialPoints": "水様性の鼻水と薄い痰、無力な咳嗽、息切れ、易感冒、話すのが億劫（懶言）、自汗、脈弱の所見から肺気虚を鑑別する。"
+    "differentialPoints": "水様性の鼻水と薄い痰、無力な咳嗽、息切れ、易感冒、話すのが億劫（懶言）、自汗、脈弱の所見から肺気虚を鑑別する。",
+    "knowledgeSource": "pdf"
   },
   {
     "id": "type_b_exam_087",
@@ -1887,7 +2009,8 @@ const QUESTION_DATABASE = [
       "pdf": "五臓の病理・代表症状",
       "page": 5
     },
-    "differentialPoints": "息切れと自汗、力のない咳、水様性の鼻水、易感冒、懶言、倦怠感、脈弱の所見から肺気虚を鑑別する。"
+    "differentialPoints": "息切れと自汗、力のない咳、水様性の鼻水、易感冒、懶言、倦怠感、脈弱の所見から肺気虚を鑑別する。",
+    "knowledgeSource": "pdf"
   },
   {
     "id": "type_b_exam_088",
@@ -1904,7 +2027,8 @@ const QUESTION_DATABASE = [
       "pdf": "五臓の病理・代表症状",
       "page": 5
     },
-    "differentialPoints": "話すのが面倒（懶言）、無力な咳嗽、水様性の鼻水、息切れ、易感冒、自汗、脈弱の所見から肺気虚を鑑別する。"
+    "differentialPoints": "話すのが面倒（懶言）、無力な咳嗽、水様性の鼻水、息切れ、易感冒、自汗、脈弱の所見から肺気虚を鑑別する。",
+    "knowledgeSource": "pdf"
   },
   {
     "id": "type_b_exam_089",
@@ -1921,11 +2045,12 @@ const QUESTION_DATABASE = [
       "pdf": "五臓の病理・代表症状",
       "page": 5
     },
-    "differentialPoints": "無力な咳嗽、水様性の痰、息切れ、易感冒、自汗、倦怠感、脈弱の所見から肺気虚を鑑別する。"
+    "differentialPoints": "無力な咳嗽、水様性の痰、息切れ、易感冒、自汗、倦怠感、脈弱の所見から肺気虚を鑑別する。",
+    "knowledgeSource": "pdf"
   },
   {
     "id": "type_b_exam_090",
-    "question": "次の文で示す患者の病証で最も適切なのはどれか。\n「82歳の男性。主訴は乾いた咳。感染症後に乾いた咳が続く、痰が黄色く粘稠で少量、手足のほてり、寝汗、手足のほてりを伴う。舌質は紅、舌苔少、脈細数を認める。」",
+    "question": "次の文で示す患者の病証で最も適切なのはどれか。\n「82歳の男性。主訴は乾いた咳。感染症後にが続く、痰が黄色く粘稠で少量、手足のほてり、寝汗を伴う。舌質は紅、舌苔少、脈細数を認める。」",
     "choices": [
       "肺陰虚",
       "肺気虚",
@@ -1938,7 +2063,8 @@ const QUESTION_DATABASE = [
       "pdf": "五臓の病理・代表症状",
       "page": 5
     },
-    "differentialPoints": "乾いた咳、感染症後に乾いた咳嗽が続く、痰が黄色く粘稠で少量、手足のほてり、寝汗（盗汗）、五心煩熱、脈細数の所見から肺陰虚を鑑別する。"
+    "differentialPoints": "乾いた咳、感染症後に乾いた咳嗽が続く、痰が黄色く粘稠で少量、手足のほてり、寝汗（盗汗）、五心煩熱、脈細数の所見から肺陰虚を鑑別する。",
+    "knowledgeSource": "pdf"
   },
   {
     "id": "type_b_exam_091",
@@ -1955,7 +2081,8 @@ const QUESTION_DATABASE = [
       "pdf": "五臓の病理・代表症状",
       "page": 5
     },
-    "differentialPoints": "黄色く粘稠な痰、乾いた咳嗽、痰が出にくく黄色で粘稠、夕方のほてり、盗汗、手足心熱、頬部紅潮、脈細数の所見から肺陰虚を鑑別する。"
+    "differentialPoints": "黄色く粘稠な痰、乾いた咳嗽、痰が出にくく黄色で粘稠、夕方のほてり、盗汗、手足心熱、頬部紅潮、脈細数の所見から肺陰虚を鑑別する。",
+    "knowledgeSource": "pdf"
   },
   {
     "id": "type_b_exam_092",
@@ -1972,11 +2099,12 @@ const QUESTION_DATABASE = [
       "pdf": "五臓の病理・代表症状",
       "page": 5
     },
-    "differentialPoints": "夜間の寝汗（盗汗）、乾いた咳嗽、黄色く粘り気のある痰、のぼせ、五心煩熱、脈細数の所見から肺陰虚を鑑別する。"
+    "differentialPoints": "夜間の寝汗（盗汗）、乾いた咳嗽、黄色く粘り気のある痰、のぼせ、五心煩熱、脈細数の所見から肺陰虚を鑑別する。",
+    "knowledgeSource": "pdf"
   },
   {
     "id": "type_b_exam_093",
-    "question": "次の文で示す患者の病証で最も適切なのはどれか。\n「65歳の女性。主訴はのぼせと乾いた咳。乾いた咳、痰は黄色く粘稠、手足がほてる、寝汗を伴う。舌質は紅、舌苔少、脈細数を認める。」",
+    "question": "次の文で示す患者の病証で最も適切なのはどれか。\n「65歳の女性。主訴はのぼせと乾いた咳。痰は黄色く粘稠、手足がほてる、寝汗を伴う。舌質は紅、舌苔少、脈細数を認める。」",
     "choices": [
       "肺陰虚",
       "痰湿阻肺",
@@ -1989,11 +2117,12 @@ const QUESTION_DATABASE = [
       "pdf": "五臓の病理・代表症状",
       "page": 5
     },
-    "differentialPoints": "のぼせと乾いた咳、乾いた咳嗽、痰は黄色く粘稠、手足のひらが熱い（五心煩熱）、盗汗、脈細数の所見から肺陰虚を鑑別する。"
+    "differentialPoints": "のぼせと乾いた咳、乾いた咳嗽、痰は黄色く粘稠、手足のひらが熱い（五心煩熱）、盗汗、脈細数の所見から肺陰虚を鑑別する。",
+    "knowledgeSource": "pdf"
   },
   {
     "id": "type_b_exam_094",
-    "question": "次の文で示す患者の病証で最も適切なのはどれか。\n「71歳の男性。主訴は手足のほてり。乾いた咳、痰が黄色く粘稠、のぼせ、寝汗、手足のほてりを伴う。舌質は紅、舌苔少、脈細数を認める。」",
+    "question": "次の文で示す患者の病証で最も適切なのはどれか。\n「71歳の男性。主訴は手足のほてり。乾いた咳、痰が黄色く粘稠、のぼせ、寝汗を伴う。舌質は紅、舌苔少、脈細数を認める。」",
     "choices": [
       "風熱犯肺",
       "肺気虚",
@@ -2006,7 +2135,8 @@ const QUESTION_DATABASE = [
       "pdf": "五臓の病理・代表症状",
       "page": 5
     },
-    "differentialPoints": "手足のほてり、乾いた咳嗽、痰が黄色く粘稠、のぼせ、盗汗、五心煩熱、脈細数の所見から肺陰虚を鑑別する。"
+    "differentialPoints": "手足のほてり、乾いた咳嗽、痰が黄色く粘稠、のぼせ、盗汗、五心煩熱、脈細数の所見から肺陰虚を鑑別する。",
+    "knowledgeSource": "pdf"
   },
   {
     "id": "type_b_exam_095",
@@ -2023,7 +2153,8 @@ const QUESTION_DATABASE = [
       "pdf": "五臓の病理・代表症状",
       "page": 5
     },
-    "differentialPoints": "乾いた咳嗽、痰が黄色く粘稠、夕方のほてり、頬部紅潮、盗汗、脈細数の所見から肺陰虚を鑑別する。"
+    "differentialPoints": "乾いた咳嗽、痰が黄色く粘稠、夕方のほてり、頬部紅潮、盗汗、脈細数の所見から肺陰虚を鑑別する。",
+    "knowledgeSource": "pdf"
   },
   {
     "id": "type_b_exam_096",
@@ -2040,7 +2171,8 @@ const QUESTION_DATABASE = [
       "pdf": "五臓の病理・代表症状",
       "page": 5
     },
-    "differentialPoints": "悪寒と頭痛、寒気が発熱より強い（悪寒＞発熱）、後頭部痛、汗が出ない（無汗）、咳嗽、水様性の鼻汁、脈緊の所見から風寒犯肺を鑑別する。"
+    "differentialPoints": "悪寒と頭痛、寒気が発熱より強い（悪寒＞発熱）、後頭部痛、汗が出ない（無汗）、咳嗽、水様性の鼻汁、脈緊の所見から風寒犯肺を鑑別する。",
+    "knowledgeSource": "pdf"
   },
   {
     "id": "type_b_exam_097",
@@ -2057,7 +2189,8 @@ const QUESTION_DATABASE = [
       "pdf": "五臓の病理・代表症状",
       "page": 5
     },
-    "differentialPoints": "無汗と強い寒気、悪寒が発熱より強い、頭痛、水様性の鼻汁、咳嗽、咽喉部の違和感、脈浮の所見から風寒犯肺を鑑別する。"
+    "differentialPoints": "無汗と強い寒気、悪寒が発熱より強い、頭痛、水様性の鼻汁、咳嗽、咽喉部の違和感、脈浮の所見から風寒犯肺を鑑別する。",
+    "knowledgeSource": "pdf"
   },
   {
     "id": "type_b_exam_098",
@@ -2074,7 +2207,8 @@ const QUESTION_DATABASE = [
       "pdf": "五臓の病理・代表症状",
       "page": 5
     },
-    "differentialPoints": "水様性の鼻汁と咳、悪寒＞発熱、後頭部の痛み、無汗、鼻閉、咽喉部の違和感、脈浮の所見から風寒犯肺を鑑別する。"
+    "differentialPoints": "水様性の鼻汁と咳、悪寒＞発熱、後頭部の痛み、無汗、鼻閉、咽喉部の違和感、脈浮の所見から風寒犯肺を鑑別する。",
+    "knowledgeSource": "pdf"
   },
   {
     "id": "type_b_exam_099",
@@ -2091,7 +2225,8 @@ const QUESTION_DATABASE = [
       "pdf": "五臓の病理・代表症状",
       "page": 5
     },
-    "differentialPoints": "後頭部痛と悪寒、強い寒気、発熱は軽度、無汗、咳嗽、サラサラした水様性鼻汁、脈緊の所見から風寒犯肺を鑑別する。"
+    "differentialPoints": "後頭部痛と悪寒、強い寒気、発熱は軽度、無汗、咳嗽、サラサラした水様性鼻汁、脈緊の所見から風寒犯肺を鑑別する。",
+    "knowledgeSource": "pdf"
   },
   {
     "id": "type_b_exam_100",
@@ -2108,7 +2243,8 @@ const QUESTION_DATABASE = [
       "pdf": "五臓の病理・代表症状",
       "page": 5
     },
-    "differentialPoints": "汗が出ない（無汗）、悪寒＞発熱、頭痛、咳嗽、水様性の鼻汁、脈浮の所見から風寒犯肺を鑑別する。"
+    "differentialPoints": "汗が出ない（無汗）、悪寒＞発熱、頭痛、咳嗽、水様性の鼻汁、脈浮の所見から風寒犯肺を鑑別する。",
+    "knowledgeSource": "pdf"
   },
   {
     "id": "type_b_exam_101",
@@ -2125,7 +2261,8 @@ const QUESTION_DATABASE = [
       "pdf": "五臓の病理・代表症状",
       "page": 5
     },
-    "differentialPoints": "咽喉部の違和感と寒気、悪寒が発熱より強い、後頭部痛、無汗、水様性鼻汁、脈緊の所見から風寒犯肺を鑑別する。"
+    "differentialPoints": "咽喉部の違和感と寒気、悪寒が発熱より強い、後頭部痛、無汗、水様性鼻汁、脈緊の所見から風寒犯肺を鑑別する。",
+    "knowledgeSource": "pdf"
   },
   {
     "id": "type_b_exam_102",
@@ -2142,7 +2279,8 @@ const QUESTION_DATABASE = [
       "pdf": "五臓の病理・代表症状",
       "page": 5
     },
-    "differentialPoints": "強い発熱と咽頭痛、軽い悪寒、強い発熱、咳嗽、鼻閉、黄色く粘稠な鼻汁、喉の激痛、脈浮数の所見から風熱犯肺を鑑別する。"
+    "differentialPoints": "強い発熱と咽頭痛、軽い悪寒、強い発熱、咳嗽、鼻閉、黄色く粘稠な鼻汁、喉の激痛、脈浮数の所見から風熱犯肺を鑑別する。",
+    "knowledgeSource": "pdf"
   },
   {
     "id": "type_b_exam_103",
@@ -2159,7 +2297,8 @@ const QUESTION_DATABASE = [
       "pdf": "五臓の病理・代表症状",
       "page": 5
     },
-    "differentialPoints": "喉の痛みと高熱、熱感が悪寒より強く高熱、鼻づまり、黄色く粘り気のある鼻汁、咳嗽、脈浮数の所見から風熱犯肺を鑑別する。"
+    "differentialPoints": "喉の痛みと高熱、熱感が悪寒より強く高熱、鼻づまり、黄色く粘り気のある鼻汁、咳嗽、脈浮数の所見から風熱犯肺を鑑別する。",
+    "knowledgeSource": "pdf"
   },
   {
     "id": "type_b_exam_104",
@@ -2176,7 +2315,8 @@ const QUESTION_DATABASE = [
       "pdf": "五臓の病理・代表症状",
       "page": 5
     },
-    "differentialPoints": "黄色く粘稠な鼻汁、強い発熱、軽い悪風、咽頭痛、咳嗽、鼻閉、脈浮数の所見から風熱犯肺を鑑別する。"
+    "differentialPoints": "黄色く粘稠な鼻汁、強い発熱、軽い悪風、咽頭痛、咳嗽、鼻閉、脈浮数の所見から風熱犯肺を鑑別する。",
+    "knowledgeSource": "pdf"
   },
   {
     "id": "type_b_exam_105",
@@ -2193,7 +2333,8 @@ const QUESTION_DATABASE = [
       "pdf": "五臓の病理・代表症状",
       "page": 5
     },
-    "differentialPoints": "高熱と激しい咳、軽い悪風、強い発熱、黄色く粘稠な鼻汁、咽頭痛、脈浮数の所見から風熱犯肺を鑑別する。"
+    "differentialPoints": "高熱と激しい咳、軽い悪風、強い発熱、黄色く粘稠な鼻汁、咽頭痛、脈浮数の所見から風熱犯肺を鑑別する。",
+    "knowledgeSource": "pdf"
   },
   {
     "id": "type_b_exam_106",
@@ -2210,7 +2351,8 @@ const QUESTION_DATABASE = [
       "pdf": "五臓の病理・代表症状",
       "page": 5
     },
-    "differentialPoints": "咽頭痛、強い発熱、軽い悪寒、黄色く粘稠な鼻汁、咳嗽、脈浮数の所見から風熱犯肺を鑑別する。"
+    "differentialPoints": "咽頭痛、強い発熱、軽い悪寒、黄色く粘稠な鼻汁、咳嗽、脈浮数の所見から風熱犯肺を鑑別する。",
+    "knowledgeSource": "pdf"
   },
   {
     "id": "type_b_exam_107",
@@ -2227,7 +2369,8 @@ const QUESTION_DATABASE = [
       "pdf": "五臓の病理・代表症状",
       "page": 5
     },
-    "differentialPoints": "強い発熱、咽頭痛、軽い悪風、黄色く粘稠な鼻汁、咳嗽、脈浮数の所見から風熱犯肺を鑑別する。"
+    "differentialPoints": "強い発熱、咽頭痛、軽い悪風、黄色く粘稠な鼻汁、咳嗽、脈浮数の所見から風熱犯肺を鑑別する。",
+    "knowledgeSource": "pdf"
   },
   {
     "id": "type_b_exam_108",
@@ -2244,7 +2387,8 @@ const QUESTION_DATABASE = [
       "pdf": "五臓の病理・代表症状",
       "page": 5
     },
-    "differentialPoints": "多量の痰と激しい咳、強い咳嗽、多量の痰、喀痰すると咳が一時的に軽減する、鼻閉、脈滑の所見から痰湿阻肺を鑑別する。"
+    "differentialPoints": "多量の痰と激しい咳、強い咳嗽、多量の痰、喀痰すると咳が一時的に軽減する、鼻閉、脈滑の所見から痰湿阻肺を鑑別する。",
+    "knowledgeSource": "pdf"
   },
   {
     "id": "type_b_exam_109",
@@ -2261,7 +2405,8 @@ const QUESTION_DATABASE = [
       "pdf": "五臓の病理・代表症状",
       "page": 5
     },
-    "differentialPoints": "痰を出すと楽になる咳、強い咳嗽と多量の喀痰、喀痰後は症状が軽快する、鼻づまり、脈滑の所見から痰湿阻肺を鑑別する。"
+    "differentialPoints": "痰を出すと楽になる咳、強い咳嗽と多量の喀痰、喀痰後は症状が軽快する、鼻づまり、脈滑の所見から痰湿阻肺を鑑別する。",
+    "knowledgeSource": "pdf"
   },
   {
     "id": "type_b_exam_110",
@@ -2278,7 +2423,8 @@ const QUESTION_DATABASE = [
       "pdf": "五臓の病理・代表症状",
       "page": 5
     },
-    "differentialPoints": "胸の重苦しさと強い咳、強い咳嗽、多量の痰、喀痰すると咳嗽軽減、鼻閉・鼻汁、脈滑の所見から痰湿阻肺を鑑別する。"
+    "differentialPoints": "胸の重苦しさと強い咳、強い咳嗽、多量の痰、喀痰すると咳嗽軽減、鼻閉・鼻汁、脈滑の所見から痰湿阻肺を鑑別する。",
+    "knowledgeSource": "pdf"
   },
   {
     "id": "type_b_exam_111",
@@ -2295,7 +2441,8 @@ const QUESTION_DATABASE = [
       "pdf": "五臓の病理・代表症状",
       "page": 5
     },
-    "differentialPoints": "喀痰による咳嗽軽減、強い咳嗽や痰が続き、痰を吐き出すと楽になる、鼻閉、脈滑の所見から痰湿阻肺を鑑別する。"
+    "differentialPoints": "喀痰による咳嗽軽減、強い咳嗽や痰が続き、痰を吐き出すと楽になる、鼻閉、脈滑の所見から痰湿阻肺を鑑別する。",
+    "knowledgeSource": "pdf"
   },
   {
     "id": "type_b_exam_112",
@@ -2312,7 +2459,8 @@ const QUESTION_DATABASE = [
       "pdf": "五臓の病理・代表症状",
       "page": 5
     },
-    "differentialPoints": "強い咳嗽、多量の痰、喀痰すると咳嗽軽減、鼻汁、脈滑の所見から痰湿阻肺を鑑別する。"
+    "differentialPoints": "強い咳嗽、多量の痰、喀痰すると咳嗽軽減、鼻汁、脈滑の所見から痰湿阻肺を鑑別する。",
+    "knowledgeSource": "pdf"
   },
   {
     "id": "type_b_exam_113",
@@ -2329,7 +2477,8 @@ const QUESTION_DATABASE = [
       "pdf": "五臓の病理・代表症状",
       "page": 5
     },
-    "differentialPoints": "鼻づまりと強い咳、多量の痰があり、痰を喀出すると咳が和らぐ、脈滑の所見から痰湿阻肺を鑑別する。"
+    "differentialPoints": "鼻づまりと強い咳、多量の痰があり、痰を喀出すると咳が和らぐ、脈滑の所見から痰湿阻肺を鑑別する。",
+    "knowledgeSource": "pdf"
   },
   {
     "id": "type_b_exam_114",
@@ -2346,7 +2495,8 @@ const QUESTION_DATABASE = [
       "pdf": "五臓の病理・代表症状",
       "page": 5
     },
-    "differentialPoints": "早期の老化と物忘れ、足腰のだるさ（腰膝酸軟）、耳鳴り、難聴、健忘、歯のぐらつき、脱毛、寒熱の偏りはない、脈弱の所見から腎精不足を鑑別する。"
+    "differentialPoints": "早期の老化と物忘れ、足腰のだるさ（腰膝酸軟）、耳鳴り、難聴、健忘、歯のぐらつき、脱毛、寒熱の偏りはない、脈弱の所見から腎精不足を鑑別する。",
+    "knowledgeSource": "pdf"
   },
   {
     "id": "type_b_exam_115",
@@ -2363,7 +2513,8 @@ const QUESTION_DATABASE = [
       "pdf": "五臓の病理・代表症状",
       "page": 5
     },
-    "differentialPoints": "発育遅延、知能低下、動作が鈍い、虚弱体質、寒熱症状は認めない、脈弱の所見から腎精不足を鑑別する。"
+    "differentialPoints": "発育遅延、知能低下、動作が鈍い、虚弱体質、寒熱症状は認めない、脈弱の所見から腎精不足を鑑別する。",
+    "knowledgeSource": "pdf"
   },
   {
     "id": "type_b_exam_116",
@@ -2380,7 +2531,8 @@ const QUESTION_DATABASE = [
       "pdf": "五臓の病理・代表症状",
       "page": 5
     },
-    "differentialPoints": "歯のぐらつきと脱毛、足腰のだるさ（腰膝酸軟）、耳鳴り、難聴、健忘、早老、寒熱の偏りはない、脈弱の所見から腎精不足を鑑別する。"
+    "differentialPoints": "歯のぐらつきと脱毛、足腰のだるさ（腰膝酸軟）、耳鳴り、難聴、健忘、早老、寒熱の偏りはない、脈弱の所見から腎精不足を鑑別する。",
+    "knowledgeSource": "pdf"
   },
   {
     "id": "type_b_exam_117",
@@ -2397,7 +2549,8 @@ const QUESTION_DATABASE = [
       "pdf": "五臓の病理・代表症状",
       "page": 5
     },
-    "differentialPoints": "難聴と健忘、耳鳴り、難聴、記憶力減退、歯のぐらつき、脱毛、腰膝酸軟、寒熱なし、脈弱の所見から腎精不足を鑑別する。"
+    "differentialPoints": "難聴と健忘、耳鳴り、難聴、記憶力減退、歯のぐらつき、脱毛、腰膝酸軟、寒熱なし、脈弱の所見から腎精不足を鑑別する。",
+    "knowledgeSource": "pdf"
   },
   {
     "id": "type_b_exam_118",
@@ -2414,7 +2567,8 @@ const QUESTION_DATABASE = [
       "pdf": "五臓の病理・代表症状",
       "page": 5
     },
-    "differentialPoints": "性欲減退と脱毛、陽萎、腰膝酸軟、耳鳴り、健忘、歯がぐらつく、寒熱なし、脈弱の所見から腎精不足を鑑別する。"
+    "differentialPoints": "性欲減退と脱毛、陽萎、腰膝酸軟、耳鳴り、健忘、歯がぐらつく、寒熱なし、脈弱の所見から腎精不足を鑑別する。",
+    "knowledgeSource": "pdf"
   },
   {
     "id": "type_b_exam_119",
@@ -2431,7 +2585,8 @@ const QUESTION_DATABASE = [
       "pdf": "五臓の病理・代表症状",
       "page": 5
     },
-    "differentialPoints": "早老、動作が鈍い、歯のぐらつき、脱毛、腰膝酸軟、耳鳴り、寒熱の偏りはない、脈弱の所見から腎精不足を鑑別する。"
+    "differentialPoints": "早老、動作が鈍い、歯のぐらつき、脱毛、腰膝酸軟、耳鳴り、寒熱の偏りはない、脈弱の所見から腎精不足を鑑別する。",
+    "knowledgeSource": "pdf"
   },
   {
     "id": "type_b_exam_120",
@@ -2448,7 +2603,8 @@ const QUESTION_DATABASE = [
       "pdf": "五臓の病理・代表症状",
       "page": 5
     },
-    "differentialPoints": "尿漏れ、くしゃみや重たい物を持った時に尿漏れを起こす、頻尿、足腰のだるさ（腰膝酸軟）、全身倦怠感、脈弱の所見から腎気不固を鑑別する。"
+    "differentialPoints": "尿漏れ、くしゃみや重たい物を持った時に尿漏れを起こす、頻尿、足腰のだるさ（腰膝酸軟）、全身倦怠感、脈弱の所見から腎気不固を鑑別する。",
+    "knowledgeSource": "pdf"
   },
   {
     "id": "type_b_exam_121",
@@ -2465,7 +2621,8 @@ const QUESTION_DATABASE = [
       "pdf": "五臓の病理・代表症状",
       "page": 5
     },
-    "differentialPoints": "頻尿と尿失禁、重い荷物を持つと尿が漏れる、夜間も頻尿、足腰のだるさ（腰膝酸軟）、耳鳴り、脈弱の所見から腎気不固を鑑別する。"
+    "differentialPoints": "頻尿と尿失禁、重い荷物を持つと尿が漏れる、夜間も頻尿、足腰のだるさ（腰膝酸軟）、耳鳴り、脈弱の所見から腎気不固を鑑別する。",
+    "knowledgeSource": "pdf"
   },
   {
     "id": "type_b_exam_122",
@@ -2482,7 +2639,8 @@ const QUESTION_DATABASE = [
       "pdf": "五臓の病理・代表症状",
       "page": 5
     },
-    "differentialPoints": "無意識の尿漏れ（遺尿）、遺尿、頻尿、足腰のだるさ（腰膝酸軟）、耳鳴り、疲労感、冷えはない、脈弱の所見から腎気不固を鑑別する。"
+    "differentialPoints": "無意識の尿漏れ（遺尿）、遺尿、頻尿、足腰のだるさ（腰膝酸軟）、耳鳴り、疲労感、冷えはない、脈弱の所見から腎気不固を鑑別する。",
+    "knowledgeSource": "pdf"
   },
   {
     "id": "type_b_exam_123",
@@ -2499,7 +2657,8 @@ const QUESTION_DATABASE = [
       "pdf": "五臓の病理・代表症状",
       "page": 5
     },
-    "differentialPoints": "重い荷物での尿漏れ、尿漏れ、頻尿、足腰のだるさ（腰膝酸軟）、疲労倦怠感、冷えは伴わない、脈弱の所見から腎気不固を鑑別する。"
+    "differentialPoints": "重い荷物での尿漏れ、尿漏れ、頻尿、足腰のだるさ（腰膝酸軟）、疲労倦怠感、冷えは伴わない、脈弱の所見から腎気不固を鑑別する。",
+    "knowledgeSource": "pdf"
   },
   {
     "id": "type_b_exam_124",
@@ -2516,7 +2675,8 @@ const QUESTION_DATABASE = [
       "pdf": "五臓の病理・代表症状",
       "page": 5
     },
-    "differentialPoints": "くしゃみによる尿漏れ、腹圧での尿漏れ、頻尿、腰膝酸軟、疲労感、脈弱の所見から腎気不固を鑑別する。"
+    "differentialPoints": "くしゃみによる尿漏れ、腹圧での尿漏れ、頻尿、腰膝酸軟、疲労感、脈弱の所見から腎気不固を鑑別する。",
+    "knowledgeSource": "pdf"
   },
   {
     "id": "type_b_exam_125",
@@ -2533,7 +2693,8 @@ const QUESTION_DATABASE = [
       "pdf": "五臓の病理・代表症状",
       "page": 5
     },
-    "differentialPoints": "頻尿と遺尿、下腹部の脱力感、尿漏れ、腰膝酸軟、疲労倦怠感、脈弱の所見から腎気不固を鑑別する。"
+    "differentialPoints": "頻尿と遺尿、下腹部の脱力感、尿漏れ、腰膝酸軟、疲労倦怠感、脈弱の所見から腎気不固を鑑別する。",
+    "knowledgeSource": "pdf"
   },
   {
     "id": "type_b_exam_126",
@@ -2550,7 +2711,8 @@ const QUESTION_DATABASE = [
       "pdf": "五臓の病理・代表症状",
       "page": 5
     },
-    "differentialPoints": "深く吸い込めない息切れ、呼多吸少、呼吸困難、喘息様発作、足腰のだるさ（腰膝酸軟）、耳鳴り、疲労感、脈弱の所見から腎不納気を鑑別する。"
+    "differentialPoints": "深く吸い込めない息切れ、呼多吸少、呼吸困難、喘息様発作、足腰のだるさ（腰膝酸軟）、耳鳴り、疲労感、脈弱の所見から腎不納気を鑑別する。",
+    "knowledgeSource": "pdf"
   },
   {
     "id": "type_b_exam_127",
@@ -2567,11 +2729,12 @@ const QUESTION_DATABASE = [
       "pdf": "五臓の病理・代表症状",
       "page": 5
     },
-    "differentialPoints": "呼吸困難、喘息、動くと激しい息切れ、呼気が多く吸気が少ない（呼多吸少）、足腰のだるさ（腰膝酸軟）、難聴、脈弱の所見から腎不納気を鑑別する。"
+    "differentialPoints": "呼吸困難、喘息、動くと激しい息切れ、呼気が多く吸気が少ない（呼多吸少）、足腰のだるさ（腰膝酸軟）、難聴、脈弱の所見から腎不納気を鑑別する。",
+    "knowledgeSource": "pdf"
   },
   {
     "id": "type_b_exam_128",
-    "question": "次の文で示す患者の病証で最も適切なのはどれか。\n「64歳の女性。主訴は息切れと足腰がだるい。深く息が吸い込めない、呼吸困難、疲労感、足腰がだるい、耳鳴りを伴う。舌質は淡、脈弱を認める。」",
+    "question": "次の文で示す患者の病証で最も適切なのはどれか。\n「64歳の女性。主訴は息切れと足腰がだるい。深く息が吸い込めない、呼吸困難、疲労感、耳鳴りを伴う。舌質は淡、脈弱を認める。」",
     "choices": [
       "命門火衰",
       "腎不納気",
@@ -2584,7 +2747,8 @@ const QUESTION_DATABASE = [
       "pdf": "五臓の病理・代表症状",
       "page": 5
     },
-    "differentialPoints": "息切れと腰膝酸軟、深く息が吸い込めない（呼多吸少）、呼吸困難、疲労感、腰膝酸軟、耳鳴り、脈弱の所見から腎不納気を鑑別する。"
+    "differentialPoints": "息切れと腰膝酸軟、深く息が吸い込めない（呼多吸少）、呼吸困難、疲労感、腰膝酸軟、耳鳴り、脈弱の所見から腎不納気を鑑別する。",
+    "knowledgeSource": "pdf"
   },
   {
     "id": "type_b_exam_129",
@@ -2601,7 +2765,8 @@ const QUESTION_DATABASE = [
       "pdf": "五臓の病理・代表症状",
       "page": 5
     },
-    "differentialPoints": "喘息様の呼吸困難、呼多吸少、息切れ、足腰のだるさ（腰膝酸軟）、耳鳴り、全身疲労感、脈弱の所見から腎不納気を鑑別する。"
+    "differentialPoints": "喘息様の呼吸困難、呼多吸少、息切れ、足腰のだるさ（腰膝酸軟）、耳鳴り、全身疲労感、脈弱の所見から腎不納気を鑑別する。",
+    "knowledgeSource": "pdf"
   },
   {
     "id": "type_b_exam_130",
@@ -2618,7 +2783,8 @@ const QUESTION_DATABASE = [
       "pdf": "五臓の病理・代表症状",
       "page": 5
     },
-    "differentialPoints": "呼多吸少、呼吸困難、息切れ、腰膝酸軟、耳鳴り、疲労感、脈弱の所見から腎不納気を鑑別する。"
+    "differentialPoints": "呼多吸少、呼吸困難、息切れ、腰膝酸軟、耳鳴り、疲労感、脈弱の所見から腎不納気を鑑別する。",
+    "knowledgeSource": "pdf"
   },
   {
     "id": "type_b_exam_131",
@@ -2635,7 +2801,8 @@ const QUESTION_DATABASE = [
       "pdf": "五臓の病理・代表症状",
       "page": 5
     },
-    "differentialPoints": "激しい息切れ、呼多吸少、喘息、腰や膝に力が入らない（腰膝酸軟）、耳鳴り、脈弱の所見から腎不納気を鑑別する。"
+    "differentialPoints": "激しい息切れ、呼多吸少、喘息、腰や膝に力が入らない（腰膝酸軟）、耳鳴り、脈弱の所見から腎不納気を鑑別する。",
+    "knowledgeSource": "pdf"
   },
   {
     "id": "type_b_exam_132",
@@ -2652,7 +2819,8 @@ const QUESTION_DATABASE = [
       "pdf": "五臓の病理・代表症状",
       "page": 5
     },
-    "differentialPoints": "足腰のだるさと全身の冷え、腰膝酸軟、耳鳴り、四肢の冷え、腰の冷え、強い寒がり（畏寒）、夜間尿、明け方の下痢（泄瀉）、脈弱の所見から命門火衰を鑑別する。"
+    "differentialPoints": "足腰のだるさと全身の冷え、腰膝酸軟、耳鳴り、四肢の冷え、腰の冷え、強い寒がり（畏寒）、夜間尿、明け方の下痢（泄瀉）、脈弱の所見から命門火衰を鑑別する。",
+    "knowledgeSource": "pdf"
   },
   {
     "id": "type_b_exam_133",
@@ -2669,11 +2837,12 @@ const QUESTION_DATABASE = [
       "pdf": "五臓の病理・代表症状",
       "page": 5
     },
-    "differentialPoints": "夜間頻尿と手足の冷え、夜間に何度も排尿で起きる、足腰のだるさ（腰膝酸軟）、四肢の冷え、強い寒がり（畏寒）、脈弱の所見から命門火衰を鑑別する。"
+    "differentialPoints": "夜間頻尿と手足の冷え、夜間に何度も排尿で起きる、足腰のだるさ（腰膝酸軟）、四肢の冷え、強い寒がり（畏寒）、脈弱の所見から命門火衰を鑑別する。",
+    "knowledgeSource": "pdf"
   },
   {
     "id": "type_b_exam_134",
-    "question": "次の文で示す患者の病証で最も適切なのはどれか。\n「71歳の男性。主訴は明け方の下痢。下痢、夜間の頻尿、腰や腹部・四肢が冷えて寒がる、足腰がだるい、勃起不全を伴う。舌質は淡、白苔、胖大舌、脈弱を認める。」",
+    "question": "次の文で示す患者の病証で最も適切なのはどれか。\n「71歳の男性。主訴は明け方の下痢。夜間の頻尿、腰や腹部・四肢が冷えて寒がる、足腰がだるい、勃起不全を伴う。舌質は淡、白苔、胖大舌、脈弱を認める。」",
     "choices": [
       "命門火衰",
       "腎気不固",
@@ -2686,11 +2855,12 @@ const QUESTION_DATABASE = [
       "pdf": "五臓の病理・代表症状",
       "page": 5
     },
-    "differentialPoints": "明け方の下痢（泄瀉）、泄瀉、夜間尿、腰や腹部・四肢が冷えて寒がる、足腰のだるさ（腰膝酸軟）、陽萎、脈弱の所見から命門火衰を鑑別する。"
+    "differentialPoints": "明け方の下痢（泄瀉）、泄瀉、夜間尿、腰や腹部・四肢が冷えて寒がる、足腰のだるさ（腰膝酸軟）、陽萎、脈弱の所見から命門火衰を鑑別する。",
+    "knowledgeSource": "pdf"
   },
   {
     "id": "type_b_exam_135",
-    "question": "次の文で示す患者の病証で最も適切なのはどれか。\n「65歳の女性。主訴は足腰がだるいと強い寒がり。足腰のだるさ、腰や手足の冷え、寒がり、くしゃみでの尿漏れ、夜間頻尿を伴う。舌質は淡、舌苔白、胖大舌、脈弱を認める。」",
+    "question": "次の文で示す患者の病証で最も適切なのはどれか。\n「65歳の女性。主訴は足腰がだるいと強い寒がり。足腰のだるさ、腰や手足の冷え、くしゃみでの尿漏れ、夜間頻尿を伴う。舌質は淡、舌苔白、胖大舌、脈弱を認める。」",
     "choices": [
       "腎陰虚",
       "命門火衰",
@@ -2703,7 +2873,8 @@ const QUESTION_DATABASE = [
       "pdf": "五臓の病理・代表症状",
       "page": 5
     },
-    "differentialPoints": "腰膝酸軟と強い寒がり、足腰のだるさ、腰や手足の冷え、畏寒、くしゃみでの尿漏れ、夜間頻尿、脈弱の所見から命門火衰を鑑別する。"
+    "differentialPoints": "腰膝酸軟と強い寒がり、足腰のだるさ、腰や手足の冷え、畏寒、くしゃみでの尿漏れ、夜間頻尿、脈弱の所見から命門火衰を鑑別する。",
+    "knowledgeSource": "pdf"
   },
   {
     "id": "type_b_exam_136",
@@ -2720,7 +2891,8 @@ const QUESTION_DATABASE = [
       "pdf": "五臓の病理・代表症状",
       "page": 5
     },
-    "differentialPoints": "四肢の冷えと夜間尿、腰膝酸軟、耳鳴り、畏寒、明け方の下痢（泄瀉）、陽萎、脈弱の所見から命門火衰を鑑別する。"
+    "differentialPoints": "四肢の冷えと夜間尿、腰膝酸軟、耳鳴り、畏寒、明け方の下痢（泄瀉）、陽萎、脈弱の所見から命門火衰を鑑別する。",
+    "knowledgeSource": "pdf"
   },
   {
     "id": "type_b_exam_137",
@@ -2737,11 +2909,12 @@ const QUESTION_DATABASE = [
       "pdf": "五臓の病理・代表症状",
       "page": 5
     },
-    "differentialPoints": "腰の冷えと夜間頻尿、足腰のだるさ（腰膝酸軟）、手足の強い冷え、寒がり、夜間尿、脈弱の所見から命門火衰を鑑別する。"
+    "differentialPoints": "腰の冷えと夜間頻尿、足腰のだるさ（腰膝酸軟）、手足の強い冷え、寒がり、夜間尿、脈弱の所見から命門火衰を鑑別する。",
+    "knowledgeSource": "pdf"
   },
   {
     "id": "type_b_exam_138",
-    "question": "次の文で示す患者の病証で最も適切なのはどれか。\n「59歳の女性。主訴は足腰のだるさと手足のほてり。足腰がだるい、耳鳴り、難聴、手足のほてり、手足のほてり、のぼせ、夜間の寝汗を伴う。舌質は紅、舌苔少、脈細数を認める。」",
+    "question": "次の文で示す患者の病証で最も適切なのはどれか。\n「59歳の女性。主訴は足腰のだるさと手足のほてり。足腰がだるい、耳鳴り、難聴、のぼせ、夜間の寝汗を伴う。舌質は紅、舌苔少、脈細数を認める。」",
     "choices": [
       "肝陰虚",
       "命門火衰",
@@ -2754,11 +2927,12 @@ const QUESTION_DATABASE = [
       "pdf": "五臓の病理・代表症状",
       "page": 5
     },
-    "differentialPoints": "足腰のだるさと手足のほてり、腰膝酸軟、耳鳴り、難聴、手足心熱、五心煩熱、のぼせ、夜間の寝汗（盗汗）、脈細数の所見から腎陰虚を鑑別する。"
+    "differentialPoints": "足腰のだるさと手足のほてり、腰膝酸軟、耳鳴り、難聴、手足心熱、五心煩熱、のぼせ、夜間の寝汗（盗汗）、脈細数の所見から腎陰虚を鑑別する。",
+    "knowledgeSource": "pdf"
   },
   {
     "id": "type_b_exam_139",
-    "question": "次の文で示す患者の病証で最も適切なのはどれか。\n「64歳の男性。主訴は耳鳴りと夜間の寝汗。難聴、耳鳴り、足腰がだるい、手足がほてる、寝汗を伴う。舌質は紅、舌苔少、脈細数を認める。」",
+    "question": "次の文で示す患者の病証で最も適切なのはどれか。\n「64歳の男性。主訴は耳鳴りと夜間の寝汗。難聴、足腰がだるい、手足がほてるを伴う。舌質は紅、舌苔少、脈細数を認める。」",
     "choices": [
       "肝陰虚",
       "腎精不足",
@@ -2771,7 +2945,8 @@ const QUESTION_DATABASE = [
       "pdf": "五臓の病理・代表症状",
       "page": 5
     },
-    "differentialPoints": "耳鳴りと夜間の寝汗、難聴、耳鳴り、足腰のだるさ（腰膝酸軟）、手足のひらが熱い（手足心熱）、盗汗、脈細数の所見から腎陰虚を鑑別する。"
+    "differentialPoints": "耳鳴りと夜間の寝汗、難聴、耳鳴り、足腰のだるさ（腰膝酸軟）、手足のひらが熱い（手足心熱）、盗汗、脈細数の所見から腎陰虚を鑑別する。",
+    "knowledgeSource": "pdf"
   },
   {
     "id": "type_b_exam_140",
@@ -2788,7 +2963,8 @@ const QUESTION_DATABASE = [
       "pdf": "五臓の病理・代表症状",
       "page": 5
     },
-    "differentialPoints": "手足心熱、手足のひらや足裏の熱感、腰膝酸軟、耳鳴り、のぼせ、盗汗、脈細数の所見から腎陰虚を鑑別する。"
+    "differentialPoints": "手足心熱、手足のひらや足裏の熱感、腰膝酸軟、耳鳴り、のぼせ、盗汗、脈細数の所見から腎陰虚を鑑別する。",
+    "knowledgeSource": "pdf"
   },
   {
     "id": "type_b_exam_141",
@@ -2805,11 +2981,12 @@ const QUESTION_DATABASE = [
       "pdf": "五臓の病理・代表症状",
       "page": 5
     },
-    "differentialPoints": "のぼせと難聴、耳鳴り、難聴、足腰のだるさ（腰膝酸軟）、五心煩熱、盗汗、脈細数の所見から腎陰虚を鑑別する。"
+    "differentialPoints": "のぼせと難聴、耳鳴り、難聴、足腰のだるさ（腰膝酸軟）、五心煩熱、盗汗、脈細数の所見から腎陰虚を鑑別する。",
+    "knowledgeSource": "pdf"
   },
   {
     "id": "type_b_exam_142",
-    "question": "次の文で示す患者の病証で最も適切なのはどれか。\n「61歳の女性。主訴は手足のほてり。手足のほてり、足腰がだるい、耳鳴り、夜間の寝汗、のぼせを伴う。舌質は紅、舌苔少、脈細数を認める。」",
+    "question": "次の文で示す患者の病証で最も適切なのはどれか。\n「61歳の女性。主訴は手足のほてり。足腰がだるい、耳鳴り、夜間の寝汗、のぼせを伴う。舌質は紅、舌苔少、脈細数を認める。」",
     "choices": [
       "腎陰虚",
       "命門火衰",
@@ -2822,11 +2999,12 @@ const QUESTION_DATABASE = [
       "pdf": "五臓の病理・代表症状",
       "page": 5
     },
-    "differentialPoints": "五心煩熱、手足心熱、腰膝酸軟、耳鳴り、夜間の寝汗（盗汗）、のぼせ、脈細数の所見から腎陰虚を鑑別する。"
+    "differentialPoints": "五心煩熱、手足心熱、腰膝酸軟、耳鳴り、夜間の寝汗（盗汗）、のぼせ、脈細数の所見から腎陰虚を鑑別する。",
+    "knowledgeSource": "pdf"
   },
   {
     "id": "type_b_exam_143",
-    "question": "次の文で示す患者の病証で最も適切なのはどれか。\n「57歳の女性。主訴は耳鳴りと手足のほてり。足腰がだるい、手足のほてり、手足のほてり、寝汗を伴う。舌質は紅、舌苔少、脈細数を認める。」",
+    "question": "次の文で示す患者の病証で最も適切なのはどれか。\n「57歳の女性。主訴は耳鳴りと手足のほてり。足腰がだるい、寝汗を伴う。舌質は紅、舌苔少、脈細数を認める。」",
     "choices": [
       "腎精不足",
       "腎陰虚",
@@ -2839,7 +3017,8 @@ const QUESTION_DATABASE = [
       "pdf": "五臓の病理・代表症状",
       "page": 5
     },
-    "differentialPoints": "耳鳴りと手足のほてり、腰膝酸軟、手足心熱、五心煩熱、盗汗、脈細数の所見から腎陰虚を鑑別する。"
+    "differentialPoints": "耳鳴りと手足のほてり、腰膝酸軟、手足心熱、五心煩熱、盗汗、脈細数の所見から腎陰虚を鑑別する。",
+    "knowledgeSource": "pdf"
   },
   {
     "id": "type_b_exam_144",
@@ -2856,7 +3035,8 @@ const QUESTION_DATABASE = [
       "pdf": "五臓の病理・代表症状",
       "page": 5
     },
-    "differentialPoints": "月経痛、下腹部に刺すような激しい痛み（刺痛）があり場所は固定、夜間に悪化、皮膚のざらつき（肌膚甲錯）、脈濇の所見から血瘀を鑑別する。"
+    "differentialPoints": "月経痛、下腹部に刺すような激しい痛み（刺痛）があり場所は固定、夜間に悪化、皮膚のざらつき（肌膚甲錯）、脈濇の所見から血瘀を鑑別する。",
+    "knowledgeSource": "pdf"
   },
   {
     "id": "type_b_exam_145",
@@ -2873,7 +3053,8 @@ const QUESTION_DATABASE = [
       "pdf": "五臓の病理・代表症状",
       "page": 5
     },
-    "differentialPoints": "固定性の刺痛、刺すような痛み、痛む場所は常に一定、夜間に痛みが激しくなる、肌膚甲錯、脈濇の所見から血瘀を鑑別する。"
+    "differentialPoints": "固定性の刺痛、刺すような痛み、痛む場所は常に一定、夜間に痛みが激しくなる、肌膚甲錯、脈濇の所見から血瘀を鑑別する。",
+    "knowledgeSource": "pdf"
   },
   {
     "id": "type_b_exam_146",
@@ -2890,7 +3071,8 @@ const QUESTION_DATABASE = [
       "pdf": "五臓の病理・代表症状",
       "page": 5
     },
-    "differentialPoints": "皮膚のざらつき（肌膚甲錯）、肌膚甲錯、月経痛（血塊が多い）、少腹急結、下腹部刺痛、脈濇の所見から血瘀を鑑別する。"
+    "differentialPoints": "皮膚のざらつき（肌膚甲錯）、肌膚甲錯、月経痛（血塊が多い）、少腹急結、下腹部刺痛、脈濇の所見から血瘀を鑑別する。",
+    "knowledgeSource": "pdf"
   },
   {
     "id": "type_b_exam_147",
@@ -2907,7 +3089,8 @@ const QUESTION_DATABASE = [
       "pdf": "五臓の病理・代表症状",
       "page": 5
     },
-    "differentialPoints": "夜間に悪化する疼痛、刺痛、固定痛、夜間痛、皮膚のざらつき、シミ、脈濇の所見から血瘀を鑑別する。"
+    "differentialPoints": "夜間に悪化する疼痛、刺痛、固定痛、夜間痛、皮膚のざらつき、シミ、脈濇の所見から血瘀を鑑別する。",
+    "knowledgeSource": "pdf"
   },
   {
     "id": "type_b_exam_148",
@@ -2924,7 +3107,8 @@ const QUESTION_DATABASE = [
       "pdf": "五臓の病理・代表症状",
       "page": 5
     },
-    "differentialPoints": "月経痛（血塊が多い）、固定性の刺痛、夜間に増強、肌膚甲錯、舌に紫色の斑点、脈濇の所見から血瘀を鑑別する。"
+    "differentialPoints": "月経痛（血塊が多い）、固定性の刺痛、夜間に増強、肌膚甲錯、舌に紫色の斑点、脈濇の所見から血瘀を鑑別する。",
+    "knowledgeSource": "pdf"
   },
   {
     "id": "type_b_exam_149",
@@ -2941,7 +3125,8 @@ const QUESTION_DATABASE = [
       "pdf": "五臓の病理・代表症状",
       "page": 5
     },
-    "differentialPoints": "刺痛、前胸部の固定痛、夜間に悪化、皮膚のざらつき、脈濇の所見から血瘀を鑑別する。"
+    "differentialPoints": "刺痛、前胸部の固定痛、夜間に悪化、皮膚のざらつき、脈濇の所見から血瘀を鑑別する。",
+    "knowledgeSource": "pdf"
   },
   {
     "id": "type_c_exam_000",
@@ -2958,7 +3143,8 @@ const QUESTION_DATABASE = [
       "pdf": "五臓の病理・代表症状",
       "page": 5
     },
-    "differentialPoints": "精神的抑うつ感と胸脇苦満と舌質淡紅、脈弦から肝鬱気滞を特定し、随伴する乳房部の脹痛を鑑別する。"
+    "differentialPoints": "精神的抑うつ感と胸脇苦満と舌質淡紅、脈弦から肝鬱気滞を特定し、随伴する乳房部の脹痛を鑑別する。",
+    "knowledgeSource": "pdf"
   },
   {
     "id": "type_c_exam_001",
@@ -2975,7 +3161,8 @@ const QUESTION_DATABASE = [
       "pdf": "五臓の病理・代表症状",
       "page": 5
     },
-    "differentialPoints": "イライラしやすい（急躁・易怒）と舌質淡紅、脈弦から肝鬱気滞を特定し、随伴する胸肋部痛（胸脇苦満）を鑑別する。"
+    "differentialPoints": "イライラしやすい（急躁・易怒）と舌質淡紅、脈弦から肝鬱気滞を特定し、随伴する胸肋部痛（胸脇苦満）を鑑別する。",
+    "knowledgeSource": "pdf"
   },
   {
     "id": "type_c_exam_002",
@@ -2992,7 +3179,8 @@ const QUESTION_DATABASE = [
       "pdf": "五臓の病理・代表症状",
       "page": 5
     },
-    "differentialPoints": "喉の詰まり感（梅核気）と胸脇苦満と舌質淡紅、脈弦から肝鬱気滞を特定し、随伴するげっぷやおならで症状が楽になるを鑑別する。"
+    "differentialPoints": "喉の詰まり感（梅核気）と胸脇苦満と舌質淡紅、脈弦から肝鬱気滞を特定し、随伴するげっぷやおならで症状が楽になるを鑑別する。",
+    "knowledgeSource": "pdf"
   },
   {
     "id": "type_c_exam_003",
@@ -3009,7 +3197,8 @@ const QUESTION_DATABASE = [
       "pdf": "五臓の病理・代表症状",
       "page": 5
     },
-    "differentialPoints": "乳房部の脹痛と月経異常と舌質淡紅、脈弦から肝鬱気滞を特定し、随伴する精神抑鬱を鑑別する。"
+    "differentialPoints": "乳房部の脹痛と月経異常と舌質淡紅、脈弦から肝鬱気滞を特定し、随伴する精神抑鬱を鑑別する。",
+    "knowledgeSource": "pdf"
   },
   {
     "id": "type_c_exam_004",
@@ -3026,7 +3215,8 @@ const QUESTION_DATABASE = [
       "pdf": "五臓の病理・代表症状",
       "page": 5
     },
-    "differentialPoints": "胸悶と腹部膨満感と舌質淡紅、脈弦から肝鬱気滞を特定し、随伴する急躁・易怒を鑑別する。"
+    "differentialPoints": "胸悶と腹部膨満感と舌質淡紅、脈弦から肝鬱気滞を特定し、随伴する急躁・易怒を鑑別する。",
+    "knowledgeSource": "pdf"
   },
   {
     "id": "type_c_exam_005",
@@ -3043,7 +3233,8 @@ const QUESTION_DATABASE = [
       "pdf": "五臓の病理・代表症状",
       "page": 5
     },
-    "differentialPoints": "月経痛と胸脇苦満と舌質淡紅、脈弦から肝鬱気滞を特定し、随伴する梅核気を鑑別する。"
+    "differentialPoints": "月経痛と胸脇苦満と舌質淡紅、脈弦から肝鬱気滞を特定し、随伴する梅核気を鑑別する。",
+    "knowledgeSource": "pdf"
   },
   {
     "id": "type_c_exam_006",
@@ -3060,7 +3251,8 @@ const QUESTION_DATABASE = [
       "pdf": "五臓の病理・代表症状",
       "page": 5
     },
-    "differentialPoints": "激しい頭痛と目赤と舌辺紅、脈弦数から肝火上炎を特定し、随伴する口苦を鑑別する。"
+    "differentialPoints": "激しい頭痛と目赤と舌辺紅、脈弦数から肝火上炎を特定し、随伴する口苦を鑑別する。",
+    "knowledgeSource": "pdf"
   },
   {
     "id": "type_c_exam_007",
@@ -3077,7 +3269,8 @@ const QUESTION_DATABASE = [
       "pdf": "五臓の病理・代表症状",
       "page": 5
     },
-    "differentialPoints": "激しい怒りっぽさ（急躁・易怒）と頭痛と舌辺紅、脈弦数から肝火上炎を特定し、随伴する顔面紅潮を鑑別する。"
+    "differentialPoints": "激しい怒りっぽさ（急躁・易怒）と頭痛と舌辺紅、脈弦数から肝火上炎を特定し、随伴する顔面紅潮を鑑別する。",
+    "knowledgeSource": "pdf"
   },
   {
     "id": "type_c_exam_008",
@@ -3094,7 +3287,8 @@ const QUESTION_DATABASE = [
       "pdf": "五臓の病理・代表症状",
       "page": 5
     },
-    "differentialPoints": "口苦と顔面紅潮と舌辺紅、脈弦数から肝火上炎を特定し、随伴する目赤を鑑別する。"
+    "differentialPoints": "口苦と顔面紅潮と舌辺紅、脈弦数から肝火上炎を特定し、随伴する目赤を鑑別する。",
+    "knowledgeSource": "pdf"
   },
   {
     "id": "type_c_exam_009",
@@ -3111,7 +3305,8 @@ const QUESTION_DATABASE = [
       "pdf": "五臓の病理・代表症状",
       "page": 5
     },
-    "differentialPoints": "激しい耳鳴りと頭痛と舌辺紅、脈弦数から肝火上炎を特定し、随伴する急躁・易怒を鑑別する。"
+    "differentialPoints": "激しい耳鳴りと頭痛と舌辺紅、脈弦数から肝火上炎を特定し、随伴する急躁・易怒を鑑別する。",
+    "knowledgeSource": "pdf"
   },
   {
     "id": "type_c_exam_010",
@@ -3128,7 +3323,8 @@ const QUESTION_DATABASE = [
       "pdf": "五臓の病理・代表症状",
       "page": 5
     },
-    "differentialPoints": "眩暈と目赤と舌辺紅、脈弦数から肝火上炎を特定し、随伴する耳鳴りを鑑別する。"
+    "differentialPoints": "眩暈と目赤と舌辺紅、脈弦数から肝火上炎を特定し、随伴する耳鳴りを鑑別する。",
+    "knowledgeSource": "pdf"
   },
   {
     "id": "type_c_exam_011",
@@ -3145,7 +3341,8 @@ const QUESTION_DATABASE = [
       "pdf": "五臓の病理・代表症状",
       "page": 5
     },
-    "differentialPoints": "顔面紅潮と口苦と舌辺紅、脈弦数から肝火上炎を特定し、随伴する頭痛を鑑別する。"
+    "differentialPoints": "顔面紅潮と口苦と舌辺紅、脈弦数から肝火上炎を特定し、随伴する頭痛を鑑別する。",
+    "knowledgeSource": "pdf"
   },
   {
     "id": "type_c_exam_012",
@@ -3162,7 +3359,8 @@ const QUESTION_DATABASE = [
       "pdf": "五臓の病理・代表症状",
       "page": 5
     },
-    "differentialPoints": "目のかすみ（目花）と手足のしびれと舌質淡白、脈弦細から肝血虚を特定し、随伴する爪の変形を鑑別する。"
+    "differentialPoints": "目のかすみ（目花）と手足のしびれと舌質淡白、脈弦細から肝血虚を特定し、随伴する爪の変形を鑑別する。",
+    "knowledgeSource": "pdf"
   },
   {
     "id": "type_c_exam_013",
@@ -3179,7 +3377,8 @@ const QUESTION_DATABASE = [
       "pdf": "五臓の病理・代表症状",
       "page": 5
     },
-    "differentialPoints": "爪が脆く割れやすい（爪の変形）と舌質淡白、脈弦細から肝血虚を特定し、随伴する筋の痙攣（転筋）を鑑別する。"
+    "differentialPoints": "爪が脆く割れやすい（爪の変形）と舌質淡白、脈弦細から肝血虚を特定し、随伴する筋の痙攣（転筋）を鑑別する。",
+    "knowledgeSource": "pdf"
   },
   {
     "id": "type_c_exam_014",
@@ -3196,7 +3395,8 @@ const QUESTION_DATABASE = [
       "pdf": "五臓の病理・代表症状",
       "page": 5
     },
-    "differentialPoints": "こむら返り（転筋）と目のかすみと舌質淡白、脈弦細から肝血虚を特定し、随伴する目乾を鑑別する。"
+    "differentialPoints": "こむら返り（転筋）と目のかすみと舌質淡白、脈弦細から肝血虚を特定し、随伴する目乾を鑑別する。",
+    "knowledgeSource": "pdf"
   },
   {
     "id": "type_c_exam_015",
@@ -3213,7 +3413,8 @@ const QUESTION_DATABASE = [
       "pdf": "五臓の病理・代表症状",
       "page": 5
     },
-    "differentialPoints": "視力減退と爪の血色不良と舌質淡白、脈弦細から肝血虚を特定し、随伴する目花を鑑別する。"
+    "differentialPoints": "視力減退と爪の血色不良と舌質淡白、脈弦細から肝血虚を特定し、随伴する目花を鑑別する。",
+    "knowledgeSource": "pdf"
   },
   {
     "id": "type_c_exam_016",
@@ -3230,7 +3431,8 @@ const QUESTION_DATABASE = [
       "pdf": "五臓の病理・代表症状",
       "page": 5
     },
-    "differentialPoints": "経血量が少なく色が淡いと舌質淡白、脈弦細から肝血虚を特定し、随伴する転筋を鑑別する。"
+    "differentialPoints": "経血量が少なく色が淡いと舌質淡白、脈弦細から肝血虚を特定し、随伴する転筋を鑑別する。",
+    "knowledgeSource": "pdf"
   },
   {
     "id": "type_c_exam_017",
@@ -3247,7 +3449,8 @@ const QUESTION_DATABASE = [
       "pdf": "五臓の病理・代表症状",
       "page": 5
     },
-    "differentialPoints": "筋のひきつれと目乾と舌質淡白、脈弦細から肝血虚を特定し、随伴する爪の変形を鑑別する。"
+    "differentialPoints": "筋のひきつれと目乾と舌質淡白、脈弦細から肝血虚を特定し、随伴する爪の変形を鑑別する。",
+    "knowledgeSource": "pdf"
   },
   {
     "id": "type_c_exam_018",
@@ -3264,7 +3467,8 @@ const QUESTION_DATABASE = [
       "pdf": "五臓の病理・代表症状",
       "page": 5
     },
-    "differentialPoints": "目の乾燥感・異物感（目渋）と転筋と舌質紅、舌苔少、脈弦細数から肝陰虚を特定し、随伴する五心煩熱を鑑別する。"
+    "differentialPoints": "目の乾燥感・異物感（目渋）と転筋と舌質紅、舌苔少、脈弦細数から肝陰虚を特定し、随伴する五心煩熱を鑑別する。",
+    "knowledgeSource": "pdf"
   },
   {
     "id": "type_c_exam_019",
@@ -3281,11 +3485,12 @@ const QUESTION_DATABASE = [
       "pdf": "五臓の病理・代表症状",
       "page": 5
     },
-    "differentialPoints": "筋のひきつれ（転筋）と手足のほてりと舌苔少、脈弦細数から肝陰虚を特定し、随伴する盗汗を鑑別する。"
+    "differentialPoints": "筋のひきつれ（転筋）と手足のほてりと舌苔少、脈弦細数から肝陰虚を特定し、随伴する盗汗を鑑別する。",
+    "knowledgeSource": "pdf"
   },
   {
     "id": "type_c_exam_020",
-    "question": "次の症例の随伴症状として最も適切なのはどれか。\n「29歳の女性。主訴は午後のほてりと目に違和感がある。舌質紅、舌苔少、脈弦細数を認める。」",
+    "question": "次の症例の随伴症状として最も適切なのはどれか。（該当するものをすべて選べ）\n「29歳の女性。主訴は午後のほてりと目に違和感がある。舌質紅、舌苔少、脈弦細数を認める。」",
     "choices": [
       "爪の変形",
       "口が苦い",
@@ -3293,12 +3498,18 @@ const QUESTION_DATABASE = [
       "筋肉のひきつれ"
     ],
     "correctAnswer": 3,
-    "explanation": "【正解：4】資料5ページ「肝陰虚」の代表症状欄を参照してください。本症例は午後のほてりと目渋、舌質紅、舌苔少、脈弦細数より「肝陰虚」の病態と判断されます。同欄に記載されている代表的な随伴症状は「転筋」です。",
+    "explanation": "【正解：4】資料5ページ「肝陰虚」の代表症状欄を参照してください。本症例は午後のほてりと目渋、舌質紅、舌苔少、脈弦細数より「肝陰虚」の病態と判断されます。同欄に記載されている代表的な随伴症状は「転筋」です。 また、爪の変形も肝血虚・肝陰虚に関連する症状である。爪の状態と肝の関係については、先生が授業にて説明した内容であるため、こちらも正解となる。",
     "source": {
       "pdf": "五臓の病理・代表症状",
       "page": 5
     },
-    "differentialPoints": "午後のほてりと目渋と舌質紅、舌苔少、脈弦細数から肝陰虚を特定し、随伴する転筋を鑑別する。"
+    "differentialPoints": "午後のほてりと目渋と舌質紅、舌苔少、脈弦細数から肝陰虚を特定し、随伴する転筋を鑑別する。",
+    "knowledgeSource": "pdf+class",
+    "multipleChoice": true,
+    "correctAnswers": [
+      0,
+      3
+    ]
   },
   {
     "id": "type_c_exam_021",
@@ -3315,11 +3526,12 @@ const QUESTION_DATABASE = [
       "pdf": "五臓の病理・代表症状",
       "page": 5
     },
-    "differentialPoints": "頬部紅潮と目の乾燥感（目渋）と舌苔少、脈弦細数から肝陰虚を特定し、随伴する手足心熱を鑑別する。"
+    "differentialPoints": "頬部紅潮と目の乾燥感（目渋）と舌苔少、脈弦細数から肝陰虚を特定し、随伴する手足心熱を鑑別する。",
+    "knowledgeSource": "pdf"
   },
   {
     "id": "type_c_exam_022",
-    "question": "次の症例の随伴症状として最も適切なのはどれか。\n「35歳の女性。主訴は夜間の寝汗と目に違和感がある。舌苔少、舌質紅、脈弦細数を認める。」",
+    "question": "次の症例の随伴症状として最も適切なのはどれか。（該当するものをすべて選べ）\n「35歳の女性。主訴は夜間の寝汗と目に違和感がある。舌苔少、舌質紅、脈弦細数を認める。」",
     "choices": [
       "水様性鼻汁",
       "爪の変形",
@@ -3327,12 +3539,18 @@ const QUESTION_DATABASE = [
       "筋肉のひきつれ"
     ],
     "correctAnswer": 3,
-    "explanation": "【正解：4】資料5ページ「肝陰虚」の代表症状欄を参照してください。本症例は夜間の寝汗（盗汗）と目渋、舌苔少、舌質紅、脈弦細数より「肝陰虚」の病態と判断されます。同欄に記載されている代表的な随伴症状は「転筋」です。",
+    "explanation": "【正解：4】資料5ページ「肝陰虚」の代表症状欄を参照してください。本症例は夜間の寝汗（盗汗）と目渋、舌苔少、舌質紅、脈弦細数より「肝陰虚」の病態と判断されます。同欄に記載されている代表的な随伴症状は「転筋」です。 また、爪の変形も肝血虚・肝陰虚に関連する症状である。爪の状態と肝の関係については、先生が授業にて説明した内容であるため、こちらも正解となる。",
     "source": {
       "pdf": "五臓の病理・代表症状",
       "page": 5
     },
-    "differentialPoints": "夜間の寝汗（盗汗）と目渋と舌苔少、舌質紅、脈弦細数から肝陰虚を特定し、随伴する転筋を鑑別する。"
+    "differentialPoints": "夜間の寝汗（盗汗）と目渋と舌苔少、舌質紅、脈弦細数から肝陰虚を特定し、随伴する転筋を鑑別する。",
+    "knowledgeSource": "pdf+class",
+    "multipleChoice": true,
+    "correctAnswers": [
+      1,
+      3
+    ]
   },
   {
     "id": "type_c_exam_023",
@@ -3349,7 +3567,8 @@ const QUESTION_DATABASE = [
       "pdf": "五臓の病理・代表症状",
       "page": 5
     },
-    "differentialPoints": "目渋と手足心熱と舌苔少、脈弦細数から肝陰虚を特定し、随伴する盗汗を鑑別する。"
+    "differentialPoints": "目渋と手足心熱と舌苔少、脈弦細数から肝陰虚を特定し、随伴する盗汗を鑑別する。",
+    "knowledgeSource": "pdf"
   },
   {
     "id": "type_c_exam_024",
@@ -3366,7 +3585,8 @@ const QUESTION_DATABASE = [
       "pdf": "五臓の病理・代表症状",
       "page": 5
     },
-    "differentialPoints": "激しい頭痛と足腰のだるさ（腰膝酸軟）と舌苔少、脈弦細数から肝陽上亢を特定し、随伴する目の充血を鑑別する。"
+    "differentialPoints": "激しい頭痛と足腰のだるさ（腰膝酸軟）と舌苔少、脈弦細数から肝陽上亢を特定し、随伴する目の充血を鑑別する。",
+    "knowledgeSource": "pdf"
   },
   {
     "id": "type_c_exam_025",
@@ -3383,7 +3603,8 @@ const QUESTION_DATABASE = [
       "pdf": "五臓の病理・代表症状",
       "page": 5
     },
-    "differentialPoints": "目の充血と耳鳴りと舌苔少、脈弦細数から肝陽上亢を特定し、随伴する腰膝酸軟を鑑別する。"
+    "differentialPoints": "目の充血と耳鳴りと舌苔少、脈弦細数から肝陽上亢を特定し、随伴する腰膝酸軟を鑑別する。",
+    "knowledgeSource": "pdf"
   },
   {
     "id": "type_c_exam_026",
@@ -3400,7 +3621,8 @@ const QUESTION_DATABASE = [
       "pdf": "五臓の病理・代表症状",
       "page": 5
     },
-    "differentialPoints": "眩暈と足腰のだるさ（腰膝酸軟）と舌苔少、脈弦細数から肝陽上亢を特定し、随伴する急躁・易怒を鑑別する。"
+    "differentialPoints": "眩暈と足腰のだるさ（腰膝酸軟）と舌苔少、脈弦細数から肝陽上亢を特定し、随伴する急躁・易怒を鑑別する。",
+    "knowledgeSource": "pdf"
   },
   {
     "id": "type_c_exam_027",
@@ -3417,7 +3639,8 @@ const QUESTION_DATABASE = [
       "pdf": "五臓の病理・代表症状",
       "page": 5
     },
-    "differentialPoints": "耳鳴りと激しい頭痛と舌苔少、脈弦細数から肝陽上亢を特定し、随伴する手足心熱を鑑別する。"
+    "differentialPoints": "耳鳴りと激しい頭痛と舌苔少、脈弦細数から肝陽上亢を特定し、随伴する手足心熱を鑑別する。",
+    "knowledgeSource": "pdf"
   },
   {
     "id": "type_c_exam_028",
@@ -3434,7 +3657,8 @@ const QUESTION_DATABASE = [
       "pdf": "五臓の病理・代表症状",
       "page": 5
     },
-    "differentialPoints": "急躁・易怒と腰膝酸軟と舌苔少、脈弦細数から肝陽上亢を特定し、随伴する眩暈を鑑別する。"
+    "differentialPoints": "急躁・易怒と腰膝酸軟と舌苔少、脈弦細数から肝陽上亢を特定し、随伴する眩暈を鑑別する。",
+    "knowledgeSource": "pdf"
   },
   {
     "id": "type_c_exam_029",
@@ -3451,7 +3675,8 @@ const QUESTION_DATABASE = [
       "pdf": "五臓の病理・代表症状",
       "page": 5
     },
-    "differentialPoints": "頭痛、目の充血、耳鳴りと舌苔少、脈弦細数から肝陽上亢を特定し、随伴する腰膝酸軟を鑑別する。"
+    "differentialPoints": "頭痛、目の充血、耳鳴りと舌苔少、脈弦細数から肝陽上亢を特定し、随伴する腰膝酸軟を鑑別する。",
+    "knowledgeSource": "pdf"
   },
   {
     "id": "type_c_exam_030",
@@ -3468,7 +3693,8 @@ const QUESTION_DATABASE = [
       "pdf": "五臓の病理・代表症状",
       "page": 5
     },
-    "differentialPoints": "動悸（心悸）と息切れと舌質淡、脈細弱から心気虚を特定し、随伴する自汗を鑑別する。"
+    "differentialPoints": "動悸（心悸）と息切れと舌質淡、脈細弱から心気虚を特定し、随伴する自汗を鑑別する。",
+    "knowledgeSource": "pdf"
   },
   {
     "id": "type_c_exam_031",
@@ -3485,7 +3711,8 @@ const QUESTION_DATABASE = [
       "pdf": "五臓の病理・代表症状",
       "page": 5
     },
-    "differentialPoints": "胸のつかえ感（胸悶）と動悸と舌質淡、脈細弱から心気虚を特定し、随伴する全身の倦怠感を鑑別する。"
+    "differentialPoints": "胸のつかえ感（胸悶）と動悸と舌質淡、脈細弱から心気虚を特定し、随伴する全身の倦怠感を鑑別する。",
+    "knowledgeSource": "pdf"
   },
   {
     "id": "type_c_exam_032",
@@ -3502,7 +3729,8 @@ const QUESTION_DATABASE = [
       "pdf": "五臓の病理・代表症状",
       "page": 5
     },
-    "differentialPoints": "階段での息切れと疲労感と舌質淡、脈細弱から心気虚を特定し、随伴する心悸・怔忡を鑑別する。"
+    "differentialPoints": "階段での息切れと疲労感と舌質淡、脈細弱から心気虚を特定し、随伴する心悸・怔忡を鑑別する。",
+    "knowledgeSource": "pdf"
   },
   {
     "id": "type_c_exam_033",
@@ -3519,7 +3747,8 @@ const QUESTION_DATABASE = [
       "pdf": "五臓の病理・代表症状",
       "page": 5
     },
-    "differentialPoints": "動悸（心悸）と自汗と舌質淡、脈細弱から心気虚を特定し、随伴する顔面蒼白を鑑別する。"
+    "differentialPoints": "動悸（心悸）と自汗と舌質淡、脈細弱から心気虚を特定し、随伴する顔面蒼白を鑑別する。",
+    "knowledgeSource": "pdf"
   },
   {
     "id": "type_c_exam_034",
@@ -3536,7 +3765,8 @@ const QUESTION_DATABASE = [
       "pdf": "五臓の病理・代表症状",
       "page": 5
     },
-    "differentialPoints": "怔忡と倦怠感と舌質淡、脈細弱から心気虚を特定し、随伴する息切れを鑑別する。"
+    "differentialPoints": "怔忡と倦怠感と舌質淡、脈細弱から心気虚を特定し、随伴する息切れを鑑別する。",
+    "knowledgeSource": "pdf"
   },
   {
     "id": "type_c_exam_035",
@@ -3553,7 +3783,8 @@ const QUESTION_DATABASE = [
       "pdf": "五臓の病理・代表症状",
       "page": 5
     },
-    "differentialPoints": "自汗と胸悶と舌質淡、脈細弱から心気虚を特定し、随伴する動悸（心悸）を鑑別する。"
+    "differentialPoints": "自汗と胸悶と舌質淡、脈細弱から心気虚を特定し、随伴する動悸（心悸）を鑑別する。",
+    "knowledgeSource": "pdf"
   },
   {
     "id": "type_c_exam_036",
@@ -3570,7 +3801,8 @@ const QUESTION_DATABASE = [
       "pdf": "五臓の病理・代表症状",
       "page": 5
     },
-    "differentialPoints": "前胸部の痛み（胸痛）と動悸と舌質淡、胖大舌、脈細弱から心陽虚を特定し、随伴する四肢の冷えを鑑別する。"
+    "differentialPoints": "前胸部の痛み（胸痛）と動悸と舌質淡、胖大舌、脈細弱から心陽虚を特定し、随伴する四肢の冷えを鑑別する。",
+    "knowledgeSource": "pdf"
   },
   {
     "id": "type_c_exam_037",
@@ -3587,7 +3819,8 @@ const QUESTION_DATABASE = [
       "pdf": "五臓の病理・代表症状",
       "page": 5
     },
-    "differentialPoints": "強い寒がりと動悸（心悸）と舌質淡、胖大舌、脈細弱から心陽虚を特定し、随伴する前胸部の痛み（胸痛）を鑑別する。"
+    "differentialPoints": "強い寒がりと動悸（心悸）と舌質淡、胖大舌、脈細弱から心陽虚を特定し、随伴する前胸部の痛み（胸痛）を鑑別する。",
+    "knowledgeSource": "pdf"
   },
   {
     "id": "type_c_exam_038",
@@ -3604,7 +3837,8 @@ const QUESTION_DATABASE = [
       "pdf": "五臓の病理・代表症状",
       "page": 5
     },
-    "differentialPoints": "四肢の冷えと胸悶と舌質淡、胖大舌、脈細弱から心陽虚を特定し、随伴する寒がりを鑑別する。"
+    "differentialPoints": "四肢の冷えと胸悶と舌質淡、胖大舌、脈細弱から心陽虚を特定し、随伴する寒がりを鑑別する。",
+    "knowledgeSource": "pdf"
   },
   {
     "id": "type_c_exam_039",
@@ -3621,7 +3855,8 @@ const QUESTION_DATABASE = [
       "pdf": "五臓の病理・代表症状",
       "page": 5
     },
-    "differentialPoints": "手足の冷えと胸痛と舌質淡、胖大舌、脈細弱から心陽虚を特定し、随伴する心悸・怔忡を鑑別する。"
+    "differentialPoints": "手足の冷えと胸痛と舌質淡、胖大舌、脈細弱から心陽虚を特定し、随伴する心悸・怔忡を鑑別する。",
+    "knowledgeSource": "pdf"
   },
   {
     "id": "type_c_exam_040",
@@ -3638,7 +3873,8 @@ const QUESTION_DATABASE = [
       "pdf": "五臓の病理・代表症状",
       "page": 5
     },
-    "differentialPoints": "胸痛と強い寒がりと舌質淡、胖大舌、脈細弱から心陽虚を特定し、随伴する四肢の冷えを鑑別する。"
+    "differentialPoints": "胸痛と強い寒がりと舌質淡、胖大舌、脈細弱から心陽虚を特定し、随伴する四肢の冷えを鑑別する。",
+    "knowledgeSource": "pdf"
   },
   {
     "id": "type_c_exam_041",
@@ -3655,7 +3891,8 @@ const QUESTION_DATABASE = [
       "pdf": "五臓の病理・代表症状",
       "page": 5
     },
-    "differentialPoints": "動悸と四肢の冷えと舌質淡、胖大舌、脈細弱から心陽虚を特定し、随伴する胸痛を鑑別する。"
+    "differentialPoints": "動悸と四肢の冷えと舌質淡、胖大舌、脈細弱から心陽虚を特定し、随伴する胸痛を鑑別する。",
+    "knowledgeSource": "pdf"
   },
   {
     "id": "type_c_exam_042",
@@ -3672,7 +3909,8 @@ const QUESTION_DATABASE = [
       "pdf": "五臓の病理・代表症状",
       "page": 5
     },
-    "differentialPoints": "動悸（心悸）と眠れない（不眠）と舌質淡白、脈細弱から心血虚を特定し、随伴する多夢を鑑別する。"
+    "differentialPoints": "動悸（心悸）と眠れない（不眠）と舌質淡白、脈細弱から心血虚を特定し、随伴する多夢を鑑別する。",
+    "knowledgeSource": "pdf"
   },
   {
     "id": "type_c_exam_043",
@@ -3689,7 +3927,8 @@ const QUESTION_DATABASE = [
       "pdf": "五臓の病理・代表症状",
       "page": 5
     },
-    "differentialPoints": "夢が多く眠りが浅い（多夢）と物忘れと舌質淡白、脈細弱から心血虚を特定し、随伴する動悸（心悸）を鑑別する。"
+    "differentialPoints": "夢が多く眠りが浅い（多夢）と物忘れと舌質淡白、脈細弱から心血虚を特定し、随伴する動悸（心悸）を鑑別する。",
+    "knowledgeSource": "pdf"
   },
   {
     "id": "type_c_exam_044",
@@ -3706,7 +3945,8 @@ const QUESTION_DATABASE = [
       "pdf": "五臓の病理・代表症状",
       "page": 5
     },
-    "differentialPoints": "物忘れ（健忘）と不眠と舌質淡白、脈細弱から心血虚を特定し、随伴する口唇淡白を鑑別する。"
+    "differentialPoints": "物忘れ（健忘）と不眠と舌質淡白、脈細弱から心血虚を特定し、随伴する口唇淡白を鑑別する。",
+    "knowledgeSource": "pdf"
   },
   {
     "id": "type_c_exam_045",
@@ -3723,7 +3963,8 @@ const QUESTION_DATABASE = [
       "pdf": "五臓の病理・代表症状",
       "page": 5
     },
-    "differentialPoints": "不眠と気力減退と舌質淡白、脈細弱から心血虚を特定し、随伴する物忘れ（健忘）を鑑別する。"
+    "differentialPoints": "不眠と気力減退と舌質淡白、脈細弱から心血虚を特定し、随伴する物忘れ（健忘）を鑑別する。",
+    "knowledgeSource": "pdf"
   },
   {
     "id": "type_c_exam_046",
@@ -3740,7 +3981,8 @@ const QUESTION_DATABASE = [
       "pdf": "五臓の病理・代表症状",
       "page": 5
     },
-    "differentialPoints": "動悸と多夢と舌質淡白、脈細弱から心血虚を特定し、随伴する不眠を鑑別する。"
+    "differentialPoints": "動悸と多夢と舌質淡白、脈細弱から心血虚を特定し、随伴する不眠を鑑別する。",
+    "knowledgeSource": "pdf"
   },
   {
     "id": "type_c_exam_047",
@@ -3757,7 +3999,8 @@ const QUESTION_DATABASE = [
       "pdf": "五臓の病理・代表症状",
       "page": 5
     },
-    "differentialPoints": "健忘と動悸（心悸）と舌質淡白、脈細弱から心血虚を特定し、随伴する顔面蒼白を鑑別する。"
+    "differentialPoints": "健忘と動悸（心悸）と舌質淡白、脈細弱から心血虚を特定し、随伴する顔面蒼白を鑑別する。",
+    "knowledgeSource": "pdf"
   },
   {
     "id": "type_c_exam_048",
@@ -3774,7 +4017,8 @@ const QUESTION_DATABASE = [
       "pdf": "五臓の病理・代表症状",
       "page": 5
     },
-    "differentialPoints": "動悸（心悸）と手足のほてりと舌尖紅、脈細数から心陰虚を特定し、随伴する五心煩熱を鑑別する。"
+    "differentialPoints": "動悸（心悸）と手足のほてりと舌尖紅、脈細数から心陰虚を特定し、随伴する五心煩熱を鑑別する。",
+    "knowledgeSource": "pdf"
   },
   {
     "id": "type_c_exam_049",
@@ -3791,7 +4035,8 @@ const QUESTION_DATABASE = [
       "pdf": "五臓の病理・代表症状",
       "page": 5
     },
-    "differentialPoints": "夕方のほてり（潮熱）と不眠と舌尖紅、脈細数から心陰虚を特定し、随伴する頬部紅潮を鑑別する。"
+    "differentialPoints": "夕方のほてり（潮熱）と不眠と舌尖紅、脈細数から心陰虚を特定し、随伴する頬部紅潮を鑑別する。",
+    "knowledgeSource": "pdf"
   },
   {
     "id": "type_c_exam_050",
@@ -3808,7 +4053,8 @@ const QUESTION_DATABASE = [
       "pdf": "五臓の病理・代表症状",
       "page": 5
     },
-    "differentialPoints": "寝汗（盗汗）と動悸と舌尖紅、脈細数から心陰虚を特定し、随伴する不眠・多夢を鑑別する。"
+    "differentialPoints": "寝汗（盗汗）と動悸と舌尖紅、脈細数から心陰虚を特定し、随伴する不眠・多夢を鑑別する。",
+    "knowledgeSource": "pdf"
   },
   {
     "id": "type_c_exam_051",
@@ -3825,7 +4071,8 @@ const QUESTION_DATABASE = [
       "pdf": "五臓の病理・代表症状",
       "page": 5
     },
-    "differentialPoints": "不眠、多夢と手足のひらの熱感と舌尖紅、脈細数から心陰虚を特定し、随伴する潮熱を鑑別する。"
+    "differentialPoints": "不眠、多夢と手足のひらの熱感と舌尖紅、脈細数から心陰虚を特定し、随伴する潮熱を鑑別する。",
+    "knowledgeSource": "pdf"
   },
   {
     "id": "type_c_exam_052",
@@ -3842,7 +4089,8 @@ const QUESTION_DATABASE = [
       "pdf": "五臓の病理・代表症状",
       "page": 5
     },
-    "differentialPoints": "五心煩熱と動悸と舌尖紅、脈細数から心陰虚を特定し、随伴する盗汗を鑑別する。"
+    "differentialPoints": "五心煩熱と動悸と舌尖紅、脈細数から心陰虚を特定し、随伴する盗汗を鑑別する。",
+    "knowledgeSource": "pdf"
   },
   {
     "id": "type_c_exam_053",
@@ -3859,7 +4107,8 @@ const QUESTION_DATABASE = [
       "pdf": "五臓の病理・代表症状",
       "page": 5
     },
-    "differentialPoints": "頬部紅潮と不眠と舌尖紅、脈細数から心陰虚を特定し、随伴する心悸・怔忡を鑑別する。"
+    "differentialPoints": "頬部紅潮と不眠と舌尖紅、脈細数から心陰虚を特定し、随伴する心悸・怔忡を鑑別する。",
+    "knowledgeSource": "pdf"
   },
   {
     "id": "type_c_exam_054",
@@ -3876,7 +4125,8 @@ const QUESTION_DATABASE = [
       "pdf": "五臓の病理・代表症状",
       "page": 5
     },
-    "differentialPoints": "激しい焦燥感（心煩）と口内炎と舌尖紅絳、脈数から心火亢盛を特定し、随伴する小便短赤を鑑別する。"
+    "differentialPoints": "激しい焦燥感（心煩）と口内炎と舌尖紅絳、脈数から心火亢盛を特定し、随伴する小便短赤を鑑別する。",
+    "knowledgeSource": "pdf"
   },
   {
     "id": "type_c_exam_055",
@@ -3893,7 +4143,8 @@ const QUESTION_DATABASE = [
       "pdf": "五臓の病理・代表症状",
       "page": 5
     },
-    "differentialPoints": "口舌の潰瘍（口舌に瘡）と強いイライラと舌尖紅絳、脈数から心火亢盛を特定し、随伴する口渇を鑑別する。"
+    "differentialPoints": "口舌の潰瘍（口舌に瘡）と強いイライラと舌尖紅絳、脈数から心火亢盛を特定し、随伴する口渇を鑑別する。",
+    "knowledgeSource": "pdf"
   },
   {
     "id": "type_c_exam_056",
@@ -3910,7 +4161,8 @@ const QUESTION_DATABASE = [
       "pdf": "五臓の病理・代表症状",
       "page": 5
     },
-    "differentialPoints": "強い不眠と顔面紅潮と舌尖紅絳、脈数から心火亢盛を特定し、随伴する口舌に瘡を鑑別する。"
+    "differentialPoints": "強い不眠と顔面紅潮と舌尖紅絳、脈数から心火亢盛を特定し、随伴する口舌に瘡を鑑別する。",
+    "knowledgeSource": "pdf"
   },
   {
     "id": "type_c_exam_057",
@@ -3927,7 +4179,8 @@ const QUESTION_DATABASE = [
       "pdf": "五臓の病理・代表症状",
       "page": 5
     },
-    "differentialPoints": "尿が濃く赤い（小便短赤）と心煩と舌尖紅絳、脈数から心火亢盛を特定し、随伴する口渇を鑑別する。"
+    "differentialPoints": "尿が濃く赤い（小便短赤）と心煩と舌尖紅絳、脈数から心火亢盛を特定し、随伴する口渇を鑑別する。",
+    "knowledgeSource": "pdf"
   },
   {
     "id": "type_c_exam_058",
@@ -3944,7 +4197,8 @@ const QUESTION_DATABASE = [
       "pdf": "五臓の病理・代表症状",
       "page": 5
     },
-    "differentialPoints": "口渇と心煩と舌尖紅絳、脈数から心火亢盛を特定し、随伴する小便短赤を鑑別する。"
+    "differentialPoints": "口渇と心煩と舌尖紅絳、脈数から心火亢盛を特定し、随伴する小便短赤を鑑別する。",
+    "knowledgeSource": "pdf"
   },
   {
     "id": "type_c_exam_059",
@@ -3961,7 +4215,8 @@ const QUESTION_DATABASE = [
       "pdf": "五臓の病理・代表症状",
       "page": 5
     },
-    "differentialPoints": "口舌生瘡と不眠と舌尖紅絳、脈数から心火亢盛を特定し、随伴する顔面紅潮を鑑別する。"
+    "differentialPoints": "口舌生瘡と不眠と舌尖紅絳、脈数から心火亢盛を特定し、随伴する顔面紅潮を鑑別する。",
+    "knowledgeSource": "pdf"
   },
   {
     "id": "type_c_exam_060",
@@ -3978,7 +4233,8 @@ const QUESTION_DATABASE = [
       "pdf": "五臓の病理・代表症状",
       "page": 5
     },
-    "differentialPoints": "前胸部の激痛と針で刺すような痛みと舌質紫暗、瘀斑、脈濇から心血瘀阻を特定し、随伴する夜間に症状が増強するを鑑別する。"
+    "differentialPoints": "前胸部の激痛と針で刺すような痛みと舌質紫暗、瘀斑、脈濇から心血瘀阻を特定し、随伴する夜間に症状が増強するを鑑別する。",
+    "knowledgeSource": "pdf"
   },
   {
     "id": "type_c_exam_061",
@@ -3995,7 +4251,8 @@ const QUESTION_DATABASE = [
       "pdf": "五臓の病理・代表症状",
       "page": 5
     },
-    "differentialPoints": "前胸部の固定痛と動悸と舌質紫暗、脈濇から心血瘀阻を特定し、随伴する刺痛を鑑別する。"
+    "differentialPoints": "前胸部の固定痛と動悸と舌質紫暗、脈濇から心血瘀阻を特定し、随伴する刺痛を鑑別する。",
+    "knowledgeSource": "pdf"
   },
   {
     "id": "type_c_exam_062",
@@ -4012,7 +4269,8 @@ const QUESTION_DATABASE = [
       "pdf": "五臓の病理・代表症状",
       "page": 5
     },
-    "differentialPoints": "夜間に悪化する胸痛と舌質紫暗、瘀斑、脈濇から心血瘀阻を特定し、随伴する固定痛を鑑別する。"
+    "differentialPoints": "夜間に悪化する胸痛と舌質紫暗、瘀斑、脈濇から心血瘀阻を特定し、随伴する固定痛を鑑別する。",
+    "knowledgeSource": "pdf"
   },
   {
     "id": "type_c_exam_063",
@@ -4029,7 +4287,8 @@ const QUESTION_DATABASE = [
       "pdf": "五臓の病理・代表症状",
       "page": 5
     },
-    "differentialPoints": "動悸と胸の刺痛と舌質紫暗、脈濇から心血瘀阻を特定し、随伴する夜間に激しく痛むを鑑別する。"
+    "differentialPoints": "動悸と胸の刺痛と舌質紫暗、脈濇から心血瘀阻を特定し、随伴する夜間に激しく痛むを鑑別する。",
+    "knowledgeSource": "pdf"
   },
   {
     "id": "type_c_exam_064",
@@ -4046,7 +4305,8 @@ const QUESTION_DATABASE = [
       "pdf": "五臓の病理・代表症状",
       "page": 5
     },
-    "differentialPoints": "刺痛と固定痛と舌質紫暗、瘀斑、脈濇から心血瘀阻を特定し、随伴する夜間痛を鑑別する。"
+    "differentialPoints": "刺痛と固定痛と舌質紫暗、瘀斑、脈濇から心血瘀阻を特定し、随伴する夜間痛を鑑別する。",
+    "knowledgeSource": "pdf"
   },
   {
     "id": "type_c_exam_065",
@@ -4063,7 +4323,8 @@ const QUESTION_DATABASE = [
       "pdf": "五臓の病理・代表症状",
       "page": 5
     },
-    "differentialPoints": "夜間に増強する前胸部痛と舌質紫暗、脈濇から心血瘀阻を特定し、随伴する刺痛を鑑別する。"
+    "differentialPoints": "夜間に増強する前胸部痛と舌質紫暗、脈濇から心血瘀阻を特定し、随伴する刺痛を鑑別する。",
+    "knowledgeSource": "pdf"
   },
   {
     "id": "type_c_exam_066",
@@ -4080,7 +4341,8 @@ const QUESTION_DATABASE = [
       "pdf": "五臓の病理・代表症状",
       "page": 5
     },
-    "differentialPoints": "食欲不振と軟便（大便溏薄）と舌質淡、脈弱から脾気虚を特定し、随伴する食後の腹脹を鑑別する。"
+    "differentialPoints": "食欲不振と軟便（大便溏薄）と舌質淡、脈弱から脾気虚を特定し、随伴する食後の腹脹を鑑別する。",
+    "knowledgeSource": "pdf"
   },
   {
     "id": "type_c_exam_067",
@@ -4097,7 +4359,8 @@ const QUESTION_DATABASE = [
       "pdf": "五臓の病理・代表症状",
       "page": 5
     },
-    "differentialPoints": "食後の腹脹と疲労感と舌質淡、脈弱から脾気虚を特定し、随伴する大便溏薄を鑑別する。"
+    "differentialPoints": "食後の腹脹と疲労感と舌質淡、脈弱から脾気虚を特定し、随伴する大便溏薄を鑑別する。",
+    "knowledgeSource": "pdf"
   },
   {
     "id": "type_c_exam_068",
@@ -4114,7 +4377,8 @@ const QUESTION_DATABASE = [
       "pdf": "五臓の病理・代表症状",
       "page": 5
     },
-    "differentialPoints": "食欲不振と食後の腹部膨満感と舌質淡、脈弱から脾気虚を特定し、随伴する自汗を鑑別する。"
+    "differentialPoints": "食欲不振と食後の腹部膨満感と舌質淡、脈弱から脾気虚を特定し、随伴する自汗を鑑別する。",
+    "knowledgeSource": "pdf"
   },
   {
     "id": "type_c_exam_069",
@@ -4131,7 +4395,8 @@ const QUESTION_DATABASE = [
       "pdf": "五臓の病理・代表症状",
       "page": 5
     },
-    "differentialPoints": "全身の疲労倦怠感と軟便と舌質淡、脈弱から脾気虚を特定し、随伴する食後の腹脹を鑑別する。"
+    "differentialPoints": "全身の疲労倦怠感と軟便と舌質淡、脈弱から脾気虚を特定し、随伴する食後の腹脹を鑑別する。",
+    "knowledgeSource": "pdf"
   },
   {
     "id": "type_c_exam_070",
@@ -4148,7 +4413,8 @@ const QUESTION_DATABASE = [
       "pdf": "五臓の病理・代表症状",
       "page": 5
     },
-    "differentialPoints": "大便溏薄と自汗と舌質淡、脈弱から脾気虚を特定し、随伴する息切れを鑑別する。"
+    "differentialPoints": "大便溏薄と自汗と舌質淡、脈弱から脾気虚を特定し、随伴する息切れを鑑別する。",
+    "knowledgeSource": "pdf"
   },
   {
     "id": "type_c_exam_071",
@@ -4165,7 +4431,8 @@ const QUESTION_DATABASE = [
       "pdf": "五臓の病理・代表症状",
       "page": 5
     },
-    "differentialPoints": "食後の腹脹と倦怠感と舌質淡、脈弱から脾気虚を特定し、随伴する食欲不振を鑑別する。"
+    "differentialPoints": "食後の腹脹と倦怠感と舌質淡、脈弱から脾気虚を特定し、随伴する食欲不振を鑑別する。",
+    "knowledgeSource": "pdf"
   },
   {
     "id": "type_c_exam_072",
@@ -4182,7 +4449,8 @@ const QUESTION_DATABASE = [
       "pdf": "五臓の病理・代表症状",
       "page": 5
     },
-    "differentialPoints": "水のような下痢（水様便）と腹部の冷えと舌質淡、白苔、脈弱から脾陽虚を特定し、随伴する四肢の冷えを鑑別する。"
+    "differentialPoints": "水のような下痢（水様便）と腹部の冷えと舌質淡、白苔、脈弱から脾陽虚を特定し、随伴する四肢の冷えを鑑別する。",
+    "knowledgeSource": "pdf"
   },
   {
     "id": "type_c_exam_073",
@@ -4199,7 +4467,8 @@ const QUESTION_DATABASE = [
       "pdf": "五臓の病理・代表症状",
       "page": 5
     },
-    "differentialPoints": "強い寒がり（畏寒）と水様便と舌質淡、白苔、脈弱から脾陽虚を特定し、随伴する腹部の冷えを鑑別する。"
+    "differentialPoints": "強い寒がり（畏寒）と水様便と舌質淡、白苔、脈弱から脾陽虚を特定し、随伴する腹部の冷えを鑑別する。",
+    "knowledgeSource": "pdf"
   },
   {
     "id": "type_c_exam_074",
@@ -4216,7 +4485,8 @@ const QUESTION_DATABASE = [
       "pdf": "五臓の病理・代表症状",
       "page": 5
     },
-    "differentialPoints": "手足の冷えと腹脹と舌質淡、白苔、脈弱から脾陽虚を特定し、随伴する水様便を鑑別する。"
+    "differentialPoints": "手足の冷えと腹脹と舌質淡、白苔、脈弱から脾陽虚を特定し、随伴する水様便を鑑別する。",
+    "knowledgeSource": "pdf"
   },
   {
     "id": "type_c_exam_075",
@@ -4233,7 +4503,8 @@ const QUESTION_DATABASE = [
       "pdf": "五臓の病理・代表症状",
       "page": 5
     },
-    "differentialPoints": "腹部の冷えと水様便と舌質淡、白苔、脈弱から脾陽虚を特定し、随伴する寒がり（畏寒）を鑑別する。"
+    "differentialPoints": "腹部の冷えと水様便と舌質淡、白苔、脈弱から脾陽虚を特定し、随伴する寒がり（畏寒）を鑑別する。",
+    "knowledgeSource": "pdf"
   },
   {
     "id": "type_c_exam_076",
@@ -4250,7 +4521,8 @@ const QUESTION_DATABASE = [
       "pdf": "五臓の病理・代表症状",
       "page": 5
     },
-    "differentialPoints": "四肢の冷えと水のような下痢と舌質淡、白苔、脈弱から脾陽虚を特定し、随伴する寒がりを鑑別する。"
+    "differentialPoints": "四肢の冷えと水のような下痢と舌質淡、白苔、脈弱から脾陽虚を特定し、随伴する寒がりを鑑別する。",
+    "knowledgeSource": "pdf"
   },
   {
     "id": "type_c_exam_077",
@@ -4267,7 +4539,8 @@ const QUESTION_DATABASE = [
       "pdf": "五臓の病理・代表症状",
       "page": 5
     },
-    "differentialPoints": "畏寒と腹部の冷えと舌質淡、白苔、脈弱から脾陽虚を特定し、随伴する水様便を鑑別する。"
+    "differentialPoints": "畏寒と腹部の冷えと舌質淡、白苔、脈弱から脾陽虚を特定し、随伴する水様便を鑑別する。",
+    "knowledgeSource": "pdf"
   },
   {
     "id": "type_c_exam_084",
@@ -4284,7 +4557,8 @@ const QUESTION_DATABASE = [
       "pdf": "五臓の病理・代表症状",
       "page": 5
     },
-    "differentialPoints": "力のない咳（無力な咳嗽）と薄い痰と舌質淡、脈弱から肺気虚を特定し、随伴する水様性の鼻水を鑑別する。"
+    "differentialPoints": "力のない咳（無力な咳嗽）と薄い痰と舌質淡、脈弱から肺気虚を特定し、随伴する水様性の鼻水を鑑別する。",
+    "knowledgeSource": "pdf"
   },
   {
     "id": "type_c_exam_085",
@@ -4301,7 +4575,8 @@ const QUESTION_DATABASE = [
       "pdf": "五臓の病理・代表症状",
       "page": 5
     },
-    "differentialPoints": "風邪をひきやすい（易感冒）と自汗と舌質淡、脈弱から肺気虚を特定し、随伴する無力な咳嗽を鑑別する。"
+    "differentialPoints": "風邪をひきやすい（易感冒）と自汗と舌質淡、脈弱から肺気虚を特定し、随伴する無力な咳嗽を鑑別する。",
+    "knowledgeSource": "pdf"
   },
   {
     "id": "type_c_exam_086",
@@ -4318,7 +4593,8 @@ const QUESTION_DATABASE = [
       "pdf": "五臓の病理・代表症状",
       "page": 5
     },
-    "differentialPoints": "話すのが面倒（懶言）と息切れと舌質淡、脈弱から肺気虚を特定し、随伴する易感冒を鑑別する。"
+    "differentialPoints": "話すのが面倒（懶言）と息切れと舌質淡、脈弱から肺気虚を特定し、随伴する易感冒を鑑別する。",
+    "knowledgeSource": "pdf"
   },
   {
     "id": "type_c_exam_087",
@@ -4335,7 +4611,8 @@ const QUESTION_DATABASE = [
       "pdf": "五臓の病理・代表症状",
       "page": 5
     },
-    "differentialPoints": "水様性の鼻水と息切れと舌質淡、脈弱から肺気虚を特定し、随伴する自汗を鑑別する。"
+    "differentialPoints": "水様性の鼻水と息切れと舌質淡、脈弱から肺気虚を特定し、随伴する自汗を鑑別する。",
+    "knowledgeSource": "pdf"
   },
   {
     "id": "type_c_exam_088",
@@ -4352,7 +4629,8 @@ const QUESTION_DATABASE = [
       "pdf": "五臓の病理・代表症状",
       "page": 5
     },
-    "differentialPoints": "無力な咳嗽と息切れと舌質淡、脈弱から肺気虚を特定し、随伴する懶言を鑑別する。"
+    "differentialPoints": "無力な咳嗽と息切れと舌質淡、脈弱から肺気虚を特定し、随伴する懶言を鑑別する。",
+    "knowledgeSource": "pdf"
   },
   {
     "id": "type_c_exam_089",
@@ -4369,7 +4647,8 @@ const QUESTION_DATABASE = [
       "pdf": "五臓の病理・代表症状",
       "page": 5
     },
-    "differentialPoints": "易感冒と水様性鼻汁と舌質淡、脈弱から肺気虚を特定し、随伴する自汗を鑑別する。"
+    "differentialPoints": "易感冒と水様性鼻汁と舌質淡、脈弱から肺気虚を特定し、随伴する自汗を鑑別する。",
+    "knowledgeSource": "pdf"
   },
   {
     "id": "type_c_exam_090",
@@ -4386,7 +4665,8 @@ const QUESTION_DATABASE = [
       "pdf": "五臓の病理・代表症状",
       "page": 5
     },
-    "differentialPoints": "乾いた咳嗽と手足のほてりと舌質紅、舌苔少、脈細数から肺陰虚を特定し、随伴する痰が黄色く粘稠を鑑別する。"
+    "differentialPoints": "乾いた咳嗽と手足のほてりと舌質紅、舌苔少、脈細数から肺陰虚を特定し、随伴する痰が黄色く粘稠を鑑別する。",
+    "knowledgeSource": "pdf"
   },
   {
     "id": "type_c_exam_091",
@@ -4403,7 +4683,8 @@ const QUESTION_DATABASE = [
       "pdf": "五臓の病理・代表症状",
       "page": 5
     },
-    "differentialPoints": "黄色く粘稠な痰と寝汗（盗汗）と舌質紅、舌苔少、脈細数から肺陰虚を特定し、随伴する五心煩熱を鑑別する。"
+    "differentialPoints": "黄色く粘稠な痰と寝汗（盗汗）と舌質紅、舌苔少、脈細数から肺陰虚を特定し、随伴する五心煩熱を鑑別する。",
+    "knowledgeSource": "pdf"
   },
   {
     "id": "type_c_exam_092",
@@ -4420,7 +4701,8 @@ const QUESTION_DATABASE = [
       "pdf": "五臓の病理・代表症状",
       "page": 5
     },
-    "differentialPoints": "乾いた咳嗽とのぼせと舌質紅、舌苔少、脈細数から肺陰虚を特定し、随伴する盗汗を鑑別する。"
+    "differentialPoints": "乾いた咳嗽とのぼせと舌質紅、舌苔少、脈細数から肺陰虚を特定し、随伴する盗汗を鑑別する。",
+    "knowledgeSource": "pdf"
   },
   {
     "id": "type_c_exam_093",
@@ -4437,7 +4719,8 @@ const QUESTION_DATABASE = [
       "pdf": "五臓の病理・代表症状",
       "page": 5
     },
-    "differentialPoints": "夕方のほてりと乾いた咳と舌質紅、舌苔少、脈細数から肺陰虚を特定し、随伴する痰が黄色く粘稠を鑑別する。"
+    "differentialPoints": "夕方のほてりと乾いた咳と舌質紅、舌苔少、脈細数から肺陰虚を特定し、随伴する痰が黄色く粘稠を鑑別する。",
+    "knowledgeSource": "pdf"
   },
   {
     "id": "type_c_exam_094",
@@ -4454,7 +4737,8 @@ const QUESTION_DATABASE = [
       "pdf": "五臓の病理・代表症状",
       "page": 5
     },
-    "differentialPoints": "五心煩熱と乾性咳嗽と舌質紅、舌苔少、脈細数から肺陰虚を特定し、随伴する黄色く粘稠な痰を鑑別する。"
+    "differentialPoints": "五心煩熱と乾性咳嗽と舌質紅、舌苔少、脈細数から肺陰虚を特定し、随伴する黄色く粘稠な痰を鑑別する。",
+    "knowledgeSource": "pdf"
   },
   {
     "id": "type_c_exam_095",
@@ -4471,7 +4755,8 @@ const QUESTION_DATABASE = [
       "pdf": "五臓の病理・代表症状",
       "page": 5
     },
-    "differentialPoints": "頬部紅潮と乾いた咳と舌質紅、舌苔少、脈細数から肺陰虚を特定し、随伴する盗汗を鑑別する。"
+    "differentialPoints": "頬部紅潮と乾いた咳と舌質紅、舌苔少、脈細数から肺陰虚を特定し、随伴する盗汗を鑑別する。",
+    "knowledgeSource": "pdf"
   },
   {
     "id": "type_c_exam_096",
@@ -4488,7 +4773,8 @@ const QUESTION_DATABASE = [
       "pdf": "五臓の病理・代表症状",
       "page": 5
     },
-    "differentialPoints": "悪寒が発熱より強い（悪寒＞発熱）と無汗と舌苔薄白、脈緊から風寒犯肺を特定し、随伴する後頭部痛を鑑別する。"
+    "differentialPoints": "悪寒が発熱より強い（悪寒＞発熱）と無汗と舌苔薄白、脈緊から風寒犯肺を特定し、随伴する後頭部痛を鑑別する。",
+    "knowledgeSource": "pdf"
   },
   {
     "id": "type_c_exam_097",
@@ -4505,7 +4791,8 @@ const QUESTION_DATABASE = [
       "pdf": "五臓の病理・代表症状",
       "page": 5
     },
-    "differentialPoints": "後頭部痛と水様性の鼻汁と舌苔薄白、脈浮から風寒犯肺を特定し、随伴する悪寒＞発熱を鑑別する。"
+    "differentialPoints": "後頭部痛と水様性の鼻汁と舌苔薄白、脈浮から風寒犯肺を特定し、随伴する悪寒＞発熱を鑑別する。",
+    "knowledgeSource": "pdf"
   },
   {
     "id": "type_c_exam_098",
@@ -4522,7 +4809,8 @@ const QUESTION_DATABASE = [
       "pdf": "五臓の病理・代表症状",
       "page": 5
     },
-    "differentialPoints": "水様性の鼻汁と激しい寒気と舌苔薄白、脈浮から風寒犯肺を特定し、随伴する無汗を鑑別する。"
+    "differentialPoints": "水様性の鼻汁と激しい寒気と舌苔薄白、脈浮から風寒犯肺を特定し、随伴する無汗を鑑別する。",
+    "knowledgeSource": "pdf"
   },
   {
     "id": "type_c_exam_099",
@@ -4539,7 +4827,8 @@ const QUESTION_DATABASE = [
       "pdf": "五臓の病理・代表症状",
       "page": 5
     },
-    "differentialPoints": "汗が出ない（無汗）と強い悪寒と舌苔薄白、脈緊から風寒犯肺を特定し、随伴する水様性の鼻汁を鑑別する。"
+    "differentialPoints": "汗が出ない（無汗）と強い悪寒と舌苔薄白、脈緊から風寒犯肺を特定し、随伴する水様性の鼻汁を鑑別する。",
+    "knowledgeSource": "pdf"
   },
   {
     "id": "type_c_exam_100",
@@ -4556,7 +4845,8 @@ const QUESTION_DATABASE = [
       "pdf": "五臓の病理・代表症状",
       "page": 5
     },
-    "differentialPoints": "後頭部痛と水様性鼻汁と舌苔薄白、脈浮から風寒犯肺を特定し、随伴する無汗を鑑別する。"
+    "differentialPoints": "後頭部痛と水様性鼻汁と舌苔薄白、脈浮から風寒犯肺を特定し、随伴する無汗を鑑別する。",
+    "knowledgeSource": "pdf"
   },
   {
     "id": "type_c_exam_101",
@@ -4573,7 +4863,8 @@ const QUESTION_DATABASE = [
       "pdf": "五臓の病理・代表症状",
       "page": 5
     },
-    "differentialPoints": "悪寒＞発熱と咽喉部の違和感と舌苔薄白、脈緊から風寒犯肺を特定し、随伴する水様性の鼻汁を鑑別する。"
+    "differentialPoints": "悪寒＞発熱と咽喉部の違和感と舌苔薄白、脈緊から風寒犯肺を特定し、随伴する水様性の鼻汁を鑑別する。",
+    "knowledgeSource": "pdf"
   },
   {
     "id": "type_c_exam_102",
@@ -4590,7 +4881,8 @@ const QUESTION_DATABASE = [
       "pdf": "五臓の病理・代表症状",
       "page": 5
     },
-    "differentialPoints": "強い発熱と咽頭痛と舌尖紅、舌苔黄、脈浮数から風熱犯肺を特定し、随伴する黄色く粘稠な鼻汁を鑑別する。"
+    "differentialPoints": "強い発熱と咽頭痛と舌尖紅、舌苔黄、脈浮数から風熱犯肺を特定し、随伴する黄色く粘稠な鼻汁を鑑別する。",
+    "knowledgeSource": "pdf"
   },
   {
     "id": "type_c_exam_103",
@@ -4607,7 +4899,8 @@ const QUESTION_DATABASE = [
       "pdf": "五臓の病理・代表症状",
       "page": 5
     },
-    "differentialPoints": "喉の激しい痛み（咽頭痛）と高熱と舌尖紅、舌苔黄、脈浮数から風熱犯肺を特定し、随伴する鼻閉を鑑別する。"
+    "differentialPoints": "喉の激しい痛み（咽頭痛）と高熱と舌尖紅、舌苔黄、脈浮数から風熱犯肺を特定し、随伴する鼻閉を鑑別する。",
+    "knowledgeSource": "pdf"
   },
   {
     "id": "type_c_exam_104",
@@ -4624,7 +4917,8 @@ const QUESTION_DATABASE = [
       "pdf": "五臓の病理・代表症状",
       "page": 5
     },
-    "differentialPoints": "黄色く粘り気のある鼻汁と強い発熱と舌尖紅、舌苔黄、脈浮数から風熱犯肺を特定し、随伴する咽頭痛を鑑別する。"
+    "differentialPoints": "黄色く粘り気のある鼻汁と強い発熱と舌尖紅、舌苔黄、脈浮数から風熱犯肺を特定し、随伴する咽頭痛を鑑別する。",
+    "knowledgeSource": "pdf"
   },
   {
     "id": "type_c_exam_105",
@@ -4641,7 +4935,8 @@ const QUESTION_DATABASE = [
       "pdf": "五臓の病理・代表症状",
       "page": 5
     },
-    "differentialPoints": "高熱と黄色く粘稠な鼻汁と舌尖紅、舌苔黄、脈浮数から風熱犯肺を特定し、随伴する咽頭痛を鑑別する。"
+    "differentialPoints": "高熱と黄色く粘稠な鼻汁と舌尖紅、舌苔黄、脈浮数から風熱犯肺を特定し、随伴する咽頭痛を鑑別する。",
+    "knowledgeSource": "pdf"
   },
   {
     "id": "type_c_exam_106",
@@ -4658,7 +4953,8 @@ const QUESTION_DATABASE = [
       "pdf": "五臓の病理・代表症状",
       "page": 5
     },
-    "differentialPoints": "咽頭痛と強い発熱と舌尖紅、舌苔黄、脈浮数から風熱犯肺を特定し、随伴する黄色く粘稠な鼻汁を鑑別する。"
+    "differentialPoints": "咽頭痛と強い発熱と舌尖紅、舌苔黄、脈浮数から風熱犯肺を特定し、随伴する黄色く粘稠な鼻汁を鑑別する。",
+    "knowledgeSource": "pdf"
   },
   {
     "id": "type_c_exam_107",
@@ -4675,7 +4971,8 @@ const QUESTION_DATABASE = [
       "pdf": "五臓の病理・代表症状",
       "page": 5
     },
-    "differentialPoints": "黄色い鼻汁と高熱と舌尖紅、舌苔黄、脈浮数から風熱犯肺を特定し、随伴する咽頭痛を鑑別する。"
+    "differentialPoints": "黄色い鼻汁と高熱と舌尖紅、舌苔黄、脈浮数から風熱犯肺を特定し、随伴する咽頭痛を鑑別する。",
+    "knowledgeSource": "pdf"
   },
   {
     "id": "type_c_exam_108",
@@ -4692,7 +4989,8 @@ const QUESTION_DATABASE = [
       "pdf": "五臓の病理・代表症状",
       "page": 5
     },
-    "differentialPoints": "激しい咳と多量の痰と舌苔白膩、脈滑から痰湿阻肺を特定し、随伴する喀痰すると咳嗽が軽減するを鑑別する。"
+    "differentialPoints": "激しい咳と多量の痰と舌苔白膩、脈滑から痰湿阻肺を特定し、随伴する喀痰すると咳嗽が軽減するを鑑別する。",
+    "knowledgeSource": "pdf"
   },
   {
     "id": "type_c_exam_109",
@@ -4709,7 +5007,8 @@ const QUESTION_DATABASE = [
       "pdf": "五臓の病理・代表症状",
       "page": 5
     },
-    "differentialPoints": "痰を吐き出すと楽になる咳と舌苔白膩、脈滑から痰湿阻肺を特定し、随伴する強い咳嗽を鑑別する。"
+    "differentialPoints": "痰を吐き出すと楽になる咳と舌苔白膩、脈滑から痰湿阻肺を特定し、随伴する強い咳嗽を鑑別する。",
+    "knowledgeSource": "pdf"
   },
   {
     "id": "type_c_exam_110",
@@ -4726,7 +5025,8 @@ const QUESTION_DATABASE = [
       "pdf": "五臓の病理・代表症状",
       "page": 5
     },
-    "differentialPoints": "胸の重苦しさと強い咳と舌苔白膩、脈滑から痰湿阻肺を特定し、随伴する喀痰すると咳嗽軽減を鑑別する。"
+    "differentialPoints": "胸の重苦しさと強い咳と舌苔白膩、脈滑から痰湿阻肺を特定し、随伴する喀痰すると咳嗽軽減を鑑別する。",
+    "knowledgeSource": "pdf"
   },
   {
     "id": "type_c_exam_111",
@@ -4743,7 +5043,8 @@ const QUESTION_DATABASE = [
       "pdf": "五臓の病理・代表症状",
       "page": 5
     },
-    "differentialPoints": "鼻づまりと多量の痰と舌苔白膩、脈滑から痰湿阻肺を特定し、随伴する喀痰すると症状軽減を鑑別する。"
+    "differentialPoints": "鼻づまりと多量の痰と舌苔白膩、脈滑から痰湿阻肺を特定し、随伴する喀痰すると症状軽減を鑑別する。",
+    "knowledgeSource": "pdf"
   },
   {
     "id": "type_c_exam_112",
@@ -4760,7 +5061,8 @@ const QUESTION_DATABASE = [
       "pdf": "五臓の病理・代表症状",
       "page": 5
     },
-    "differentialPoints": "喀痰で咳嗽が和らぐ咳と舌苔白膩、脈滑から痰湿阻肺を特定し、随伴する多量の痰を鑑別する。"
+    "differentialPoints": "喀痰で咳嗽が和らぐ咳と舌苔白膩、脈滑から痰湿阻肺を特定し、随伴する多量の痰を鑑別する。",
+    "knowledgeSource": "pdf"
   },
   {
     "id": "type_c_exam_113",
@@ -4777,7 +5079,8 @@ const QUESTION_DATABASE = [
       "pdf": "五臓の病理・代表症状",
       "page": 5
     },
-    "differentialPoints": "強い咳嗽と多量の痰と舌苔白膩、脈滑から痰湿阻肺を特定し、随伴する喀痰すると咳が軽減するを鑑別する。"
+    "differentialPoints": "強い咳嗽と多量の痰と舌苔白膩、脈滑から痰湿阻肺を特定し、随伴する喀痰すると咳が軽減するを鑑別する。",
+    "knowledgeSource": "pdf"
   },
   {
     "id": "type_c_exam_114",
@@ -4794,7 +5097,8 @@ const QUESTION_DATABASE = [
       "pdf": "五臓の病理・代表症状",
       "page": 5
     },
-    "differentialPoints": "足腰のだるさ（腰膝酸軟）と耳鳴りと舌質淡、脈弱から腎精不足を特定し、随伴する歯がぐらつくを鑑別する。"
+    "differentialPoints": "足腰のだるさ（腰膝酸軟）と耳鳴りと舌質淡、脈弱から腎精不足を特定し、随伴する歯がぐらつくを鑑別する。",
+    "knowledgeSource": "pdf"
   },
   {
     "id": "type_c_exam_115",
@@ -4811,7 +5115,8 @@ const QUESTION_DATABASE = [
       "pdf": "五臓の病理・代表症状",
       "page": 5
     },
-    "differentialPoints": "物忘れ（健忘）と腰膝酸軟と舌質淡、脈弱から腎精不足を特定し、随伴する頭髪の脱毛を鑑別する。"
+    "differentialPoints": "物忘れ（健忘）と腰膝酸軟と舌質淡、脈弱から腎精不足を特定し、随伴する頭髪の脱毛を鑑別する。",
+    "knowledgeSource": "pdf"
   },
   {
     "id": "type_c_exam_116",
@@ -4828,7 +5133,8 @@ const QUESTION_DATABASE = [
       "pdf": "五臓の病理・代表症状",
       "page": 5
     },
-    "differentialPoints": "耳鳴り、難聴と健忘と舌質淡、脈弱から腎精不足を特定し、随伴する歯がぐらつくを鑑別する。"
+    "differentialPoints": "耳鳴り、難聴と健忘と舌質淡、脈弱から腎精不足を特定し、随伴する歯がぐらつくを鑑別する。",
+    "knowledgeSource": "pdf"
   },
   {
     "id": "type_c_exam_117",
@@ -4845,7 +5151,8 @@ const QUESTION_DATABASE = [
       "pdf": "五臓の病理・代表症状",
       "page": 5
     },
-    "differentialPoints": "早期の老化（早老）と腰膝酸軟と舌質淡、脈弱から腎精不足を特定し、随伴する頭髪の脱毛を鑑別する。"
+    "differentialPoints": "早期の老化（早老）と腰膝酸軟と舌質淡、脈弱から腎精不足を特定し、随伴する頭髪の脱毛を鑑別する。",
+    "knowledgeSource": "pdf"
   },
   {
     "id": "type_c_exam_118",
@@ -4862,7 +5169,8 @@ const QUESTION_DATABASE = [
       "pdf": "五臓の病理・代表症状",
       "page": 5
     },
-    "differentialPoints": "歯のぐらつきと脱毛と舌質淡、脈弱から腎精不足を特定し、随伴する腰膝酸軟を鑑別する。"
+    "differentialPoints": "歯のぐらつきと脱毛と舌質淡、脈弱から腎精不足を特定し、随伴する腰膝酸軟を鑑別する。",
+    "knowledgeSource": "pdf"
   },
   {
     "id": "type_c_exam_119",
@@ -4879,7 +5187,8 @@ const QUESTION_DATABASE = [
       "pdf": "五臓の病理・代表症状",
       "page": 5
     },
-    "differentialPoints": "難聴と早老と舌質淡、脈弱から腎精不足を特定し、随伴する耳鳴りを鑑別する。"
+    "differentialPoints": "難聴と早老と舌質淡、脈弱から腎精不足を特定し、随伴する耳鳴りを鑑別する。",
+    "knowledgeSource": "pdf"
   },
   {
     "id": "type_c_exam_120",
@@ -4896,7 +5205,8 @@ const QUESTION_DATABASE = [
       "pdf": "五臓の病理・代表症状",
       "page": 5
     },
-    "differentialPoints": "足腰のだるさ（腰膝酸軟）と尿漏れと舌質淡、脈弱から腎気不固を特定し、随伴する頻尿を鑑別する。"
+    "differentialPoints": "足腰のだるさ（腰膝酸軟）と尿漏れと舌質淡、脈弱から腎気不固を特定し、随伴する頻尿を鑑別する。",
+    "knowledgeSource": "pdf"
   },
   {
     "id": "type_c_exam_121",
@@ -4913,7 +5223,8 @@ const QUESTION_DATABASE = [
       "pdf": "五臓の病理・代表症状",
       "page": 5
     },
-    "differentialPoints": "重い荷物を持った際の尿漏れと頻尿と舌質淡、脈弱から腎気不固を特定し、随伴する腰膝酸軟を鑑別する。"
+    "differentialPoints": "重い荷物を持った際の尿漏れと頻尿と舌質淡、脈弱から腎気不固を特定し、随伴する腰膝酸軟を鑑別する。",
+    "knowledgeSource": "pdf"
   },
   {
     "id": "type_c_exam_122",
@@ -4930,7 +5241,8 @@ const QUESTION_DATABASE = [
       "pdf": "五臓の病理・代表症状",
       "page": 5
     },
-    "differentialPoints": "無意識の尿漏れ（遺尿）と腰膝酸軟と舌質淡、脈弱から腎気不固を特定し、随伴する頻尿を鑑別する。"
+    "differentialPoints": "無意識の尿漏れ（遺尿）と腰膝酸軟と舌質淡、脈弱から腎気不固を特定し、随伴する頻尿を鑑別する。",
+    "knowledgeSource": "pdf"
   },
   {
     "id": "type_c_exam_123",
@@ -4947,7 +5259,8 @@ const QUESTION_DATABASE = [
       "pdf": "五臓の病理・代表症状",
       "page": 5
     },
-    "differentialPoints": "頻尿とくしゃみでの尿漏れと舌質淡、脈弱から腎気不固を特定し、随伴する足腰のだるさ（腰膝酸軟）を鑑別する。"
+    "differentialPoints": "頻尿とくしゃみでの尿漏れと舌質淡、脈弱から腎気不固を特定し、随伴する足腰のだるさ（腰膝酸軟）を鑑別する。",
+    "knowledgeSource": "pdf"
   },
   {
     "id": "type_c_exam_124",
@@ -4964,7 +5277,8 @@ const QUESTION_DATABASE = [
       "pdf": "五臓の病理・代表症状",
       "page": 5
     },
-    "differentialPoints": "腰膝酸軟と頻尿と舌質淡、脈弱から腎気不固を特定し、随伴する尿漏れを鑑別する。"
+    "differentialPoints": "腰膝酸軟と頻尿と舌質淡、脈弱から腎気不固を特定し、随伴する尿漏れを鑑別する。",
+    "knowledgeSource": "pdf"
   },
   {
     "id": "type_c_exam_125",
@@ -4981,7 +5295,8 @@ const QUESTION_DATABASE = [
       "pdf": "五臓の病理・代表症状",
       "page": 5
     },
-    "differentialPoints": "遺尿と足腰のだるさと舌質淡、脈弱から腎気不固を特定し、随伴する頻尿を鑑別する。"
+    "differentialPoints": "遺尿と足腰のだるさと舌質淡、脈弱から腎気不固を特定し、随伴する頻尿を鑑別する。",
+    "knowledgeSource": "pdf"
   },
   {
     "id": "type_c_exam_126",
@@ -4998,7 +5313,8 @@ const QUESTION_DATABASE = [
       "pdf": "五臓の病理・代表症状",
       "page": 5
     },
-    "differentialPoints": "息を吸うのが困難（呼多吸少）と腰膝酸軟と舌質淡、脈弱から腎不納気を特定し、随伴する呼吸困難を鑑別する。"
+    "differentialPoints": "息を吸うのが困難（呼多吸少）と腰膝酸軟と舌質淡、脈弱から腎不納気を特定し、随伴する呼吸困難を鑑別する。",
+    "knowledgeSource": "pdf"
   },
   {
     "id": "type_c_exam_127",
@@ -5015,7 +5331,8 @@ const QUESTION_DATABASE = [
       "pdf": "五臓の病理・代表症状",
       "page": 5
     },
-    "differentialPoints": "喘息様の呼吸困難と耳鳴りと舌質淡、脈弱から腎不納気を特定し、随伴する呼多吸少を鑑別する。"
+    "differentialPoints": "喘息様の呼吸困難と耳鳴りと舌質淡、脈弱から腎不納気を特定し、随伴する呼多吸少を鑑別する。",
+    "knowledgeSource": "pdf"
   },
   {
     "id": "type_c_exam_128",
@@ -5032,7 +5349,8 @@ const QUESTION_DATABASE = [
       "pdf": "五臓の病理・代表症状",
       "page": 5
     },
-    "differentialPoints": "深く息が吸い込めない息切れと腰膝酸軟と舌質淡、脈弱から腎不納気を特定し、随伴する呼多吸少を鑑別する。"
+    "differentialPoints": "深く息が吸い込めない息切れと腰膝酸軟と舌質淡、脈弱から腎不納気を特定し、随伴する呼多吸少を鑑別する。",
+    "knowledgeSource": "pdf"
   },
   {
     "id": "type_c_exam_129",
@@ -5049,7 +5367,8 @@ const QUESTION_DATABASE = [
       "pdf": "五臓の病理・代表症状",
       "page": 5
     },
-    "differentialPoints": "呼気が多く吸気が少ない（呼多吸少）と舌質淡、脈弱から腎不納気を特定し、随伴する足腰のだるさ（腰膝酸軟）を鑑別する。"
+    "differentialPoints": "呼気が多く吸気が少ない（呼多吸少）と舌質淡、脈弱から腎不納気を特定し、随伴する足腰のだるさ（腰膝酸軟）を鑑別する。",
+    "knowledgeSource": "pdf"
   },
   {
     "id": "type_c_exam_130",
@@ -5066,7 +5385,8 @@ const QUESTION_DATABASE = [
       "pdf": "五臓の病理・代表症状",
       "page": 5
     },
-    "differentialPoints": "呼吸困難と腰膝酸軟と舌質淡、脈弱から腎不納気を特定し、随伴する呼多吸少を鑑別する。"
+    "differentialPoints": "呼吸困難と腰膝酸軟と舌質淡、脈弱から腎不納気を特定し、随伴する呼多吸少を鑑別する。",
+    "knowledgeSource": "pdf"
   },
   {
     "id": "type_c_exam_131",
@@ -5083,7 +5403,8 @@ const QUESTION_DATABASE = [
       "pdf": "五臓の病理・代表症状",
       "page": 5
     },
-    "differentialPoints": "呼多吸少と耳鳴りと舌質淡、脈弱から腎不納気を特定し、随伴する腰膝酸軟を鑑別する。"
+    "differentialPoints": "呼多吸少と耳鳴りと舌質淡、脈弱から腎不納気を特定し、随伴する腰膝酸軟を鑑別する。",
+    "knowledgeSource": "pdf"
   },
   {
     "id": "type_c_exam_132",
@@ -5100,7 +5421,8 @@ const QUESTION_DATABASE = [
       "pdf": "五臓の病理・代表症状",
       "page": 5
     },
-    "differentialPoints": "足腰のだるさ（腰膝酸軟）と四肢の冷えと舌質淡、胖大舌、脈弱から命門火衰を特定し、随伴する夜間尿を鑑別する。"
+    "differentialPoints": "足腰のだるさ（腰膝酸軟）と四肢の冷えと舌質淡、胖大舌、脈弱から命門火衰を特定し、随伴する夜間尿を鑑別する。",
+    "knowledgeSource": "pdf"
   },
   {
     "id": "type_c_exam_133",
@@ -5117,7 +5439,8 @@ const QUESTION_DATABASE = [
       "pdf": "五臓の病理・代表症状",
       "page": 5
     },
-    "differentialPoints": "夜間頻尿（夜間尿）と手足の冷えと舌質淡、胖大舌、脈弱から命門火衰を特定し、随伴する畏寒（寒がり）を鑑別する。"
+    "differentialPoints": "夜間頻尿（夜間尿）と手足の冷えと舌質淡、胖大舌、脈弱から命門火衰を特定し、随伴する畏寒（寒がり）を鑑別する。",
+    "knowledgeSource": "pdf"
   },
   {
     "id": "type_c_exam_134",
@@ -5134,7 +5457,8 @@ const QUESTION_DATABASE = [
       "pdf": "五臓の病理・代表症状",
       "page": 5
     },
-    "differentialPoints": "明け方の下痢（泄瀉）と腰の冷えと舌質淡、胖大舌、脈弱から命門火衰を特定し、随伴する足腰のだるさ（腰膝酸軟）を鑑別する。"
+    "differentialPoints": "明け方の下痢（泄瀉）と腰の冷えと舌質淡、胖大舌、脈弱から命門火衰を特定し、随伴する足腰のだるさ（腰膝酸軟）を鑑別する。",
+    "knowledgeSource": "pdf"
   },
   {
     "id": "type_c_exam_135",
@@ -5151,7 +5475,8 @@ const QUESTION_DATABASE = [
       "pdf": "五臓の病理・代表症状",
       "page": 5
     },
-    "differentialPoints": "腰や手足の強い冷えと畏寒と舌質淡、胖大舌、脈弱から命門火衰を特定し、随伴する夜間頻尿を鑑別する。"
+    "differentialPoints": "腰や手足の強い冷えと畏寒と舌質淡、胖大舌、脈弱から命門火衰を特定し、随伴する夜間頻尿を鑑別する。",
+    "knowledgeSource": "pdf"
   },
   {
     "id": "type_c_exam_136",
@@ -5168,7 +5493,8 @@ const QUESTION_DATABASE = [
       "pdf": "五臓の病理・代表症状",
       "page": 5
     },
-    "differentialPoints": "腰膝酸軟と強い寒がり（畏寒）と舌質淡、胖大舌、脈弱から命門火衰を特定し、随伴する四肢の冷えを鑑別する。"
+    "differentialPoints": "腰膝酸軟と強い寒がり（畏寒）と舌質淡、胖大舌、脈弱から命門火衰を特定し、随伴する四肢の冷えを鑑別する。",
+    "knowledgeSource": "pdf"
   },
   {
     "id": "type_c_exam_137",
@@ -5185,7 +5511,8 @@ const QUESTION_DATABASE = [
       "pdf": "五臓の病理・代表症状",
       "page": 5
     },
-    "differentialPoints": "手足の冷えと明け方の下痢（泄瀉）と舌質淡、胖大舌、脈弱から命門火衰を特定し、随伴する腰膝酸軟を鑑別する。"
+    "differentialPoints": "手足の冷えと明け方の下痢（泄瀉）と舌質淡、胖大舌、脈弱から命門火衰を特定し、随伴する腰膝酸軟を鑑別する。",
+    "knowledgeSource": "pdf"
   },
   {
     "id": "type_c_exam_138",
@@ -5202,7 +5529,8 @@ const QUESTION_DATABASE = [
       "pdf": "五臓の病理・代表症状",
       "page": 5
     },
-    "differentialPoints": "足腰のだるさ（腰膝酸軟）と手足心熱と舌質紅、舌苔少、脈細数から腎陰虚を特定し、随伴する盗汗を鑑別する。"
+    "differentialPoints": "足腰のだるさ（腰膝酸軟）と手足心熱と舌質紅、舌苔少、脈細数から腎陰虚を特定し、随伴する盗汗を鑑別する。",
+    "knowledgeSource": "pdf"
   },
   {
     "id": "type_c_exam_139",
@@ -5219,7 +5547,8 @@ const QUESTION_DATABASE = [
       "pdf": "五臓の病理・代表症状",
       "page": 5
     },
-    "differentialPoints": "耳鳴り、難聴と夜間の寝汗（盗汗）と舌質紅、舌苔少、脈細数から腎陰虚を特定し、随伴する手足心熱を鑑別する。"
+    "differentialPoints": "耳鳴り、難聴と夜間の寝汗（盗汗）と舌質紅、舌苔少、脈細数から腎陰虚を特定し、随伴する手足心熱を鑑別する。",
+    "knowledgeSource": "pdf"
   },
   {
     "id": "type_c_exam_140",
@@ -5236,7 +5565,8 @@ const QUESTION_DATABASE = [
       "pdf": "五臓の病理・代表症状",
       "page": 5
     },
-    "differentialPoints": "手足のひらの熱感（手足心熱）と耳鳴りと舌質紅、舌苔少、脈細数から腎陰虚を特定し、随伴する腰膝酸軟を鑑別する。"
+    "differentialPoints": "手足のひらの熱感（手足心熱）と耳鳴りと舌質紅、舌苔少、脈細数から腎陰虚を特定し、随伴する腰膝酸軟を鑑別する。",
+    "knowledgeSource": "pdf"
   },
   {
     "id": "type_c_exam_141",
@@ -5253,7 +5583,8 @@ const QUESTION_DATABASE = [
       "pdf": "五臓の病理・代表症状",
       "page": 5
     },
-    "differentialPoints": "のぼせと足腰のだるさ（腰膝酸軟）と舌質紅、舌苔少、脈細数から腎陰虚を特定し、随伴する五心煩熱を鑑別する。"
+    "differentialPoints": "のぼせと足腰のだるさ（腰膝酸軟）と舌質紅、舌苔少、脈細数から腎陰虚を特定し、随伴する五心煩熱を鑑別する。",
+    "knowledgeSource": "pdf"
   },
   {
     "id": "type_c_exam_142",
@@ -5270,7 +5601,8 @@ const QUESTION_DATABASE = [
       "pdf": "五臓の病理・代表症状",
       "page": 5
     },
-    "differentialPoints": "盗汗と腰膝酸軟と舌質紅、舌苔少、脈細数から腎陰虚を特定し、随伴する耳鳴りを鑑別する。"
+    "differentialPoints": "盗汗と腰膝酸軟と舌質紅、舌苔少、脈細数から腎陰虚を特定し、随伴する耳鳴りを鑑別する。",
+    "knowledgeSource": "pdf"
   },
   {
     "id": "type_c_exam_143",
@@ -5287,7 +5619,8 @@ const QUESTION_DATABASE = [
       "pdf": "五臓の病理・代表症状",
       "page": 5
     },
-    "differentialPoints": "手足心熱とのぼせと舌質紅、舌苔少、脈細数から腎陰虚を特定し、随伴する腰膝酸軟を鑑別する。"
+    "differentialPoints": "手足心熱とのぼせと舌質紅、舌苔少、脈細数から腎陰虚を特定し、随伴する腰膝酸軟を鑑別する。",
+    "knowledgeSource": "pdf"
   },
   {
     "id": "type_c_exam_144",
@@ -5304,7 +5637,8 @@ const QUESTION_DATABASE = [
       "pdf": "五臓の病理・代表症状",
       "page": 5
     },
-    "differentialPoints": "月経痛と刺痛と舌質暗紫、瘀斑、脈濇から血瘀を特定し、随伴する皮膚がざらつく（肌膚甲錯）を鑑別する。"
+    "differentialPoints": "月経痛と刺痛と舌質暗紫、瘀斑、脈濇から血瘀を特定し、随伴する皮膚がざらつく（肌膚甲錯）を鑑別する。",
+    "knowledgeSource": "pdf"
   },
   {
     "id": "type_c_exam_145",
@@ -5321,7 +5655,8 @@ const QUESTION_DATABASE = [
       "pdf": "五臓の病理・代表症状",
       "page": 5
     },
-    "differentialPoints": "固定性の刺痛と肌膚甲錯と舌質紫暗、脈濇から血瘀を特定し、随伴する夜間に痛みが悪化するを鑑別する。"
+    "differentialPoints": "固定性の刺痛と肌膚甲錯と舌質紫暗、脈濇から血瘀を特定し、随伴する夜間に痛みが悪化するを鑑別する。",
+    "knowledgeSource": "pdf"
   },
   {
     "id": "type_c_exam_146",
@@ -5338,7 +5673,8 @@ const QUESTION_DATABASE = [
       "pdf": "五臓の病理・代表症状",
       "page": 5
     },
-    "differentialPoints": "皮膚のざらつき（肌膚甲錯）と固定痛と暗紅舌、細絡、脈濇から血瘀を特定し、随伴する月経痛（血塊が多い）を鑑別する。"
+    "differentialPoints": "皮膚のざらつき（肌膚甲錯）と固定痛と暗紅舌、細絡、脈濇から血瘀を特定し、随伴する月経痛（血塊が多い）を鑑別する。",
+    "knowledgeSource": "pdf"
   },
   {
     "id": "type_c_exam_147",
@@ -5355,7 +5691,8 @@ const QUESTION_DATABASE = [
       "pdf": "五臓の病理・代表症状",
       "page": 5
     },
-    "differentialPoints": "夜間に増強する激しい刺痛と舌質紫暗、瘀斑、脈濇から血瘀を特定し、随伴する痛む場所が固定しているを鑑別する。"
+    "differentialPoints": "夜間に増強する激しい刺痛と舌質紫暗、瘀斑、脈濇から血瘀を特定し、随伴する痛む場所が固定しているを鑑別する。",
+    "knowledgeSource": "pdf"
   },
   {
     "id": "type_c_exam_148",
@@ -5372,7 +5709,8 @@ const QUESTION_DATABASE = [
       "pdf": "五臓の病理・代表症状",
       "page": 5
     },
-    "differentialPoints": "月経痛（血塊が多い）と固定痛と舌質紫暗、瘀斑、脈濇から血瘀を特定し、随伴する皮膚がざらつく（肌膚甲錯）を鑑別する。"
+    "differentialPoints": "月経痛（血塊が多い）と固定痛と舌質紫暗、瘀斑、脈濇から血瘀を特定し、随伴する皮膚がざらつく（肌膚甲錯）を鑑別する。",
+    "knowledgeSource": "pdf"
   },
   {
     "id": "type_c_exam_149",
@@ -5389,7 +5727,8 @@ const QUESTION_DATABASE = [
       "pdf": "五臓の病理・代表症状",
       "page": 5
     },
-    "differentialPoints": "夜間痛と固定性の刺痛と舌質紫暗、脈濇から血瘀を特定し、随伴する皮膚のざらつき（肌膚甲錯）を鑑別する。"
+    "differentialPoints": "夜間痛と固定性の刺痛と舌質紫暗、脈濇から血瘀を特定し、随伴する皮膚のざらつき（肌膚甲錯）を鑑別する。",
+    "knowledgeSource": "pdf"
   },
   {
     "id": "ls_001",
@@ -5406,7 +5745,8 @@ const QUESTION_DATABASE = [
       "pdf": "五臓の病理・代表症状（ロジックS）",
       "page": 5
     },
-    "differentialPoints": "陽虚所見（極度の冷え・手足の冷え）＋気虚進展（息切れ）＋心症状（動悸・胸痛）。"
+    "differentialPoints": "陽虚所見（極度の冷え・手足の冷え）＋気虚進展（息切れ）＋心症状（動悸・胸痛）。",
+    "knowledgeSource": "pdf"
   },
   {
     "id": "ls_002",
@@ -5423,7 +5763,8 @@ const QUESTION_DATABASE = [
       "pdf": "五臓の病理・代表症状（ロジックS）",
       "page": 5
     },
-    "differentialPoints": "気虚所見（息切れ・自汗・倦怠感）＋心症状（動悸・胸悶）、冷えなし。"
+    "differentialPoints": "気虚所見（息切れ・自汗・倦怠感）＋心症状（動悸・胸悶）、冷えなし。",
+    "knowledgeSource": "pdf"
   },
   {
     "id": "ls_003",
@@ -5440,7 +5781,8 @@ const QUESTION_DATABASE = [
       "pdf": "五臓の病理・代表症状（ロジックS）",
       "page": 5
     },
-    "differentialPoints": "血虚所見（顔色・唇の淡白）＋心症状（動悸・不眠・多夢・健忘）。"
+    "differentialPoints": "血虚所見（顔色・唇の淡白）＋心症状（動悸・不眠・多夢・健忘）。",
+    "knowledgeSource": "pdf"
   },
   {
     "id": "ls_004",
@@ -5457,7 +5799,8 @@ const QUESTION_DATABASE = [
       "pdf": "五臓の病理・代表症状（ロジックS）",
       "page": 5
     },
-    "differentialPoints": "陰虚所見（手足ほてり・寝汗・夕方のほてり）＋心症状（動悸・不眠・多夢）。"
+    "differentialPoints": "陰虚所見（手足ほてり・寝汗・夕方のほてり）＋心症状（動悸・不眠・多夢）。",
+    "knowledgeSource": "pdf"
   },
   {
     "id": "ls_005",
@@ -5474,7 +5817,8 @@ const QUESTION_DATABASE = [
       "pdf": "五臓の病理・代表症状（ロジックS）",
       "page": 5
     },
-    "differentialPoints": "実熱所見（口渇・顔面紅潮・小便短赤）＋心症状（動悸・心煩・不眠・口舌生瘡）。"
+    "differentialPoints": "実熱所見（口渇・顔面紅潮・小便短赤）＋心症状（動悸・心煩・不眠・口舌生瘡）。",
+    "knowledgeSource": "pdf"
   },
   {
     "id": "ls_006",
@@ -5491,7 +5835,8 @@ const QUESTION_DATABASE = [
       "pdf": "五臓の病理・代表症状（ロジックS）",
       "page": 5
     },
-    "differentialPoints": "気虚所見（息切れ・自汗・懶言）＋肺症状（無力な咳・水様性鼻水・易感冒）。"
+    "differentialPoints": "気虚所見（息切れ・自汗・懶言）＋肺症状（無力な咳・水様性鼻水・易感冒）。",
+    "knowledgeSource": "pdf"
   },
   {
     "id": "ls_007",
@@ -5508,7 +5853,8 @@ const QUESTION_DATABASE = [
       "pdf": "五臓の病理・代表症状（ロジックS）",
       "page": 5
     },
-    "differentialPoints": "陰虚所見（手足ほてり・寝汗・のぼせ）＋肺症状（乾いた咳・黄粘稠痰）。"
+    "differentialPoints": "陰虚所見（手足ほてり・寝汗・のぼせ）＋肺症状（乾いた咳・黄粘稠痰）。",
+    "knowledgeSource": "pdf"
   },
   {
     "id": "ls_008",
@@ -5525,7 +5871,8 @@ const QUESTION_DATABASE = [
       "pdf": "五臓の病理・代表症状（ロジックS）",
       "page": 5
     },
-    "differentialPoints": "表熱所見（強い発熱・舌尖紅・脈浮数）＋肺症状（咳・咽頭痛・黄粘鼻汁）。"
+    "differentialPoints": "表熱所見（強い発熱・舌尖紅・脈浮数）＋肺症状（咳・咽頭痛・黄粘鼻汁）。",
+    "knowledgeSource": "pdf"
   },
   {
     "id": "ls_009",
@@ -5542,7 +5889,8 @@ const QUESTION_DATABASE = [
       "pdf": "五臓の病理・代表症状（ロジックS）",
       "page": 5
     },
-    "differentialPoints": "表寒所見（悪寒＞発熱・無汗・脈緊）＋肺症状（咳・鼻閉・水様性鼻汁）。"
+    "differentialPoints": "表寒所見（悪寒＞発熱・無汗・脈緊）＋肺症状（咳・鼻閉・水様性鼻汁）。",
+    "knowledgeSource": "pdf"
   },
   {
     "id": "ls_010",
@@ -5559,7 +5907,8 @@ const QUESTION_DATABASE = [
       "pdf": "五臓の病理・代表症状（ロジックS）",
       "page": 5
     },
-    "differentialPoints": "気虚所見（息切れ・自汗・倦怠感）＋脾症状（食欲不振・食後腹脹・下痢）、冷えなし。"
+    "differentialPoints": "気虚所見（息切れ・自汗・倦怠感）＋脾症状（食欲不振・食後腹脹・下痢）、冷えなし。",
+    "knowledgeSource": "pdf"
   },
   {
     "id": "ls_011",
@@ -5576,7 +5925,8 @@ const QUESTION_DATABASE = [
       "pdf": "五臓の病理・代表症状（ロジックS）",
       "page": 5
     },
-    "differentialPoints": "陽虚所見（腹部/四肢の冷え・寒がり）＋脾症状（食欲不振・腹脹・水様便）。"
+    "differentialPoints": "陽虚所見（腹部/四肢の冷え・寒がり）＋脾症状（食欲不振・腹脹・水様便）。",
+    "knowledgeSource": "pdf"
   },
   {
     "id": "ls_013",
@@ -5593,7 +5943,8 @@ const QUESTION_DATABASE = [
       "pdf": "五臓の病理・代表症状（ロジックS）",
       "page": 5
     },
-    "differentialPoints": "気滞所見（抑うつ・つかえ感）＋肝症状（イライラ・乳房脹痛・月経異常・脈弦）。"
+    "differentialPoints": "気滞所見（抑うつ・つかえ感）＋肝症状（イライラ・乳房脹痛・月経異常・脈弦）。",
+    "knowledgeSource": "pdf"
   },
   {
     "id": "ls_014",
@@ -5610,7 +5961,8 @@ const QUESTION_DATABASE = [
       "pdf": "五臓の病理・代表症状（ロジックS）",
       "page": 5
     },
-    "differentialPoints": "実熱所見（顔面紅潮・口苦・舌辺紅・脈弦数）＋肝症状（頭痛・目赤・易怒）。"
+    "differentialPoints": "実熱所見（顔面紅潮・口苦・舌辺紅・脈弦数）＋肝症状（頭痛・目赤・易怒）。",
+    "knowledgeSource": "pdf"
   },
   {
     "id": "ls_015",
@@ -5627,7 +5979,8 @@ const QUESTION_DATABASE = [
       "pdf": "五臓の病理・代表症状（ロジックS）",
       "page": 5
     },
-    "differentialPoints": "血虚所見（顔面蒼白・経少・淡白舌）＋肝症状（目のかすみ・筋痙攣・爪変形・脈弦細）。"
+    "differentialPoints": "血虚所見（顔面蒼白・経少・淡白舌）＋肝症状（目のかすみ・筋痙攣・爪変形・脈弦細）。",
+    "knowledgeSource": "pdf"
   },
   {
     "id": "ls_016",
@@ -5644,7 +5997,8 @@ const QUESTION_DATABASE = [
       "pdf": "五臓の病理・代表症状（ロジックS）",
       "page": 5
     },
-    "differentialPoints": "陰虚所見（手足ほてり・寝汗・舌苔少）＋肝症状（目の違和感・筋肉のひきつれ）。"
+    "differentialPoints": "陰虚所見（手足ほてり・寝汗・舌苔少）＋肝症状（目の違和感・筋肉のひきつれ）。",
+    "knowledgeSource": "pdf"
   },
   {
     "id": "ls_017",
@@ -5661,7 +6015,8 @@ const QUESTION_DATABASE = [
       "pdf": "五臓の病理・代表症状（ロジックS）",
       "page": 5
     },
-    "differentialPoints": "上部熱所見（頭痛・目充血・易怒）＋下部腎陰虚所見（足腰のだるさ・耳鳴り・手足ほてり）。"
+    "differentialPoints": "上部熱所見（頭痛・目充血・易怒）＋下部腎陰虚所見（足腰のだるさ・耳鳴り・手足ほてり）。",
+    "knowledgeSource": "pdf"
   },
   {
     "id": "ls_018",
@@ -5678,7 +6033,8 @@ const QUESTION_DATABASE = [
       "pdf": "五臓の病理・代表症状（ロジックS）",
       "page": 5
     },
-    "differentialPoints": "陽虚所見（手足腰の冷え・寒がり・胖大舌）＋腎症状（足腰だるさ・夜間頻尿・下痢）。"
+    "differentialPoints": "陽虚所見（手足腰の冷え・寒がり・胖大舌）＋腎症状（足腰だるさ・夜間頻尿・下痢）。",
+    "knowledgeSource": "pdf"
   },
   {
     "id": "ls_019",
@@ -5695,7 +6051,8 @@ const QUESTION_DATABASE = [
       "pdf": "五臓の病理・代表症状（ロジックS）",
       "page": 5
     },
-    "differentialPoints": "陰虚所見（手足ほてり・のぼせ・寝汗・舌苔少）＋腎症状（足腰だるさ・耳鳴・難聴）。"
+    "differentialPoints": "陰虚所見（手足ほてり・のぼせ・寝汗・舌苔少）＋腎症状（足腰だるさ・耳鳴・難聴）。",
+    "knowledgeSource": "pdf"
   },
   {
     "id": "ls_020",
@@ -5712,7 +6069,8 @@ const QUESTION_DATABASE = [
       "pdf": "五臓の病理・代表症状（ロジックS）",
       "page": 5
     },
-    "differentialPoints": "気虚所見（疲労感・脈弱）＋腎固摂失調（足腰だるさ・尿漏れ・頻尿）、冷えなし。"
+    "differentialPoints": "気虚所見（疲労感・脈弱）＋腎固摂失調（足腰だるさ・尿漏れ・頻尿）、冷えなし。",
+    "knowledgeSource": "pdf"
   },
   {
     "id": "ls_021",
@@ -5729,7 +6087,8 @@ const QUESTION_DATABASE = [
       "pdf": "五臓の病理・代表症状（ロジックS）",
       "page": 5
     },
-    "differentialPoints": "気虚所見（疲労感・息切れ）＋腎納気失調（足腰だるさ・耳鳴り・吸い込みにくい）。"
+    "differentialPoints": "気虚所見（疲労感・息切れ）＋腎納気失調（足腰だるさ・耳鳴り・吸い込みにくい）。",
+    "knowledgeSource": "pdf"
   },
   {
     "id": "ls_022",
@@ -5746,7 +6105,8 @@ const QUESTION_DATABASE = [
       "pdf": "五臓の病理・代表症状（ロジックS）",
       "page": 5
     },
-    "differentialPoints": "腎精不足所見（歯ぐらつき・脱毛・早老・足腰だるさ・健忘）＋寒熱なし。"
+    "differentialPoints": "腎精不足所見（歯ぐらつき・脱毛・早老・足腰だるさ・健忘）＋寒熱なし。",
+    "knowledgeSource": "pdf"
   },
   {
     "id": "ls_023",
@@ -5763,7 +6123,8 @@ const QUESTION_DATABASE = [
       "pdf": "五臓の病理・代表症状（ロジックS）",
       "page": 5
     },
-    "differentialPoints": "血瘀所見（刺痛・固定痛・夜間痛・皮膚ざらつき・暗紫舌・脈濇）。"
+    "differentialPoints": "血瘀所見（刺痛・固定痛・夜間痛・皮膚ざらつき・暗紫舌・脈濇）。",
+    "knowledgeSource": "pdf"
   },
   {
     "id": "ls_024",
@@ -5780,7 +6141,8 @@ const QUESTION_DATABASE = [
       "pdf": "五臓の病理・代表症状（ロジックS）",
       "page": 5
     },
-    "differentialPoints": "痰湿所見（重だるさ・むくみ・下痢・降雨多湿で悪化・舌苔膩・脈滑）。"
+    "differentialPoints": "痰湿所見（重だるさ・むくみ・下痢・降雨多湿で悪化・舌苔膩・脈滑）。",
+    "knowledgeSource": "pdf"
   },
   {
     "id": "ls_sp_01",
@@ -5797,7 +6159,8 @@ const QUESTION_DATABASE = [
       "pdf": "五臓の病理・代表症状（ロジックS）",
       "page": 5
     },
-    "differentialPoints": "気虚所見（息切れ・自汗・倦怠感）＋脾症状（食欲不振・食後腹脹・下痢）、冷えなし。"
+    "differentialPoints": "気虚所見（息切れ・自汗・倦怠感）＋脾症状（食欲不振・食後腹脹・下痢）、冷えなし。",
+    "knowledgeSource": "pdf"
   },
   {
     "id": "ls_sp_02",
@@ -5814,7 +6177,8 @@ const QUESTION_DATABASE = [
       "pdf": "五臓の病理・代表症状（ロジックS）",
       "page": 5
     },
-    "differentialPoints": "気虚所見（息切れ・自汗・倦怠感）＋脾症状（食欲不振・食後腹脹・下痢）、冷えなし。"
+    "differentialPoints": "気虚所見（息切れ・自汗・倦怠感）＋脾症状（食欲不振・食後腹脹・下痢）、冷えなし。",
+    "knowledgeSource": "pdf"
   },
   {
     "id": "ls_sp_03",
@@ -5831,7 +6195,8 @@ const QUESTION_DATABASE = [
       "pdf": "五臓の病理・代表症状（ロジックS）",
       "page": 5
     },
-    "differentialPoints": "気虚所見（息切れ・自汗・倦怠感）＋脾症状（食欲不振・食後腹脹・下痢）、冷えなし。"
+    "differentialPoints": "気虚所見（息切れ・自汗・倦怠感）＋脾症状（食欲不振・食後腹脹・下痢）、冷えなし。",
+    "knowledgeSource": "pdf"
   },
   {
     "id": "ls_sp_04",
@@ -5848,7 +6213,8 @@ const QUESTION_DATABASE = [
       "pdf": "五臓の病理・代表症状（ロジックS）",
       "page": 5
     },
-    "differentialPoints": "気虚所見（息切れ・自汗・倦怠感）＋脾症状（食欲不振・食後腹脹・下痢）、冷えなし。"
+    "differentialPoints": "気虚所見（息切れ・自汗・倦怠感）＋脾症状（食欲不振・食後腹脹・下痢）、冷えなし。",
+    "knowledgeSource": "pdf"
   },
   {
     "id": "ls_sp_05",
@@ -5865,7 +6231,8 @@ const QUESTION_DATABASE = [
       "pdf": "五臓の病理・代表症状（ロジックS）",
       "page": 5
     },
-    "differentialPoints": "気虚所見（息切れ・自汗・倦怠感）＋脾症状（食欲不振・食後腹脹・下痢）、冷えなし。"
+    "differentialPoints": "気虚所見（息切れ・自汗・倦怠感）＋脾症状（食欲不振・食後腹脹・下痢）、冷えなし。",
+    "knowledgeSource": "pdf"
   },
   {
     "id": "ls_sp_06",
@@ -5882,7 +6249,8 @@ const QUESTION_DATABASE = [
       "pdf": "五臓の病理・代表症状（ロジックS）",
       "page": 5
     },
-    "differentialPoints": "気虚所見（息切れ・自汗・倦怠感）＋脾症状（食欲不振・食後腹脹・下痢）、冷えなし。"
+    "differentialPoints": "気虚所見（息切れ・自汗・倦怠感）＋脾症状（食欲不振・食後腹脹・下痢）、冷えなし。",
+    "knowledgeSource": "pdf"
   },
   {
     "id": "ls_sp_07",
@@ -5899,7 +6267,8 @@ const QUESTION_DATABASE = [
       "pdf": "五臓の病理・代表症状（ロジックS）",
       "page": 5
     },
-    "differentialPoints": "陽虚所見（腹部/四肢の冷え・寒がり）＋脾症状（食欲不振・腹脹・水様便）。"
+    "differentialPoints": "陽虚所見（腹部/四肢の冷え・寒がり）＋脾症状（食欲不振・腹脹・水様便）。",
+    "knowledgeSource": "pdf"
   },
   {
     "id": "ls_sp_08",
@@ -5916,7 +6285,8 @@ const QUESTION_DATABASE = [
       "pdf": "五臓の病理・代表症状（ロジックS）",
       "page": 5
     },
-    "differentialPoints": "陽虚所見（腹部/四肢の冷え・寒がり）＋脾症状（食欲不振・腹脹・水様便）。"
+    "differentialPoints": "陽虚所見（腹部/四肢の冷え・寒がり）＋脾症状（食欲不振・腹脹・水様便）。",
+    "knowledgeSource": "pdf"
   },
   {
     "id": "ls_sp_09",
@@ -5933,11 +6303,12 @@ const QUESTION_DATABASE = [
       "pdf": "五臓の病理・代表症状（ロジックS）",
       "page": 5
     },
-    "differentialPoints": "陽虚所見（腹部/四肢の冷え・寒がり）＋脾症状（食欲不振・腹脹・水様便）。"
+    "differentialPoints": "陽虚所見（腹部/四肢の冷え・寒がり）＋脾症状（食欲不振・腹脹・水様便）。",
+    "knowledgeSource": "pdf"
   },
   {
     "id": "ls_sp_10",
-    "question": "次の文で示す患者の病証で最も適切なのはどれか。\n「45歳の女性。主訴は手足の冷えと下痢。水のような下痢が続き、お腹が冷えて寒がりである。食欲がわかず少し動くと息切れする。舌質は淡、白苔、脈弱を認める。」",
+    "question": "次の文で示す患者の病証で最も適切なのはどれか。\n「45歳の女性。主訴は手足の冷えと下痢。水のようなが続き、お腹が冷えて寒がりである。食欲がわかず少し動くと息切れする。舌質は淡、白苔、脈弱を認める。」",
     "choices": [
       "脾虚湿盛",
       "脾気虚",
@@ -5950,7 +6321,8 @@ const QUESTION_DATABASE = [
       "pdf": "五臓の病理・代表症状（ロジックS）",
       "page": 5
     },
-    "differentialPoints": "陽虚所見（腹部/四肢の冷え・寒がり）＋脾症状（食欲不振・腹脹・水様便）。"
+    "differentialPoints": "陽虚所見（腹部/四肢の冷え・寒がり）＋脾症状（食欲不振・腹脹・水様便）。",
+    "knowledgeSource": "pdf"
   },
   {
     "id": "ls_sp_11",
@@ -5967,7 +6339,8 @@ const QUESTION_DATABASE = [
       "pdf": "五臓の病理・代表症状（ロジックS）",
       "page": 5
     },
-    "differentialPoints": "陽虚所見（腹部/四肢の冷え・寒がり）＋脾症状（食欲不振・腹脹・水様便）。"
+    "differentialPoints": "陽虚所見（腹部/四肢の冷え・寒がり）＋脾症状（食欲不振・腹脹・水様便）。",
+    "knowledgeSource": "pdf"
   },
   {
     "id": "ls_sp_12",
@@ -5984,6 +6357,7 @@ const QUESTION_DATABASE = [
       "pdf": "五臓の病理・代表症状（ロジックS）",
       "page": 5
     },
-    "differentialPoints": "陽虚所見（腹部/四肢の冷え・寒がり）＋脾症状（食欲不振・腹脹・水様便）。"
+    "differentialPoints": "陽虚所見（腹部/四肢の冷え・寒がり）＋脾症状（食欲不振・腹脹・水様便）。",
+    "knowledgeSource": "pdf"
   }
 ];

@@ -33,21 +33,25 @@ function generateNewExerciseSet() {
 
   // 2. 各問題の選択肢をランダムシャッフルし、正解インデックスを再計算
   currentExerciseQuestions = selected.map((q, qIndex) => {
-    // 正解の文字列
-    const correctChoiceText = q.choices[q.correctAnswer];
+    const isMulti = Boolean(q.multipleChoice && Array.isArray(q.correctAnswers));
+    const origCorrectIndices = isMulti ? q.correctAnswers : [q.correctAnswer];
+    const correctChoiceTexts = origCorrectIndices.map(idx => q.choices[idx]);
 
     // 選択肢をシャッフル
     const shuffledChoices = shuffleArray(q.choices);
 
-    // シャッフル後の正解位置（0〜3）
-    const newCorrectAnswerIndex = shuffledChoices.indexOf(correctChoiceText);
+    // シャッフル後の正解位置（配列）
+    const newCorrectAnswerIndices = correctChoiceTexts
+      .map(text => shuffledChoices.indexOf(text))
+      .sort((a, b) => a - b);
 
     return {
       ...q,
+      isMultipleChoice: isMulti,
       instanceId: `q_inst_${qIndex}`,
       shuffledChoices: shuffledChoices,
-      shuffledCorrectAnswer: newCorrectAnswerIndex,
-      originalCorrectText: correctChoiceText
+      shuffledCorrectAnswer: newCorrectAnswerIndices[0],
+      shuffledCorrectAnswers: newCorrectAnswerIndices
     };
   });
 
@@ -64,6 +68,19 @@ function generateNewExerciseSet() {
 
   // ページ先頭へスムーズスクロール
   window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// 正誤判定ヘルパー（単一選択・複数選択両対応）
+function isQuestionCorrect(q, userAnswer) {
+  if (userAnswer === undefined) return false;
+  if (q.isMultipleChoice) {
+    if (!Array.isArray(userAnswer) || userAnswer.length !== q.shuffledCorrectAnswers.length) {
+      return false;
+    }
+    const sortedUser = [...userAnswer].sort((a, b) => a - b);
+    return sortedUser.every((val, idx) => val === q.shuffledCorrectAnswers[idx]);
+  }
+  return userAnswer === q.shuffledCorrectAnswer;
 }
 
 // クイックナビゲーション（上部1〜15のピル）の描画
@@ -145,14 +162,17 @@ function renderQuestions() {
 
     // 選択肢HTML
     const choicesHtml = q.shuffledChoices.map((choiceText, cIndex) => {
-      const isSelected = userAnswers[qIndex] === cIndex;
+      const isSelected = q.isMultipleChoice
+        ? Array.isArray(userAnswers[qIndex]) && userAnswers[qIndex].includes(cIndex)
+        : userAnswers[qIndex] === cIndex;
       let extraClass = isSelected ? 'selected' : '';
 
       if (isGraded) {
         extraClass += ' disabled';
-        if (cIndex === q.shuffledCorrectAnswer) {
+        const isCorrectChoice = q.shuffledCorrectAnswers.includes(cIndex);
+        if (isCorrectChoice) {
           extraClass += ' correct-choice';
-        } else if (isSelected && cIndex !== q.shuffledCorrectAnswer) {
+        } else if (isSelected && !isCorrectChoice) {
           extraClass += ' incorrect-choice';
         }
       }
@@ -169,16 +189,18 @@ function renderQuestions() {
     }).join('');
 
     // 解説HTML（採点後に表示）
-    const isAnswered = userAnswers[qIndex] !== undefined;
-    const isCorrect = isAnswered && userAnswers[qIndex] === q.shuffledCorrectAnswer;
+    const isAnswered = q.isMultipleChoice
+      ? Array.isArray(userAnswers[qIndex]) && userAnswers[qIndex].length > 0
+      : userAnswers[qIndex] !== undefined;
+    const isCorrect = isQuestionCorrect(q, userAnswers[qIndex]);
     const evalClass = isCorrect ? 'eval-correct' : 'eval-incorrect';
     const evalText = isCorrect ? '◎ 正解' : isAnswered ? '× 不正解' : '× 未回答';
 
-    // 選択肢シャッフル後の正解番号（1〜4）に同期させて【正解：X】を更新、または正解内容を明示
-    const currentCorrectNumber = q.shuffledCorrectAnswer + 1;
+    // 選択肢シャッフル後の正解番号（1〜4）に同期させて【正解：X】を更新
+    const currentCorrectNumbers = q.shuffledCorrectAnswers.map(idx => idx + 1).join(', ');
     let formattedExplanation = q.explanation;
     if (formattedExplanation.startsWith('【正解：')) {
-      formattedExplanation = formattedExplanation.replace(/^【正解：\d+】/, `【正解：${currentCorrectNumber}】`);
+      formattedExplanation = formattedExplanation.replace(/^【正解：[^】]+】/, `【正解：${currentCorrectNumbers}】`);
     }
 
     const explanationHtml = `
@@ -219,16 +241,43 @@ function renderQuestions() {
 function handleSelectChoice(qIndex, cIndex) {
   if (isGraded) return; // 採点後は変更不可
 
-  userAnswers[qIndex] = cIndex;
+  const q = currentExerciseQuestions[qIndex];
+  if (q && q.isMultipleChoice) {
+    const current = Array.isArray(userAnswers[qIndex]) ? [...userAnswers[qIndex]] : [];
+    const pos = current.indexOf(cIndex);
+    if (pos >= 0) {
+      current.splice(pos, 1);
+    } else {
+      current.push(cIndex);
+    }
+    if (current.length === 0) {
+      delete userAnswers[qIndex];
+    } else {
+      userAnswers[qIndex] = current;
+    }
 
-  // 該当設問の選択肢ボタンスタイル更新
-  for (let i = 0; i < 4; i++) {
-    const btn = document.getElementById(`q-${qIndex}-choice-${i}`);
-    if (btn) {
-      if (i === cIndex) {
-        btn.classList.add('selected');
-      } else {
-        btn.classList.remove('selected');
+    for (let i = 0; i < 4; i++) {
+      const btn = document.getElementById(`q-${qIndex}-choice-${i}`);
+      if (btn) {
+        if (current.includes(i)) {
+          btn.classList.add('selected');
+        } else {
+          btn.classList.remove('selected');
+        }
+      }
+    }
+  } else {
+    userAnswers[qIndex] = cIndex;
+
+    // 該当設問の選択肢ボタンスタイル更新
+    for (let i = 0; i < 4; i++) {
+      const btn = document.getElementById(`q-${qIndex}-choice-${i}`);
+      if (btn) {
+        if (i === cIndex) {
+          btn.classList.add('selected');
+        } else {
+          btn.classList.remove('selected');
+        }
       }
     }
   }
@@ -252,7 +301,7 @@ function updateProgressUI() {
     pill.className = 'nav-pill'; // リセット
 
     if (isGraded) {
-      const isCorrect = userAnswers[idx] === q.shuffledCorrectAnswer;
+      const isCorrect = isQuestionCorrect(q, userAnswers[idx]);
       if (isCorrect) {
         pill.classList.add('scored-correct');
       } else {
@@ -304,7 +353,7 @@ function executeGrading() {
   let wrongCount = 0;
 
   currentExerciseQuestions.forEach((q, idx) => {
-    if (userAnswers[idx] === q.shuffledCorrectAnswer) {
+    if (isQuestionCorrect(q, userAnswers[idx])) {
       correctCount++;
     } else {
       wrongCount++;
@@ -353,7 +402,7 @@ function setReviewFilter(filterType) {
     const card = document.getElementById(`question-card-${idx}`);
     if (!card) return;
 
-    const isCorrect = userAnswers[idx] === q.shuffledCorrectAnswer;
+    const isCorrect = isQuestionCorrect(q, userAnswers[idx]);
 
     if (filterType === 'wrong') {
       if (isCorrect) {
